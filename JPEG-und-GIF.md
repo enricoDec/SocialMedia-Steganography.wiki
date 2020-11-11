@@ -13,9 +13,10 @@ Durch die starke Kompression und Lauflängenkoodierung lässt sich nicht einfach
 
 Das Bild muss demnach erst decodiert werden um die entsprechenden Steganografischen Änderungen einzufügen. Dies wurde bisher mit dem **BufferedImage** der Java Bibliothek versucht.
 
+
 ## Tests
 Getestet wurde mit dem:
-* Henk-Algorithmus?, Bit-Swap
+*  Bit-Swap
 * "Least Significant Bit"-Algorithmus
 
 Bei beiden Algorithmen konnte die versteckte Information nicht mehr aus der Datei herausgelesen werden. Es liegt nahe, das die Änderungen bei der Quantisierung verloren gingen.
@@ -24,6 +25,7 @@ Bei beiden Algorithmen konnte die versteckte Information nicht mehr aus der Date
 
 * Eventuell lässt sich das JPEG in ein verlustfreies JPEG umwandeln, alledings ist es sehr wahrscheinlich, dass es beim Hochladen auf eine Social Media Seite erneut verlustbehaftet komprimiert wird. Das kann bei Bedarf nochmal getestet werden.
 * Einen De- und Encoder schreiben der die Quantisierung der versteckten Daten umgeht. Dies ist sehr aufwendig und erfordert viel wissen um die Kompressionsalgorithmen hinter JPEG.
+* Möglich ist es jedoch, so gibt es z.B das Programm [jphide](https://github.com/h3xx/jphs) um Dateien in einer JPEG Datei zu verstecken.
 
 # GIF
 GIF ist wie auch PNG ein verlustfreies Bildformat. Es kann Transparenz darstellen und Animationen erzeugen. Es kann 265 verschieden Farben darstellen(weniger als JPEG).
@@ -33,11 +35,13 @@ Mit einem animierten GIF ist dies nicht möglich.
 
 ## Tests
 Getestet wurde mit dem:
-* Henk-Algorithmus?, Bit-Swap
+* Bit-Swap
 * "Least Significant Bit"-Algorithmus
 Beide Algorithmen können Daten in einem einzelnen GIF verstecken.
 
 Animierte GIFs können mit einem Zerlege Algorithmus in ihre einzelnen Frames aufgespalten werden. Nun können diese mit den oberen Algorithmen bearbeitet werden und anschließend mit einem GIF Sequenzer wieder zusammengeführt werden.
 
-Bisherige Implementierungen haben noch einige Artefakte und Bildfehler, die Zerlegung und Zusammenführung ist aber möglich. Bisher wurde noch nicht getestet ob aus diesen Gifs dann wieder die Informationen herausgelesen werden können.
+Bisherige Implementierungen haben es möglich gemacht, dass Gif nach der Zerlegung ohne größere Bildfehler wieder zusammen zu führen. Bisher wurde noch nicht getestet ob aus diesen Gifs die Steganographischen Iformationen herausgelesen werden können.
+
+Für die Zerlegeung werden zwei Implementierungen genutzt. Die erste ist der Java ImageIO Reader. Dieser führt bei einigen GIFs zu einer IndexOutOfBounce Exception. In der zweiten Implementation wird daher die Klasse [GifDecoder](https://github.com/DhyanB/Open-Imaging) von Dhyan Blum für die Zerlegung benutzt.
 
