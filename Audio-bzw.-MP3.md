@@ -1,4 +1,4 @@
-# Steganografie - Zwischenbericht - Stand 11.11.2020 (Richard Rudek, Verstecken in Audio- bzw. MP3-Dateien)
+# Steganografie - Verstecken in Audio- bzw. MP3-Dateien
 
 Ich habe mich die letzten Wochen mit dem Verstecken von Bytes in Audioformaten und speziell in MP3-Dateien beschäftigt. Dabei habe ich zwei Ansätze herausarbeiten können:
 
