@@ -67,5 +67,4 @@ nur möglich über Android Intent der zur App verweist
 
 ## Fazit
 
-funktionalität in einer Bibliothek nicht möglich Aufgrund der Struktur (Facebook Appp, -Seite, ...)
-und des nötigen App Review für eine bestimmte Verknüpfte Anwendung
+.......
