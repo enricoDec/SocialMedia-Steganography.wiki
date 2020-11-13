@@ -13,12 +13,51 @@
 ## Selina
 
 ### Allgemein
+#### JPEG
+JPEG ist ein verlusbelastetes Datenformart mit einem starken Kompressionsalgorithmus. Der grad des Verlustes lässt sich bei der Kompression Parametrisieren (Qualitätsfaktor 1 = hoher Verlsut, Qualitätsfaktor 10 = niedriger Verlust)
+
+**Die JPEG Kompression findet in fünf Schritten statt:**
+1. Transformation aus RGB in einen geeigneten Farbraum(optional, verlustfrei)
+2. Chroma Subsampling(verlustfrei)
+3. Anwendung diskreter Cosinus Transformation(verlustfrei)
+4. Quantisierung(verlust)
+5. Entropiekodierung(verlustfrei)
+
+#### GIF
+GIF ist wie auch PNG ein verlustfreies Bildformat. Es kann Transparenz darstellen und Animationen erzeugen. Es kann 265 verschieden Farben darstellen(weniger als JPEG).
 
 ### Bisheriges Vorgehen
+#### JPEG
+1. Ansatz
+* Zuerst wurde versucht die Bytes direkt in das Codierte JPEG Format einzubeten. Dies war jedoch nicht möglich, da durch die Kodierung kleine         Änderungen zu großen Bildfehlern führen können oder zu einem Fehler beim Einlesen des JPEGs.
+2. Least Significant Bit(LSB)
+* Im weiteren Verlauf wurde das JPEG mit Javas **BufferedImage** decodiert und anschlißend das LSB der einzelnen Farbwerte verändert.
+3. Henk-Algorithmus
+* Das Bild wurde mit dem **BufferedImage** decodiert und die Farbwerte mit dem Henkalgorithmus verändert.
+
+#### GIF 
+Ein einzelnes GIF lässt sich wie andere verlustfreie Datenformate (z.B. PNG) mithilfe von **BufferedImage** auslesen und steganographisch bearbeiten. 
+
+Mit einem animierten GIF ist dies nicht möglich.
+Animierte GIFs können mit einem Zerlege Algorithmus in ihre einzelnen Frames aufgespalten werden. Nun können diese mit den oberen Algorithmen bearbeitet werden und anschließend mit einem GIF Sequenzer wieder zusammengeführt werden.
+
+Bisherige Implementierungen haben es möglich gemacht, dass Gif nach der Zerlegung ohne größere Bildfehler wieder zusammen zu führen. Bisher wurde noch nicht getestet ob aus diesen Gifs die Steganographischen Informationen herausgelesen werden können.
+
+Für die Zerlegeung werden zwei Implementierungen genutzt. Die erste ist der Java ImageIO Reader. Dieser führt bei einigen GIFs zu einer IndexOutOfBounce Exception. In der zweiten Implementation wird daher die Klasse [GifDecoder](https://github.com/DhyanB/Open-Imaging) von Dhyan Blum für die Zerlegung benutzt.
 
 ### Probleme
+#### JPEG
+Keine der genannten Ansätze kann für JPEG in der jetzigen Form umgesetzt werden. JPEG ist ein verlustbehaftetes Datenformat und daher können kleine Änderungen bei der encodierung verloren gehen.
 
 ### Weiteres Vorgehen
+#### JPEG
+* JPEG kommt im Moment nicht als mögliches Datenformat in Frage
+* Eventuell lässt sich das JPEG in ein verlustfreies JPEG umwandeln, alledings ist es sehr wahrscheinlich, dass es beim Hochladen auf eine Social Media Seite erneut verlustbehaftet komprimiert wird. Das kann bei Bedarf nochmal getestet werden.
+* Einen De- und Encoder schreiben der die Quantisierung der versteckten Daten umgeht. Dies ist sehr aufwendig und erfordert viel wissen um die Kompressionsalgorithmen hinter JPEG.
+* Möglich ist es jedoch, so gibt es z.B das Programm [jphide](https://github.com/h3xx/jphs) um Dateien in einer JPEG Datei zu verstecken.
+
+#### GIF
+* Für die einzelnen steganografischen GIF Frames sind Tests nötig, außerdem muss getestet werden ob beim zusammensetzen der Frames die Informationen erhalten bleiben.
 
 # Audio Steganografie
 
