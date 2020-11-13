@@ -37,10 +37,6 @@
 ## Enrico
 
 ### Allgemein
-Das erste was ich probiert habe ist ein Video zu nehmen, und mir die Binäre daten durch ein Hex-Editor anzuschauen und versucht an unterschiedene stellen immer das LSB zu ändern, hab aber schnell festgelegt das das Video dadurch unlesbar wird. 
-
-Hab damit festgelegt, das ich mir mit Video Formate deutlich mehr beschäftigen musste.
-
 #### Video Container
 Um genau zu sein sollten wir erst über Video Containers sprechen, da Video Dateien wie z.B MP4 nicht nur aus ein Video besteht, sondern häufiger aus einer Sammlung von Video, Audio und Text besteht. 
 Allgemein gesagt ein Video Container legt eine Datenstruktur fest um mehrere multimediale Inhalte zu speichern. Diese Struktur wir dann von so genannte codecs benutzt um Video Dateien zu erstellen (encodieren) und lesen (decodieren).
