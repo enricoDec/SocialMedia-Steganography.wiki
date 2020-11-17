@@ -132,24 +132,25 @@ Geplant ist nun dem Dateiformat (vorerst nur von MP3) entsprechend, die Datenbyt
 Das Problem bei diesem Vorgehen ist, dass die Nachricht sequentiell versteckt wird. Um das zu unterbinden, kann man die Nachrichtenbits verteilen. Ein Algorithmus dazu wurde von Henk Lubig und mir entworfen. Dieser wird beim Verstecken in PNG-Bildern genutzt und ist dementsprechend von Herrn Lubig erklärt worden.
 Zusätzlich ist noch geplant, den Algorithmus für weitere Audioformate zu realisieren (z.B. FLAC oder WAV).
 
+
 # Video Steganografie
 
 ## Enrico
 
 ### Allgemein
 #### Video Container
-Um genau zu sein sollten wir erst über Video Containers sprechen, da Video Dateien wie z.B MP4 nicht nur aus ein Video besteht, sondern häufiger aus einer Sammlung von Video, Audio und Text besteht. 
-Allgemein gesagt ein Video Container legt eine Datenstruktur fest um mehrere multimediale Inhalte zu speichern. Diese Struktur wir dann von so genannte codecs benutzt um Video Dateien zu erstellen (encodieren) und lesen (decodieren).
+Um genau zu sein sollten wir erst über Video Containers sprechen, da Video Dateien wie z.B MP4 nicht nur aus Video bestehen, sondern häufiger aus einer Sammlung von Video, Audio und Text. 
+Allgemein gesagt ein Video Container legt eine Datenstruktur fest um mehrere multimediale Inhalte zu speichern. Diese Struktur wir dann von so genannte codecs benutzt um z.B Video oder Audio Dateien zu lesen (decodieren) und schreiben (encodieren).
 
 #### Video Formate
-Es gibt eine Reihe von Video Formate die innerhalb eines Container benutzt werden können.
-Zum Beispiel innerhalb eines MP4 Container dürfen unteranderem diese Formate benutz werden:
+Es gibt eine Reihe von Video Formate die innerhalb eines Container benutzt werden können. Jedes Video Container legt fest welche Video formate unterstützt werden. 
+Zum Beispiel innerhalb eines MP4 Container dürfen unteranderem diese Video Formate benutz werden:
 
 1. HEVC/H.265 
 2. MPEG-4
 3. AVC/H.264
 
-Die meisten Formate legen irgendwelche Methoden fest um Video Dateien zu komprimieren, da diese ansonsten sehr schnell sehr groß werden können.
+Die meisten Formate legen irgendwelche Methoden fest um Video Dateien zu komprimieren, da ohne Komprimierung diese sehr schnell zu sehr große Dateien führen würde.
 
 Als ich über verschiedene Formate recherchiert habe, bin ich auf das Format H.264 gestoßen.
 
@@ -166,13 +167,13 @@ I-Frame entspricht einem Standbild. Es dient als Anker.
 P-Frame benötigen Informationen von vorausgegangenen I-Frame oder P-Frame. 
 B-Frame sind abhängig von vorausgegangenen und folgenden I-Frame oder P-Frame. 
 
-Diese Informationen (die Bewegung zwischen Frames sozusagen) werden von Motion Vectors abgebildet. Damit kann man oft vermeiden, dass Teile eines Frames die sich zwischen zwei oder mehrere Frames nicht ändern wiederholt in mehrere Frames gespeichert werden.
+Diese Informationen (die Bewegung zwischen Frames sozusagen) werden von Motion Vectors abgebildet. Damit kann man oft vermeiden, dass Teile eines Frames die sich zwischen zwei oder mehrere Frames nicht ändern, nicht mehrmals in mehrere Frames gespeichert werden.
 
 Da P-Frames und B-Frames mehrere MVs beinhalten dachte ich mir diese nur so leicht zu andern das es kaum zu erkennen sein sollte, aber genug um damit Informationen zu einbedden.
 
 Dafür müsste ich Folge schritte schaffen:
 
-1. Video Demux (Video und Audio trennen, Audio wollen wir nicht verändern)
+1. Video Demux (Video und Audio trennen, Audio wollen wir original halten)
 2. Einzelne Frames auswerten (I-Frames, P-Frames und B-Frames trennen, I-Frames haben keine MVs)
 3. MVs von P-Frames und B-Frames verändern (Einbedden von Informationen die wir verstecken wollen)
 4. Video encodieren (Frames zu ein Video)
@@ -181,16 +182,17 @@ Dafür müsste ich Folge schritte schaffen:
 ### Probleme
 #### Java Codecs
 Es gibt nicht viele libraries die in Java geschrieben sind, die es ermöglichen Video zu decodieren und encodieren.
-Eigentlich nur eine "pure" Java library Jcodec. Grund dafür ist, mit Java ist es schwer GPU oder CPU acceleration zu benutzen dadurch sind „pure“ Java libraries sehr langsam um Video zu en- und decodieren.
+Eigentlich nur eine "pure" Java library, [**Jcodec**](https://github.com/jcodec/jcodec). Grund dafür ist, durch Java ist es schwer die GPU zu bedienen dadurch sind „pure“ Java libraries sehr langsam um Video zu en- und decodieren (GPUs konnen im vergleich zu einer CPU oft Video deutlich schneller encodieren [link](https://www.linkedin.com/pulse/gpu-vs-cpu-encoding-part-1-bj%C3%B6rn-isakson)).
+
 Alle andere libraries die ich finden konnte sind Wrapper libraries für FFmpeg (eine sehr mächtige in C geschriebene Bibliothek um Video zu Streamen, entpacken und verarbeiten).
-Ich hab mich erst lange mit JCodec beschäftigt und bin so weit gekommen, dass ich MVs aus Frames auslesen und ändern konnte (Punkt 3). Jedoch hab ich es nicht geschafft die Frames wieder in ein Video zu encodieren. Leider ist diese library sehr schlecht dokumentiert und die community inaktiv. Nach mehrere Tagen von lesen des source code und Frustration. Hab ich mich entschieden ein anderes Weg zu finden.
+Ich hab mich erst lange mit JCodec beschäftigt und bin so weit gekommen, dass ich MVs aus Frames auslesen und ändern konnte (Punkt 3). Jedoch hab ich es nicht geschafft die Frames wieder in ein Video zu encodieren. Leider ist diese library sehr schlecht dokumentiert und die community inaktiv. Nach mehrere Tagen von lesen des source code und Frustration. Hab ich mich entschieden ein anderes Weg zu probieren.
 
 ### Weiteres Vorgehen
 #### FFmpeg
-FFmpeg ermöglicht ziemlich einfach aus Video Dateien Bildern zu "extrahieren". Ich hab versucht diese als PNG Bildern zu speichern und durchs "Henk-Algorithmus" zu "embedden" und es hat funktioniert! Problem war jetzt die " embedden" Bilder wieder so zu ein Video codieren, dass diese auch verlustfrei später wieder decodiert sein könnten. Nach mehrere Versuche von verschiedene codecs bin ich aufs FFV1 codec gestoßen, dieses codec ist komplett verlustfrei die originale Bildern nach codieren und decodieren sind Pixel-Identisch und die embeddede information auch! Der FFV1 codec kann man in ein AVI Container speichern.
+[FFmpeg](https://github.com/tanersener/mobile-ffmpeg) ermöglicht ziemlich einfach aus Video Dateien Bildern zu "extrahieren". Ich hab versucht diese als PNG Bildern zu speichern und durchs ["Henk-Algorithmus"](#bild-steganografie) Informationen zu verstecken und es hat funktioniert! Problem war jetzt die Stenographische Bilder wieder so zu ein Video encodieren, dass diese auch verlustfrei später wieder decodiert werden könnten. Nach mehreren Versuchen bin ich aufs FFV1 codec gestoßen, dieses codec ist komplett verlustfrei. 
+Die originale Bildern nach encodierung und decodierung sind Pixel-Identisch und die versteckten Informationen bleiben auch erhalten! FFV1 encodierte Videos kann man in ein AVI Container speichern.
 Was ich jetzt noch zu machen habe:
--	Bis jetzt hab ich nur dieses manuell durch FFmpeg geschafft, ich muss ein Programm schreiben, was dieses programmatisch machen kann.
--	„Henk-Algorithmus“ so implementieren, dass nicht nur ein Bild benutzt wird um die Daten zu embedden, sondern diese verteilt auf mehrere Bildern encodiert.
+-	Bis jetzt habe ich nur dieses manuell durch FFmpeg geschafft, ich muss ein Programm schreiben, was dieses programmatisch machen kann.
+-	„Henk-Algorithmus“ so implementieren, dass nicht nur ein Bild benutzt wird um die Daten zu verstecken, sondern diese auf mehreren Bildern verteilt.
 -	Theoretisch sollte dieses auch auf Android portierbar sein, muss dieses aber noch testen.
--	Interface implementieren 
-
+-	Interface implementieren
