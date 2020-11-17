@@ -8,7 +8,7 @@
 - konvertiert anscheinend alle Videos zu MP4
 
 ## 1) upload (nicht implementiert)
-- komprimiert MP4 und in MP4 entahltene MP3 -> Video muss so steganographiert werden das die Komprimierung keine Daten löscht  
+- komprimiert MP4 und in MP4 enthaltene MP3 -> Video muss so steganographiert werden das die Komprimierung keine Daten löscht  
 - public upload von Videos via Youtube-API nur möglich mit Prüfung von google
  (public upload notwendig damit man die Videos überhaupt finden kann)(Prüfungsdauer 4-6 Wochen, ich habe keine Ahnung was hier die Kriterien sind, 
   man muss jedoch ein Video einsenden wie/wozu man den Upload verwendet : "Reichen Sie ein YouTube-Video ein, in dem gezeigt wird, 
@@ -39,8 +39,8 @@
 - konvertiert anscheinend alle Videos zu MP4
 
 ## 1) upload (noch nicht Implementiert)
-- komprimiert MP4 und in MP4 entahltene MP3 -> Video muss so steganographiert werden das die Komprimierung keine Daten löscht   
-- falls Prüfung erfolgreich trotzdem relativ limitiert: aähnlich wie bei Youtube
+- komprimiert MP4 und in MP4 enthaltene MP3 -> Video muss so steganographiert werden das die Komprimierung keine Daten löscht   
+- falls Prüfung erfolgreich trotzdem relativ limitiert: ähnlich wie bei Youtube
 - upload titel muss relativ "einzigartig" sein um das video überhaupt auffindbar zu machen ( sonst wird nach meistgeklickten oder andrne faktoren sortiert)
 
 ## 2) suche (noch nicht implementiert)
