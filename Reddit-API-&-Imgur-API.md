@@ -28,6 +28,9 @@ Posten in einigen Subreddits nicht erlaubt. Es wird vor upload geprüft, ob subr
 
 Subscriben über "Subreddit" möglich. In dem man alle x Minuten die neuesten x Posts auswertet und die Uploadzeiten vergleicht.
 
+## Zugriffslimitierung
+
+Keine bekannt.
 
 ***
 
@@ -55,3 +58,7 @@ Upload auch Anynom also ohne Anmeldung möglich. Dadurch können die Bilder auf 
 ## Subscriben
 
 Subscriben über die Suche bzw. Suchanfrage möglich. In dem man alle x Minuten die neuesten x Posts auswertet und die Uploadzeiten vergleicht.
+
+## Zugriffslimitierung
+
+Keine bekannt.
