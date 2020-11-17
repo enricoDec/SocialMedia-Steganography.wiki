@@ -14,7 +14,7 @@
   man muss jedoch ein Video einsenden wie/wozu man den Upload verwendet : "Reichen Sie ein YouTube-Video ein, in dem gezeigt wird, 
   wie Sie die Daten aus diesen Bereichen in der Anwendung nutzen möchten.")
 - falls Prüfung erfolgreich trotzdem relativ limitiert: Google gibt pro Tag 10 000 "Quotas" - 1 Upload kostet 1600 Quotas d.h. pro Tag maximal 6 Uploads (9600 Qoutas)
-- upload titel muss relativ "einzigartig" sein um das video überhaupt auffindbar zu machen ( sonst wird nach meistgeklickten oder andrne faktoren sortiert)
+- upload titel muss relativ "einzigartig" sein um das video überhaupt auffindbar zu machen ( sonst wird nach meistgeklickten oder anderen Faktoren sortiert)
 
 ## 2) suche (implementiert)
 - möglich via Youtube-API 
@@ -41,7 +41,7 @@
 ## 1) upload (noch nicht Implementiert)
 - komprimiert MP4 und in MP4 enthaltene MP3 -> Video muss so steganographiert werden das die Komprimierung keine Daten löscht   
 - falls Prüfung erfolgreich trotzdem relativ limitiert: ähnlich wie bei Youtube
-- upload titel muss relativ "einzigartig" sein um das video überhaupt auffindbar zu machen ( sonst wird nach meistgeklickten oder andrne faktoren sortiert)
+- upload titel muss relativ "einzigartig" sein um das video überhaupt auffindbar zu machen ( sonst wird nach meistgeklickten oder anderen Faktoren sortiert)
 
 ## 2) suche (noch nicht implementiert)
 - möglich via Dailymotion-API 
