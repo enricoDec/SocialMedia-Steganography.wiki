@@ -30,9 +30,14 @@ Subscriben über "Subreddit" möglich. In dem man alle x Minuten die neuesten x 
 
 ## Zugriffslimitierung
 
-Keine bekannt.
+Pro User 30 API Signed-in-Requests pro Minute.
+
+## Formate
+
+JPG, PNG
 
 ***
+
 
 # Imgur
 
@@ -61,4 +66,10 @@ Subscriben über die Suche bzw. Suchanfrage möglich. In dem man alle x Minuten 
 
 ## Zugriffslimitierung
 
-Keine bekannt.
+50 Bilder pro Stunde. (Ich denke 50 Bilder/Videos pro Stunde, das genau wurde aber leider nicht angegeben.)
+
+## Formate 
+
+JPEG, PNG, GIF, APNG, TIFF
+MP4, MPEG, AVI, WEBM, quicktime
+x-matroska, x-flv, x-msvideo, x-ms-wmv 
