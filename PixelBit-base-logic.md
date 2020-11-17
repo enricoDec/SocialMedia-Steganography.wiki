@@ -46,9 +46,7 @@ To prevent visible changes, the algorithm should consider overflow and only subt
 ### Visible change
 With only 24-Bit depth RGB, the amount of possible color-combinations is
 
-$$
-(2^8)^3 = 16.777.216
-$$
+(2<sup>8</sup>)<sup>3</sup> = 16.777.216
 
 As we change the color value by only 1 (if necessary), the change should not be detectable by human eyes. With greater depth or more channels (e.g. Alpha), the change becomes even smaller in comparison.
 
