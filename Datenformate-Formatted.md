@@ -2,16 +2,16 @@
 
 ## Henk
 
-### Allgemein
+### 1. Allgemein
 Zu Beginn des Projekts lag der Fokus ausschließlich auf dem PNG-Format. Da ein Bild dieses Formats verlustlos gespeichert wird, kleine Änderungen von Farben also erhalten bleiben, ist PNG nach wie vor ein guter Kandidat für die Steganografie.
 
 Inzwischen können von unserer Implementation auch andere Bildformate unterstützt werden (Abschnitt 2.2), allerdings sollten wir uns weiterhin auf Formate mit verlustloser Speicherung / Komprimierung konzentrieren, da die Bearbeitung von Formaten mit verlustbehafteter Speicherung wahrscheinlich zu aufwändig ist, insbesondere im Hinblick auf die begrenzte Zeit dieses Projekts.
 
-### Bisheriges Vorgehen
+### 2. Bisheriges Vorgehen
 #### 2.1 Analyse / Versuch der Steganografie per ByteStream
 PNGs sind in Abschnitte, sog. Chunks, aufgeteilt. Durch Einlesen der Bilddatei per InputStream kann man diese Chunks und ihre jeweiligen Header auswerten. Die Header der Chunks unterliegen einem bestimmten Standard, der unter anderem aussagt, ob der Chunk wichtig für die Bilddarstellung ist oder ignoriert werden kann.
 
-Man kann einen ignorierten Chunk hinzufügen und in ihm verschlüsselt Nachrichten jeglicher Art unterbringen. Dies verändert das Bild in keiner Weise, ist bei genauerer Betrachtung der Datei jedoch sehr leicht zu entdecken.
+Man kann einen ignorierten Chunk hinzufügen und in ihm verschlüsselt Nachrichten jeglicher Art unterbringen. Dies verändert das Bild in keiner Weise, ist bei genauerer Betrachtung der Datei jedoch leicht zu entdecken.
 
 Dieses Vorgehen wurde daher verworfen.
 
@@ -23,29 +23,27 @@ Bei der Recherche bestehender Algorithmen zur Steganografie von Bildern besteht 
 
 Zur Lösung dieses Problems sollte der Informationsgehalt je Pixel reduziert werden und die Änderung der Pixelfarbe möglichst gering und ungleichmäßig sein. Repetetive Muster werden so eher vermieden, wodurch das Auffinden einer versteckten Nachricht durch statistische Analyse erschwert wird.
 
-Der entwickelte Lösungsansatz ist hier [LINK] zu finden. Erste Analysen mit Drittsoftware ergaben bei den hiermit manipulierten Bildern keine Auffälligkeiten.
+Der entwickelte Lösungsansatz (im Weiteren als (Henk-)Algorithmus bezeichnet) ist [hier](https://github.com/enricoDec/ProjektStudiumSteganography/wiki/PixelBit-base-logic/) zu finden. Erste Analysen mit Drittsoftware ergaben bei den hiermit manipulierten Bildern keine Auffälligkeiten.
 
 #### 2.4 Verteilung der Information im Trägerbild
 Sollte einem Angreifer ein manipuliertes Bild sowie der verwendete Algorithmus bekannt sein, könnte er die verschlüsselte Information relativ einfach auslesen, beginnend mit dem ersten Pixel (links oben).
 
-Durch pseudozufällige Verteilung der verschlüsselten Information im Trägerbild anhand eines *Seeds* kann man dieses Vorgehen erheblich erschweren. Ohne den korrekten Seed ist die Reihenfolge der verschlüsselten Bits nicht feststellbar.
-
-Außerdem sind die zur Verschlüsselung genutzten Pixel nun gleichmäßig über das Bild verteilt, wodurch die Manipulation statistisch weniger auffällig ist.
+Durch pseudozufällige Verteilung der verschlüsselten Information im Trägerbild anhand eines *Seeds* kann man dieses Vorgehen erheblich erschweren. Ohne den korrekten Seed ist die Reihenfolge der verschlüsselten Bits nicht feststellbar. Außerdem sind die zur Verschlüsselung genutzten Pixel nun gleichmäßig über das Bild verteilt, wodurch die Manipulation statistisch weniger auffällig ist.
 
 Umgesetzt wurde dies mit der Methode Collections.shuffle(), der ein Objekt der Klasse Random mit gesetztem Seed übergeben wurde. Dies wird von einer vorsortierenden Klasse übernommen, die dem Verschlüsselungsalgorithmus die zu verwendenden Pixel sequenziell (ähnlich einem Iterator) anbietet. Diese Klasse kann, solange sie ein bestimmtes Interface implementiert, problemlos weitere (Aus-)Sortierungen vornehmen, um Verbesserungen (Abschnitt 4.3) unkompliziert umsetzen zu können.
 
 #### 2.5 Verwendung eines Headers
-Um sicherzugehen, dass ein zu entschlüsselndes Bild tatsächlich (entsprechend formatierte) Informationen enthält, wird nun ein fester Header mitverschlüsselt, der auch Auskunft über die Anzahl der zu lesenden Bytes bereitstellt. Für die Kennzeichnung und Länge wird jeweils ein Integer verwendet. Die Wahrscheinlichkeit des zufälligen Auftretens der Headerkennzeichnung in einem unbehandelten Bild liegt bei $1/2^{32}$. Wird die Menge der Bilder, die versteckte Informationen enthalten könnten (Dekodierungskandidaten), sehr groß, sollten lieber 64 Bit zur Headerkennzeichnung verwendet werden, für die aktuell angenommene Menge reicht ein Integer jedoch aus.
+Um sicherzugehen, dass ein zu entschlüsselndes Bild tatsächlich (entsprechend formatierte) Informationen enthält (Dekodierungskandidat), wird nun ein fester Header mitverschlüsselt, der auch Auskunft über die Anzahl der zu lesenden Bytes bereitstellt. Für die Kennzeichnung und Länge wird jeweils ein Integer verwendet. Die Wahrscheinlichkeit des zufälligen Auftretens der Headerkennzeichnung in einem unbehandelten Bild liegt bei 1/(2<sup>32</sup>). Wird die Menge der Dekodierungskandidaten sehr groß, sollten lieber 64 Bit zur Headerkennzeichnung verwendet werden, für die aktuell angenommene Menge reicht ein Integer jedoch aus.
 
-### Probleme
+### 3. Probleme
 #### 3.1 Verknüpfung mit Kryptographie / Header-Problematik
 Um der Möglichkeit, dass ein Angreifer trotz der Vorsichtsmaßnahmen die Informationen aus einem Bild extrahieren kann, sinnvoll zu begegnen, sollte die Information kryptografisch verschlüsselt werden. Die Frage ist, ob der in 2.5 angesprochene Header mitverschlüsselt werden sollte.
 
 ##### 3.1.1 Header verschlüsseln 
-Da die Kryptografie nicht in den Algorithmus integriert wird, muss der Header von außen gegeben werden, daher kann hier kein *fester*, vorgegebener Header verwendet werden. Der Verwender der Bibliothek müsste also selbst Maßnahmen zur Kennzeichnung ergreifen, sowie die Länge der zu entschlüsselnden Bytes angeben.
+Da Kryptografie nicht in den Algorithmus integriert wird, muss der Header von außen gegeben werden, daher kann hier kein *fester*, vorgegebener Header verwendet werden. Der Verwender der Bibliothek müsste also selbst Maßnahmen zur Kennzeichnung ergreifen, sowie die Länge der zu entschlüsselnden Bytes angeben.
 
 ##### 3.1.2 Header nicht verschlüsseln
-Wenn einem Angreifer Header, Algorithmus und Trägerbild bekannt sind, muss er zur Entschlüsselung der Informationen "nur" alle möglichen Seeds (Datentyp Long; $2^{64}$ Möglichkeiten) durchgehen. Sobald er den korrekten Header auslesen kann, ist der Rest der Information auch in der richtigen Reihenfolge.
+Wenn einem Angreifer Header, Algorithmus und Trägerbild bekannt sind, muss er zur Entschlüsselung der Informationen "nur" alle möglichen Seeds (Datentyp Long; 2<sup>64</sup> Möglichkeiten) durchgehen. Sobald er den korrekten Header auslesen kann, ist der Rest der Information auch in der richtigen Reihenfolge.
 
 ##### 3.1.3 Mögliche Lösung: Standard-Header nur optional
 Man könnte dem Verwender der Bibliothek die Entscheidung überlassen, einen Standard-Header zu verwenden oder die benötigten Meta-Informationen selbst zu verwalten. Dies verkompliziert allerdings das Interface und muss daher durchdacht werden.
@@ -55,18 +53,21 @@ Trägerbilder werden durch die Verschlüsselung teilweise erheblich aufgebläht.
 
 Der Verlauf der Vergrößerung der Datei bei Verschlüsselung einer steigenden Anzahl von Bytes sollte untersucht werden. Außerdem sollten Gegenmaßnahmen gefunden werden, da die Dateigröße besonders im Hinblick auf soziale Netzwerke eine wichtige Rolle spielt.
 
-### Weiteres Vorgehen
+### 4. Weiteres Vorgehen
 #### 4.1 Bessere Integration in das Projekt / Tests
 Der Algorithmus wurde unter Verwendung des vereinbarten Interfaces in das Projekt integriert. Die Implementierung ist jedoch noch sehr grob und nur zu Testzwecken geeignet. Es existieren kaum Unit-Tests und das Exception-Handling muss noch deutliche Verbesserungen erfahren. Außerdem könnten ein paar Anpassungen am Interface dessen Benutzung erheblich vereinfachen (z.B. die Verwendung von InputStreams statt Byte Arrays als Methodenparamter zur Übergabe der Trägerbilder und Nachrichten).
 
-#### 4.2 Bilder mit 8-Bit Farbtiefe
-Die aktuelle Implementation des Algorithmus arbeitet ausschließlich mit einer Farbtiefe von 24 und 32 Bit. Ein Bild mit einer Farbtiefe von 8 oder 16 Bit wird von dem Algorithmus aktuell abgelehnt. Hier muss sich also noch weiter mit der Repräsentation solcher Bilder in BufferedImage beschäftigt und die Entscheidung gefällt werden, sie zukünftig zu unterstützen oder weiterhin abzulehnen.
+#### 4.2 Bilder unterschiedlicher Farbtiefen
+Die aktuelle Implementation des Algorithmus arbeitet ausschließlich mit Farbtiefen von 24 und 32 Bit. Bilder mit anderen Farbtiefen werden von der Implementation aktuell abgelehnt. Hier muss sich also noch weiter mit der Repräsentation solcher Bilder in BufferedImage beschäftigt und die Entscheidung gefällt werden, sie zukünftig zu unterstützen oder weiterhin abzulehnen.
 
 #### 4.3 Verbesserungen am Algorithmus
 Auch nach Umsetzung von Lösungen der genannten Probleme (Abschnitt 3) sind noch diverse Verbesserungen am entwickelten Algorithmus denkbar, beispielsweise sollten einfarbige Flächen (besonders vollständig durchsichtige) nur an ihren Rändern manipuliert werden, um den Algorithmus gegenüber bestimmten optischen steganalytischen Verfahren robuster zu machen. Da dies rechnerisch einigermaßen aufwändig ist und die Kapazität der Bilder zur Aufnahme versteckter Informationen verringert, sollte darüber nachgedacht werden, solche Verbesserungen in der Bibliothek nur optional anzubieten.
 
 #### 4.4 Algorithmus besser beschreiben
 Die bisherige Beschreibung des Algorithmus ist lediglich ein Entwurf und enthält z.B. noch keine Kennziffern der Steganalyse. Die Beschreibung sollte also vervollständigt werden.
+
+#### 4.5 Seeds (String vs. Long)
+Seeds werden aktuell als Longs übergeben, da die zur Verteilung der Nachricht verwendete Klasse (Random) Longs entgegennimmt. Man sollte über die Möglichkeit nachdenken, Seeds stattdessen von Strings repräsentieren zu lassen.
 
 ## Selina
 
