@@ -25,3 +25,6 @@ Das suchen nach bestimmten Tweets oder Hashtags ist auch möglich, jedoch begren
 * Tweets die älter als 9 Tage sind können nicht gesucht werden
 * Die Suchanfrage sollte auf 10 Schlüsselwörter limitiert sein
 * Die Suchanfragen können auch auf Komplexität limitiert sein
+
+![](https://user-images.githubusercontent.com/59344110/99554856-f6245280-29bf-11eb-9d76-f59e164084e1.jpg)
+https://developer.twitter.com/en/docs/twitter-api/v1/tweets/search/guides/standard-operators
