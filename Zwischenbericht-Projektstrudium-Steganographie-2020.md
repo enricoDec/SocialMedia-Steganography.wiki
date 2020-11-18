@@ -1,5 +1,16 @@
-# Social Media APIs
+# Inhalt
+1. [Social Media API](https://github.com/enricoDec/ProjektStudiumSteganography/wiki/Zwischenbericht-Projektstrudium-Steganographie-2020/_edit#social-media-apis)
+   1. [Reddit API & Imgur](https://github.com/enricoDec/ProjektStudiumSteganography/wiki/Zwischenbericht-Projektstrudium-Steganographie-2020/_edit#reddit-api--imgurmario-teklic)
+   2. [Instagramm API](https://github.com/enricoDec/ProjektStudiumSteganography/wiki/Zwischenbericht-Projektstrudium-Steganographie-2020/_edit#instagramm-apimario-fenzl)
+   3. [TikTok, YouTube und Dailymotion API](https://github.com/enricoDec/ProjektStudiumSteganography/wiki/Zwischenbericht-Projektstrudium-Steganographie-2020#tiktok-youtube-und-dailymotion-apirobert-dreyer)
+2. [Datenformate](https://github.com/enricoDec/ProjektStudiumSteganography/wiki/Zwischenbericht-Projektstrudium-Steganographie-2020/_edit#datenformate-steganografie)
+   1. [PNG](https://github.com/enricoDec/ProjektStudiumSteganography/wiki/Zwischenbericht-Projektstrudium-Steganographie-2020#png-henk-joas-lubig)
+   2. [JPEG und GIF](https://github.com/enricoDec/ProjektStudiumSteganography/wiki/Zwischenbericht-Projektstrudium-Steganographie-2020#jpeg-und-gif-selina-wernike)
+   3. [MP3](https://github.com/enricoDec/ProjektStudiumSteganography/wiki/Zwischenbericht-Projektstrudium-Steganographie-2020#mp3-richard-rudek)
+   4. [Video](https://github.com/enricoDec/ProjektStudiumSteganography/wiki/Zwischenbericht-Projektstrudium-Steganographie-2020#video-enrico-de-chadarevian)
+***
 
+# Social Media APIs
 
 ## Reddit API & Imgur(Mario Teklic)
 
