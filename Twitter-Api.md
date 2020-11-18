@@ -21,4 +21,7 @@ Die Twitter4J Bibliothek ermöglicht es einfacher als mit der Twitter REST API T
 ## Searching a Tweet
 Das suchen nach bestimmten Tweets oder Hashtags ist auch möglich, jedoch begrenzt.
 ### Einschränkung
-* maximal 300 Tweets oder Retweets in der Zeit von 3 Stunden. 
+* maximal 300 Tweets oder Retweets in der Zeit von 3 Stunden
+* Tweets die älter als 9 Tage sind können nicht gesucht werden
+* Die Suchanfrage sollte auf 10 Schlüsselwörter limitiert sein
+* Die Suchanfragen können auch auf Komplexität limitiert sein
