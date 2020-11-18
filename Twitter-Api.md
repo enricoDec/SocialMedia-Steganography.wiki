@@ -9,7 +9,7 @@ haben über Twitter zu posten.
 Außerdem benutzen wir die Twitter4j Bibliothek-> Twitter4J twitter4j-core-3.0.5.jar zu den dependencys hinzufügen.
 
 ## Post a Tweet 
-Die Twitter4J Bibliothek ermöglicht es einfacher als mit der Twitter REST API Tweets zu posten. Man kann nicht nur Texte, sondern auch Bilder und Videos posten, wobei es ein Limit der Größe der Medien gibt.
+Die Twitter4J Bibliothek ermöglicht es einfacher als mit der Twitter REST API Tweets zu posten. Man kann nicht nur Texte, sondern auch Bilder und Videos posten, wobei es ein Limit bei der Größe der Medien gibt.
 
 
 
