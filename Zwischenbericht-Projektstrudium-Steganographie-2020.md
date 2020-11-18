@@ -1,3 +1,20 @@
+# Projektstudium - Verborgene Nachrichten in Social Networks mittels Steganographie 2020
+
+
+### Teilnehmer:
+
+* Enrico de Chadarevian
+* Robert Dreyer
+* Omar El-Issa
+* Mario Fenzl
+* Henk-Joas Lubig
+* Richard Rudek
+* Mario Teklic
+* Selina Wernike
+
+### Dozent:
+
+* Thomas Schwotzer
 # Inhalt
 1. [Social Media API](https://github.com/enricoDec/ProjektStudiumSteganography/wiki/Zwischenbericht-Projektstrudium-Steganographie-2020/_edit#social-media-apis)
    1. [Reddit API & Imgur](https://github.com/enricoDec/ProjektStudiumSteganography/wiki/Zwischenbericht-Projektstrudium-Steganographie-2020/_edit#reddit-api--imgurmario-teklic)
@@ -35,67 +52,67 @@
 _*Subscription als Hintergrund-Deamon: automatische Abfrage nach x (einstellbar) Minuten ohne Mainthread zu blockieren._
 
 
-### Reddit
+## Reddit
 
-#### Login
+### Login
 
 OAuth2, implementiert in unserer Android App/AAR
 Nur für Posts nötig. Subscrubition und Download geht auch ohne.
 
-#### Suche
+### Suche
 
 Man kann jegliche Seite mit dem Suffix ".json" bzw. "/.json" aufrufen. Dort sind dann jegliche Informationen im JSON Format.
 So kann man dann also auch eine Suche auswerten, indem man den Suchlink mit .json aufruft und sich den body anschaut.
 Dafür hab ich ein POJO geschrieben. Mit GSON wird der String dann zum Objekt geparsed.
 
-#### Download
+### Download
 
 Mehrere Downloadlinks im POJO verfügbar mit unterschiedlichen Auflösungen.
 Dennoch ist im jedem Bild eine Komprimierung vorhanden.
 Beispiel: Upload über Imgur 69.008 Bytes. Nach Posten auf Reddit und anschließenden runterladen 68.982 Bytes. Das sind 26 Bytes weniger.
 
-#### Posten
+### Posten
 
 Möglich, indem man als Uploadplatform Imgur nimmt. Direkter Upload zu Reddit ist offiziell nicht möglich.
 Bei Reddit wird das Bild dann als PNG oder JPG gespeichert (über Parameter einstellbar).
 Posten nur mit gültigen Token also nur angemeldet möglich.
 Posten in einigen Subreddits nicht erlaubt. Es wird vor upload geprüft, ob subreddit uploads zulässt.
 
-#### Subscriben
+### Subscriben
 
 Subscriben über "Subreddit" möglich. In dem man alle x Minuten die neuesten x Posts auswertet und die Uploadzeiten vergleicht.
 
-#### Zugriffslimitierung
+### Zugriffslimitierung
 
 Pro User 30 API Signed-in-Requests pro Minute.
 
-#### Formate
+### Formate
 
 JPG, PNG
 
 
-### Imgur
+## Imgur
 
-#### Login
+### Login
 
 OAuth2, implementiert in unserer Android App/AAR
 Anmeldung zum posten nötig, wenn die Bilder über die Suche auf Imgur gefunden werden sollen.
 
-#### Suche
+### Suche
 
 Möglich durch body auswerten. Es wird ein JSON String zurückgegeben. Dafür hab ich ein POJO geschrieben. Mit GSON wird der String dann zum Objekt geparsed.
 
-#### Download
+### Download
 
 1 Downloadlink im POJO verfügbar.
 
-#### Posten
+### Posten
 
 Bild wird beim ersten mal posten komprimiert. Laut Diskussionen in Foren wird es von png zu jpg konvertiert und dann wieder als png zur Verfügung gestellt.
 Aufgefallen ist mir, dass wenn man ein Bild 1x hochlädt, danach runterlädt und dieses Bild dann wieder hochlädt, keine Komprimierung mehr stattfindet.
 Upload auch Anynom also ohne Anmeldung möglich. Dadurch können die Bilder auf Imgur aber durch die Suche nicht gefunden werden. Dennoch praktisch, da ich die Uploadfunktion bei Reddit benutze, da dort offizell kein Uploadentpoint angeboten wird.
 
-#### Subscriben
+### Subscriben
 
 Subscriben über die Suche bzw. Suchanfrage möglich. In dem man alle x Minuten die neuesten x Posts auswertet und die Uploadzeiten vergleicht.
 
@@ -103,7 +120,7 @@ Subscriben über die Suche bzw. Suchanfrage möglich. In dem man alle x Minuten 
 
 50 Bilder pro Stunde. (Ich denke 50 Bilder/Videos pro Stunde, das genau wurde aber leider nicht angegeben.)
 
-#### Formate 
+### Formate 
 
 JPEG, PNG, GIF, APNG, TIFF
 MP4, MPEG, AVI, WEBM, quicktime
@@ -143,13 +160,13 @@ Login nur möglich über Facebook Login Maske
 ### Hasttag suchen und folgen
 
 
-#### suchen
+#### Suchen
 
 - maximal 30 einzigartige Hashtags während laufender 7-Tage Periode
 - Access Token eines Nutzers mit Zugriffsrechten der verknüpften Facebook Seite
 - gibt hashtag id zurück
 
-#### Mit Hashtag Id suche nach recent Media
+#### Mit Hashtag Id suche nach Recent Media
 
 - nur öffentliche Bilder und Videos
 - nur Posts innerhalb der letzten 24 Stunden vor Anfrage
@@ -319,8 +336,8 @@ Seeds werden aktuell als Longs übergeben, da die zur Verteilung der Nachricht v
 
 ## JPEG und GIF (Selina Wernike)
 
-### Allgemein
-#### JPEG
+## Allgemein
+### JPEG
 JPEG ist ein verlusbelastetes Datenformart mit einem starken Kompressionsalgorithmus. Der grad des Verlustes lässt sich bei der Kompression Parametrisieren (Qualitätsfaktor 1 = hoher Verlsut, Qualitätsfaktor 10 = niedriger Verlust)
 
 **Die JPEG Kompression findet in fünf Schritten statt:**
@@ -330,11 +347,11 @@ JPEG ist ein verlusbelastetes Datenformart mit einem starken Kompressionsalgorit
 4. Quantisierung(verlust)
 5. Entropiekodierung(verlustfrei)
 
-#### GIF
+### GIF
 GIF ist wie auch PNG ein verlustfreies Bildformat. Es kann Transparenz darstellen und Animationen erzeugen. Es kann 265 verschieden Farben darstellen(weniger als JPEG).
 
-### Bisheriges Vorgehen
-#### JPEG
+## Bisheriges Vorgehen
+### JPEG
 1. Ansatz
 * Zuerst wurde versucht die Bytes direkt in das Codierte JPEG Format einzubeten. Dies war jedoch nicht möglich, da durch die Kodierung kleine         Änderungen zu großen Bildfehlern führen können oder zu einem Fehler beim Einlesen des JPEGs.
 2. Least Significant Bit(LSB)
@@ -342,7 +359,7 @@ GIF ist wie auch PNG ein verlustfreies Bildformat. Es kann Transparenz darstelle
 3. Henk-Algorithmus
 * Das Bild wurde mit dem **BufferedImage** decodiert und die Farbwerte mit dem Henkalgorithmus verändert.
 
-#### GIF 
+### GIF 
 Ein einzelnes GIF lässt sich wie andere verlustfreie Datenformate (z.B. PNG) mithilfe von **BufferedImage** auslesen und steganographisch bearbeiten. 
 
 Mit einem animierten GIF ist dies nicht möglich.
@@ -352,18 +369,18 @@ Bisherige Implementierungen haben es möglich gemacht, dass Gif nach der Zerlegu
 
 Für die Zerlegeung werden zwei Implementierungen genutzt. Die erste ist der Java ImageIO Reader. Dieser führt bei einigen GIFs zu einer IndexOutOfBounce Exception. In der zweiten Implementation wird daher die Klasse [GifDecoder](https://github.com/DhyanB/Open-Imaging) von Dhyan Blum für die Zerlegung benutzt.
 
-### Probleme
-#### JPEG
+## Probleme
+### JPEG
 Keine der genannten Ansätze kann für JPEG in der jetzigen Form umgesetzt werden. JPEG ist ein verlustbehaftetes Datenformat und daher können kleine Änderungen bei der encodierung verloren gehen.
 
-### Weiteres Vorgehen
-#### JPEG
+## Weiteres Vorgehen
+### JPEG
 * JPEG kommt im Moment nicht als mögliches Datenformat in Frage
 * Eventuell lässt sich das JPEG in ein verlustfreies JPEG umwandeln, alledings ist es sehr wahrscheinlich, dass es beim Hochladen auf eine Social Media Seite erneut verlustbehaftet komprimiert wird. Das kann bei Bedarf nochmal getestet werden.
 * Einen De- und Encoder schreiben der die Quantisierung der versteckten Daten umgeht. Dies ist sehr aufwendig und erfordert viel wissen um die Kompressionsalgorithmen hinter JPEG.
 * Möglich ist es jedoch, so gibt es z.B das Programm [jphide](https://github.com/h3xx/jphs) um Dateien in einer JPEG Datei zu verstecken.
 
-#### GIF
+### GIF
 * Für die einzelnen steganografischen GIF Frames sind Tests nötig, außerdem muss getestet werden ob beim zusammensetzen der Frames die Informationen erhalten bleiben.
 
 ***
