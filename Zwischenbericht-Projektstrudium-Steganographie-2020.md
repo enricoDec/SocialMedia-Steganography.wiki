@@ -17,7 +17,7 @@
 * Thomas Schwotzer
 # Inhalt
 1. [Social Media API](https://github.com/enricoDec/ProjektStudiumSteganography/wiki/Zwischenbericht-Projektstrudium-Steganographie-2020/_edit#social-media-apis)
-   1. [Reddit API & Imgur](https://github.com/enricoDec/ProjektStudiumSteganography/wiki/Zwischenbericht-Projektstrudium-Steganographie-2020/_edit#reddit-api--imgurmario-teklic)
+   1. [Reddit API & Imgur API](https://github.com/enricoDec/ProjektStudiumSteganography/wiki/Zwischenbericht-Projektstrudium-Steganographie-2020/_edit#reddit-api--imgurmario-teklic)
    2. [Instagramm API](https://github.com/enricoDec/ProjektStudiumSteganography/wiki/Zwischenbericht-Projektstrudium-Steganographie-2020/_edit#instagramm-apimario-fenzl)
    3. [Twitter API](https://github.com/enricoDec/ProjektStudiumSteganography/wiki/Zwischenbericht-Projektstrudium-Steganographie-2020#twitter-apiomar-el-issa)
    4. [TikTok, YouTube und Dailymotion API](https://github.com/enricoDec/ProjektStudiumSteganography/wiki/Zwischenbericht-Projektstrudium-Steganographie-2020#tiktok-youtube-und-dailymotion-apirobert-dreyer)
@@ -30,7 +30,7 @@
 
 # Social Media APIs
 
-## Reddit API & Imgur(Mario Teklic)
+## Reddit API & Imgur API (Mario Teklic)
 
 ### Momentaner Status:
 
