@@ -17,7 +17,7 @@
 * Thomas Schwotzer
 # Inhalt
 1. [Social Media API](#social-media-apis)
-   1. [Reddit API & Imgur API](#reddit-api--imgurmario-teklic)
+   1. [Reddit API & Imgur API](#Reddit API & Imgur API (Mario Teklic))
    2. [Instagramm API](#instagramm-apimario-fenzl)
    3. [Twitter API](#twitter-apiomar-el-issa)
    4. [TikTok, YouTube und Dailymotion API](#tiktok-youtube-und-dailymotion-apirobert-dreyer)
