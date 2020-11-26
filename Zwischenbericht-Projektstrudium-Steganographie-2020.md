@@ -254,9 +254,9 @@ Dailymotion bietet zwar den Upload der Files in den unterschiedlichsten Formaten
 
 ## Vimeo
 ### Allgemein
-Eine Verwendung von Vimeo ist für dieses Projekt ebenfalls ist nicht möglich.
-Das liegt daran das es in Java nicht möglich ist Videos im .mp4 Container steganographisch zu kodieren.
-Vimeo bietet zwar den Upload der Files in den unterschiedlichsten Formaten an, diese werden jedoch Intern wieder zu .mp4 konvertiert.
+Vimeo ist zwar für eine sehr hohe Qualität der Videos bekannt, eine Verwendung von Vimeo ist für dieses Projekt ebenfalls ist nicht möglich.
+Auch hier liegt es an der Internen Konvertierung der Formate zu .mp4 und den damit verbunden Datenverlust.
+
 
 ***
 ## Persistenz für API Keywords und Zeitpunkt der letzten Suchanfrage(Robert Dreyer)
