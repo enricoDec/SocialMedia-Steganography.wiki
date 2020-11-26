@@ -254,7 +254,7 @@ Dailymotion bietet zwar den Upload der Files in den unterschiedlichsten Formaten
 
 ## Vimeo
 ### Allgemein
-Vimeo ist zwar für eine sehr hohe Qualität der Videos bekannt, eine Verwendung von Vimeo ist für dieses Projekt ebenfalls ist nicht möglich.
+Vimeo ist zwar für eine sehr hohe Qualität der Videos bekannt, eine Verwendung von Vimeo ist jedoch für dieses Projekt ebenfalls ist nicht möglich.
 Auch hier liegt es an der Internen Konvertierung der Formate zu .mp4 und den damit verbunden Datenverlust.
 
 
