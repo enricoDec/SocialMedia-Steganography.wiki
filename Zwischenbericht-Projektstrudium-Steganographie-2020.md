@@ -235,62 +235,40 @@ https://developer.twitter.com/en/docs/twitter-api/v1/tweets/search/guides/standa
 ## TikTok, YouTube und Dailymotion API(Robert Dreyer)
 
 ## TIKTOK
-- keine API = nicht möglich
+Da TikTok über keine API verfügt ist die Nutzung von TikTok nicht möglich.
 
 ## YOUTUBE-API 
 ### Allgemein
-- nicht möglich durch reine API Nutzung -> 3rd Party notwendig bei download 
-- Youtubes interne Komprimierung problematisch
-- konvertiert anscheinend alle Videos zu MP4
-
-### 1) upload (nicht implementiert)
-- komprimiert MP4 und in MP4 enthaltene MP3 -> Video muss so steganographiert werden das die Komprimierung keine Daten löscht  
-- public upload von Videos via Youtube-API nur möglich mit Prüfung von google
- (public upload notwendig damit man die Videos überhaupt finden kann)(Prüfungsdauer 4-6 Wochen, ich habe keine Ahnung was hier die Kriterien sind, 
-  man muss jedoch ein Video einsenden wie/wozu man den Upload verwendet : "Reichen Sie ein YouTube-Video ein, in dem gezeigt wird, 
-  wie Sie die Daten aus diesen Bereichen in der Anwendung nutzen möchten.")
-- falls Prüfung erfolgreich trotzdem relativ limitiert: Google gibt pro Tag 10 000 "Quotas" - 1 Upload kostet 1600 Quotas d.h. pro Tag maximal 6 Uploads (9600 Qoutas)
-- upload titel muss relativ "einzigartig" sein um das video überhaupt auffindbar zu machen ( sonst wird nach meistgeklickten oder anderen Faktoren sortiert)
-
-### 2) suche (implementiert)
-- möglich via Youtube-API 
-- begrenzt durch Quotas : 1 Search-Abfrage 100 Quotas also 100 Anfragen pro Tag
-- suchwort/titel muss ziemlich genau dem upload titel entsprechen um gefunden zu werden 
-
-### 3) download (implementiert)
-- nicht gewünscht von Google daher auch keine API Lösung möglich -> 3rd Party notwendig -> Ich verwende dafür eine YT-Downloader Website (https://ymp4.download) 
-	-"steife" Implementierung (falls die dafür verwendete Website ihre URLs, die Funktionsweise, ihre HTML response abändert, ganz ausfällt usw. 
-         funktioniert der Download nicht mehr)
-- rechtlich problematisch
-- 3rd Party Ansatz via website "https://ymp4.download/" (schon funktionsfähig)
-- es gibt keine pure Java Library mehr die das downloaden eines Youtube Videos übernimmt, ich habe bisher nur Android Projekte dazu auf GitHub gesehen diese jedoch noch nicht gelesen (weiterer möglicher Ansatz)
-
+Eine Verwendung von Youtube ist für dieses Projekt ist nicht möglich.
+Das liegt daran das es in Java nicht möglich ist Videos im .mp4 Container steganographisch zu kodieren.
+Youtube bietet zwar den Upload der Files in den unterschiedlichsten Formaten an, diese werden jedoch Intern wieder zu .mp4 konvertiert.
+Des weiteren ist es nur von Google geprüften APIs möglich die Upload Funktion zu verwenden.
 
 
 ## Dailymotion
 ### Allgemein
-- quasi 1:1 wie bei YouTube jedoch ohne die Prüfung bevor man Uploaden darf
-- nicht möglich durch reine API Nutzung -> 3rd Party notwendig bei download 
-- Dailymotions interne Komprimierung Problematisch
-- konvertiert anscheinend alle Videos zu MP4
+Eine Verwendung von Dailymotion ist für dieses Projekt ebenfalls ist nicht möglich.
+Das liegt daran das es in Java nicht möglich ist Videos im .mp4 Container steganographisch zu kodieren.
+Dailymotion bietet zwar den Upload der Files in den unterschiedlichsten Formaten an, diese werden jedoch Intern wieder zu .mp4 konvertiert.
 
-### 1) upload (noch nicht Implementiert)
-- komprimiert MP4 und in MP4 enthaltene MP3 -> Video muss so steganographiert werden das die Komprimierung keine Daten löscht   
-- falls Prüfung erfolgreich trotzdem relativ limitiert: ähnlich wie bei Youtube
-- upload titel muss relativ "einzigartig" sein um das video überhaupt auffindbar zu machen ( sonst wird nach meistgeklickten oder anderen Faktoren sortiert)
+## Vimeo
+### Allgemein
+Eine Verwendung von Vimeo ist für dieses Projekt ebenfalls ist nicht möglich.
+Das liegt daran das es in Java nicht möglich ist Videos im .mp4 Container steganographisch zu kodieren.
+Vimeo bietet zwar den Upload der Files in den unterschiedlichsten Formaten an, diese werden jedoch Intern wieder zu .mp4 konvertiert.
 
-### 2) suche (noch nicht implementiert)
-- möglich via Dailymotion-API 
-- begrenzt durch Quotas ähnlich wie bei Google
-- suchwort/titel muss ziemlich genau dem upload titel entsprechen um gefunden zu werden 
+***
+## JSONPersistentManager (Robert Dreyer)
+### Persistenz der für die SocialMedia Klassen notwendigen Suchparameter
+Da nach einem Schließen der Anwendung die nicht konstanten Variablen der Klassen verloren gehen, müssen die Keywords auf denen ein Social Media subscribed wird persistiert werden. 
+Um zu vermeiden das bereits heruntergeladene Bilder/Videos etc. mehrfach heruntergeladen werden, wird zu jeder Abfrage an die jeweilige API auch der Zeitpunkt er letzten Suchanfrage gespeichert.
+Das Format ist hierbei JSON.
+Da es nicht möglich ist aus der Library heraus auf den Internen Speicher eines Android Gerätes zuzugreifen, muss der Nutzer der Library ein Interface ```JSONPersistentHelper``` Implementieren, welches Android spezifische Funktionen für den Zugriff realisiert. Eine funktionierende Beispiel Implementation dieses Interfaces ist bereits vorhanden(schreiben eines Strings im JSON Format in eine .json Datei / lesen und Rückgabe dieser .json Datei in einem String im JSON Format). Das Interface funktioniert als Schnittstelle zwischen dem Android Gerät und der ```JSONPersistentManager``` Klasse. Die implementierende Klasse muss Zugriff auf den Context der Activity haben.
 
-### 3) download (noch nicht implementiert)
-- nicht gewünscht von Dailymotion daher auch keine API Lösung möglich -> 3rd Party notwendig -> Ich verwende dafür eine Dailymotion-Downloader Website (https://ymp4.download/en4/dailymotion-video-downloader-mp4/) 
-	-"steife" Implementierung (falls die dafür verwendete Website ihre URLs, die Funktionsweise, ihre HTML response abändert, ganz ausfällt usw. 
-         funktioniert der Download nicht mehr)
-- rechtlich problematisch
-- 3rd Party Ansatz via website "https://ymp4.download/" (noch nicht Implementiert)
-- es gibt keine pure Java Library mehr die das downloaden eines Dailymotion Videos übernimmt, ich habe bisher nur Android Projekte dazu auf GitHub gesehen diese jedoch noch nicht gelesen (weiterer möglicher Ansatz)
+Der ```JSONPersistentManager``` ist der Controller und ermöglicht das lesen und schreiben der persistierten bzw. zu persistieren Daten für die Library Internen Klassen.
+
+Der ```JSONPersistentManager``` muss zum Start der Anwendung ein ```JSONPersistentHelper``` via Setter übergeben bekommen!
+
 
 ***
 
