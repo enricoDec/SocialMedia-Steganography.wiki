@@ -21,6 +21,7 @@
    2. [Instagramm API](#instagramm-apimario-fenzl)
    3. [Twitter API](#twitter-apiomar-el-issa)
    4. [TikTok, YouTube und Dailymotion API](#tiktok-youtube-und-dailymotion-apirobert-dreyer)
+   5. [Persistenz für API Keywords und Zeitpunkt der letzten Suchanfrage] (#persistenz-für-aPI-keywords-und-zeitpunkt-der-letzten-suchanfragerobert-dreyer)
 2. [Datenformate](#datenformate-steganografie)
    1. [PNG](#png-henk-joas-lubig)
    2. [JPEG und GIF](#jpeg-und-gif-selina-wernike)
@@ -258,7 +259,7 @@ Das liegt daran das es in Java nicht möglich ist Videos im .mp4 Container stega
 Vimeo bietet zwar den Upload der Files in den unterschiedlichsten Formaten an, diese werden jedoch Intern wieder zu .mp4 konvertiert.
 
 ***
-## JSONPersistentManager (Robert Dreyer)
+## Persistenz für API Keywords und Zeitpunkt der letzten Suchanfrage (Robert Dreyer)
 ### Persistenz der für die SocialMedia Klassen notwendigen Suchparameter
 Da nach einem Schließen der Anwendung die nicht konstanten Variablen der Klassen verloren gehen, müssen die Keywords auf denen ein Social Media subscribed wird persistiert werden. 
 Um zu vermeiden das bereits heruntergeladene Bilder/Videos etc. mehrfach heruntergeladen werden, wird zu jeder Abfrage an die jeweilige API auch der Zeitpunkt er letzten Suchanfrage gespeichert.
