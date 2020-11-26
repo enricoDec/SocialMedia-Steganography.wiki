@@ -259,7 +259,7 @@ Das liegt daran das es in Java nicht möglich ist Videos im .mp4 Container stega
 Vimeo bietet zwar den Upload der Files in den unterschiedlichsten Formaten an, diese werden jedoch Intern wieder zu .mp4 konvertiert.
 
 ***
-## Persistenz für API Keywords und Zeitpunkt der letzten Suchanfrage (Robert Dreyer)
+## Persistenz für API Keywords und Zeitpunkt der letzten Suchanfrage(Robert Dreyer)
 ### Persistenz der für die SocialMedia Klassen notwendigen Suchparameter
 Da nach einem Schließen der Anwendung die nicht konstanten Variablen der Klassen verloren gehen, müssen die Keywords auf denen ein Social Media subscribed wird persistiert werden. 
 Um zu vermeiden das bereits heruntergeladene Bilder/Videos etc. mehrfach heruntergeladen werden, wird zu jeder Abfrage an die jeweilige API auch der Zeitpunkt er letzten Suchanfrage gespeichert.
