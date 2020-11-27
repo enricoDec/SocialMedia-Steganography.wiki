@@ -242,7 +242,7 @@ Da TikTok über keine API verfügt ist die Nutzung von TikTok nicht möglich.
 ### Allgemein
 Eine Verwendung von Youtube ist für dieses Projekt ist nicht möglich.
 Das liegt daran das es in Java nicht möglich ist Videos im .mp4 Container steganographisch zu kodieren.
-Youtube bietet zwar den Upload der Files in den unterschiedlichsten Formaten an, diese werden jedoch Intern wieder zu .mp4 konvertiert.
+Youtube bietet zwar den Upload der Files in den unterschiedlichsten Formaten an, diese werden jedoch Intern wieder zu .mp4 konvertiert/rekodiert.
 Des weiteren ist es nur von Google geprüften APIs möglich die Upload Funktion zu verwenden.
 
 
@@ -250,12 +250,12 @@ Des weiteren ist es nur von Google geprüften APIs möglich die Upload Funktion 
 ### Allgemein
 Eine Verwendung von Dailymotion ist für dieses Projekt ebenfalls ist nicht möglich.
 Das liegt daran das es in Java nicht möglich ist Videos im .mp4 Container steganographisch zu kodieren.
-Dailymotion bietet zwar den Upload der Files in den unterschiedlichsten Formaten an, diese werden jedoch Intern wieder zu .mp4 konvertiert.
+Dailymotion bietet zwar den Upload der Files in den unterschiedlichsten Formaten an, diese werden jedoch Intern wieder zu .mp4 konvertiert/rekodiert.
 
 ## Vimeo
 ### Allgemein
 Vimeo ist zwar für eine sehr hohe Qualität der Videos bekannt, eine Verwendung von Vimeo ist jedoch für dieses Projekt ebenfalls ist nicht möglich.
-Auch hier liegt es an der Internen Konvertierung der Formate zu .mp4 und den damit verbunden Datenverlust.
+Auch hier liegt es an der Internen Konvertierung/Rekodierung der Formate zu .mp4 und den damit verbunden Datenverlust.
 
 
 ***
