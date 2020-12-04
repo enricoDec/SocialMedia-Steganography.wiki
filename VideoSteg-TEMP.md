@@ -4,9 +4,14 @@
 
 2. [Unterstützte Formate](#Unterstützte-Formate)
 3. [Unterstützte API's](#unterstützte-apis)
+   1. [Reddit](#reddit)
+   2. [Imgur](#imgur)
 4. [Mögliche Funktionen](#Mögliche-Funktionen)
 5. [Social media API's](#Social-media-APIs)
+   1. [Beispiel](#name-der-api-vorname-nachname)
 6. [Datenformate](#Datenformate)
+   1. [Beispiel](#datenformat-vorname-nachname)
+   2. [Video](#video-enrico-gamil-toros-de-chadarevian)
 
 ## Implementierte Funktionen:
 ### Video Steganographie
