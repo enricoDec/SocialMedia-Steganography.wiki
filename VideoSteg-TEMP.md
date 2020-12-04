@@ -24,7 +24,6 @@
 - Multi-threading zum Decodieren
 - Multi-threading zum Encodieren
 - In-Memory Encodierung und Decodierung
-- Debug Option zum debuggen
 - Unit und Integration Tests
 
 Das Erstellen von Klassen mit welchen man Datenformate steganographisch bearbeiten kann.
