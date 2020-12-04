@@ -25,7 +25,7 @@ Die Interaktion mit verschieden Social Media Platformen ist über die Bibliothek
 
 `Code Beispiel`
 
-### Unterstützte API
+### Unterstützte API's
 #### Name der API:
 * Was ist damit möglich?
 * Für welche Datenformate wurde getestet?
