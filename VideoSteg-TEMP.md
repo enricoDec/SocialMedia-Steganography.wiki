@@ -20,6 +20,7 @@
 - Encodierung des Payload durchs "Henk-Algorithmus"
 - Encodierung der Encodierte Buffered Images zum Video (Es wird immer zum .avi, benutztes Codec ist png)
 - Decodierung eines Encodiertes Video
+- Demuxing von Audio und Remuxing (Audio wird im Steganographischen Video original gehalten)
 - Multi-threading zum Decodieren
 - Multi-threading zum Encodieren
 - In-Memory Encodierung und Decodierung
@@ -170,14 +171,30 @@ Informationen zur API:
 
 ## Video (Enrico Gamil Toros de Chadarevian)
 ### Allgemein
-* Informationen zum Datenformat.
-* Besonderheiten
-### Bisheriges Vorgehen
-* Ideen
-* Was wurde bisher ausprobiert / Ansätze
-* Bisheriger Ablauf
+Enkodierung schritte Übersicht:
+* Video -> Frames
+* Frames -> Pictures
+* Pictures -> Henk Algo
+* Encoded Pictures -> Video
+
+Dekodierung schritte Übersicht:
+* Video -> Frames
+* Frames -> Pictures
+* Pictures -> Henk Algo
+
+#### Enkodierung
+Ein Video wird ausgelesen und als byte[] interpretiert. Durch FFmpeg wird das Video zu unterschiedliche Streams dekodiert, alle Streams außer Video und Audio streams wergen ignoriert. Audio Stream wird als temporäre Datei gespeichert. 
+Ein so genanntes Frame consumer liest aus dem Video Stream die einzelne Frames aus und konvertiert jede zu einem Buffered Image. Die Bilder werden dann durchs "Henk-Algorithmus" enkodiert. Die enkodierte Bilder und das originale Audio stream werden dann durchs Video Encoder wieder zu einem Video enkodiert.
+
+### Dekodierung
+Steganographisches Video wird ausgelesen und als byte[] interpretiert und wie bei der Enkodierung dekodiert. Die einzelnen Bilder werden dann durchs „Henk-Algorithmus“ dekodiert. Alle bytes die dekodierte werden, werden zusammen gefugt und voilà.
+
 ### Probleme
-* Wo treten Probleme auf?
-* Gibt es Lösung für die Probleme?
-### Weiteres Vorgehen
-* Was muss zur Vollendung getan werden?
+* .AVI wird von meisten Social medias re-enkodiert zu .mp4 mit h266 codec (Mehr als 80% verlust der enkodierte Informationen)
+
+* Video auf Could-Platform hochladen und link auf Social Medias posten
+* Encoder und Alghoritmus implementieren, der mit h266 ungehen kann
+### TODO
+* JSON Config datei zur Configuration (Pfad zu FFmpeg, multithreading etc..)
+* Logger
+* Progress Subscription 
