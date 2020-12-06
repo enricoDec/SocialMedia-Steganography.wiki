@@ -18,13 +18,12 @@
 - Decodieren eines Video zu Buffered Images (Unterstützte Formate [hier](https://ffmpeg.org/ffmpeg-codecs.html#Video-Decoders))
 - Verteilung der Encodierung des Payload in decodierte Buffered Images
 - Encodierung des Payload durchs "Henk-Algorithmus"
-- Encodierung der Encodierte Buffered Images zum Video (Es wird immer zum .avi, benutztes Codec ist png)
+- Encodierung der Encodierte Buffered Images zum Video (Es wird immer zum .avi)
 - Decodierung eines Encodiertes Video
 - Demuxing von Audio und Remuxing (Audio wird im Steganographischen Video original gehalten)
-- Multi-threading zum Decodieren
-- Multi-threading zum Encodieren
+- Multi-threading zum Decodieren implementiert
+- Multi-threading zum Encodieren implementiert
 - In-Memory Encodierung und Decodierung
-- Unit und Integration Tests
 
 Das Erstellen von Klassen mit welchen man Datenformate steganographisch bearbeiten kann.
 Dazu gehört das **encodieren**, mit welchem man ein Video und eine zu verschlüsselnde Payload übergibt. Anschließend wird die Payload im Video versteckt und dieses bearbeitete zurückgegeben.
@@ -94,34 +93,12 @@ Dazu gehört das **encodieren**, mit welchem man ein Video und eine zu verschlü
 
 **Videoformate:**
 * Input Carrier darf alle [hier](https://ffmpeg.org/ffmpeg-codecs.html#Video-Decoders) gelistete Formate haben
-* Output ist immer .AVI
+* Output ist immer .AVI (codec ...)
 
 **Audioformate:**
 * MP3,...
 
-Die Interaktion mit verschieden Social Media Platformen ist über die Bibliothek ist möglich. Dies beinhaltet das **Anmelden**, **Hochladen** und **Herunterladen** von Inhalten, sowie das Subsciben zu einem Service der in regelmäßigen Abständen Daten zu einem bestimmten Keyword downloaded.
-
-`Code Beispiel`
-
-### Unterstützte API's
-#### Name der API:
-* Was ist damit möglich?
-* Für welche Datenformate wurde getestet?
- 
-_Ein Beispiel das ich mal geschrieben hatte_
-#### Reddit:
-Das **Anmelden** bei Reddit funktioniert über eine automatische? Tokengenerierung mit Outh2.
-
-Mit Reddit ist es möglich Steganograhische Daten **hochzuladen** und auch wieder **herunterzuladen**. Bisher funktionierte der Upload eines PNGs der mit dem Henk-Algorithmus steganographisch bearbeitet wurde. Nach dem Herunterladen konnten die Daten über den Algorithmus entnommen werden.
-
-Das **Subscriben** zu einem zu einem Subreddit ist ebenfalls möglich und kann bis zu 30 Anfragen pro Minute umsetzen.
-
-`Code Beispiel`
-#### Imgur:
-Ebenso wie bei Reddit läuft die **Anmeldung** über OAuth2.
-`Code Beispiel`
-
-
+....
 
 ## Mögliche Funktionen:
 ### Überschrift
@@ -133,40 +110,16 @@ Ebenso wie bei Reddit läuft die **Anmeldung** über OAuth2.
 ### JPEG Steganographie
 Das steghanographische Bearbeiten eines JPEGs ist nich möglich, da es sich um ein verlustbehaftetes Datenformat handelt und kleine Änderungen an den Pixelwerten bei der Kompression verloren gehen. 
 
-# Social media API's
-## Name der API (Vorname Nachname)
-### Allgemein
-Informationen zur API:
-* Was ist es für eine Social Media?
-* Bietet der Dienst eine API an?
-* Welche API's wurden genutzt?
-### Funktionen
-* Anmelden
-* Posten
-* Suchen
-* Downloaden
-### Probleme
-* Welche Funktionen waren schwierig umzusetzen und warum?
-* Was funktioniert nicht und warum?
-* Welche Ansätze wurden verworfen?
-* Welche Probleme konnten gelöst werden
+### MP4 H264
+Da alle Informationen aller Frames zu speichern sehr schnell zu einer risigen Datenmenge führen würde, versuchen die meisten codecs diese  irgendwie zu reduziren. Das heisst auch die meisten Video formate sind verlustbehaftet.
+Die Idee war aber ein H264 codiertes Video direkt zu decodieren und encodieren, ohne erst das Video zu einzelne Bildern zu konvertiern, um zu vermeiden, dass das Payload in irgendeiner stelle geschriben wird die villeicht später komprimiert wird. 
+Eine mögliche lösung dafür ist das Payload mittels manipulation der MVs des Video zu enkodieren.
+Dafür braucht man ein tool was MVs eines Video auslesen, manipulieren und schreiben kann. 
+Moglichkeit 1, man schreibt dieses tool selbst, dass heisst ein de- und enkoder selbst zu implementieren und das für jedes codec was man unterstüzen will. Möglich, aber eine sehr grosse Aufgabe. 
+Zweite Variante ein schon existierenden zu benutzten. Ich konnte aber nicht viele libraries die in Java geschrieben sind finden, die es ermöglichen Video zu decodieren und encodieren. Eigentlich nur eine "pure" Java library, [**Jcodec**](https://github.com/jcodec/jcodec) (sehr schlecht dokumentiert). Grund dafür ist wahscheinlich, dass Videoverarbeitung sehr platformabhängig ist und platformabhängigkeit in Java ist schwer zu programmieren und macht wenig sinn. Ein weiteres Grund ist, um Video zu en- und dekodieren muss man viel mit arbeitsspeicher arbeiten, was ja in Java kaum direkt einflussbar ist.
 
-### Weiteres Vorgehen
-* Was muss noch getan werden zu Vervollständigung?
-# Datenformate
-## Datenformat (Vorname Nachname)
-### Allgemein
-* Informationen zum Datenformat.
-* Besonderheiten
-### Bisheriges Vorgehen
-* Ideen
-* Was wurde bisher ausprobiert / Ansätze
-* Bisheriger Ablauf
-### Probleme
-* Wo treten Probleme auf?
-* Gibt es Lösung für die Probleme?
-### Weiteres Vorgehen
-* Was muss zur Vollendung getan werden?
+
+...
 
 ## Video (Enrico Gamil Toros de Chadarevian)
 ### Allgemein
@@ -192,7 +145,7 @@ Steganographisches Video wird ausgelesen und als byte[] interpretiert und wie be
 * .AVI wird von meisten Social medias re-enkodiert zu .mp4 mit h266 codec (Mehr als 80% verlust der enkodierte Informationen)
 
 * Video auf Could-Platform hochladen und link auf Social Medias posten
-* Encoder und Alghoritmus implementieren, der mit h266 ungehen kann
+* Encoder und Alghoritmus implementieren, der direkt mit h266 ungehen kann
 ### TODO
 * JSON Config datei zur Configuration (Pfad zu FFmpeg, multithreading etc..)
 * Logger
