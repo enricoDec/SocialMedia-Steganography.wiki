@@ -100,13 +100,6 @@ Dazu gehört das **encodieren**, mit welchem man ein Video und eine zu verschlü
 
 ....
 
-## Mögliche Funktionen:
-### Überschrift
-* Was wird noch umgesetzt?
-## Nicht möglich:
-### Überschrift
-* Alles was verworfen wurde und warum
-
 ### JPEG Steganographie
 Das steghanographische Bearbeiten eines JPEGs ist nich möglich, da es sich um ein verlustbehaftetes Datenformat handelt und kleine Änderungen an den Pixelwerten bei der Kompression verloren gehen. 
 
