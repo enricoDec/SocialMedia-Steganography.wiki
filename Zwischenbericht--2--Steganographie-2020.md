@@ -497,6 +497,19 @@ public interface AuthStrategy {
 ```
 
 Es gibt eine `BasicAbstractAuthStrategy` Implementation, welche einige Methoden bereits vorab implementiert.
+Die Basic Implementation, implementiert Runnable. 
+Die überschriebene run-Methode sieht folgendermaßen aus:
+```java
+@Override
+public void run() {
+  View v = OAuthMainActivity.getMainActivityInstance().findViewById(R.id.dummyBtn);
+  v.setOnClickListener(this.refresh());
+  v.callOnClick();
+}
+```
+
+Dadurch, kann am Ende einer Authentifizierung, ein Scheduled Thread erstellt werden, welcher immer nach 60 Minuten den Accesstoken automatisch erneuert.
+
 Es muss je SocialMedia dann noch folgende Methoden implementiert werden:
 
 ```java
