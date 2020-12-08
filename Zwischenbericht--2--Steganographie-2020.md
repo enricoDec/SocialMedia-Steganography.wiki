@@ -31,6 +31,11 @@
    2. [JPEG und GIF](#jpeg-und-gif-selina-wernike)
    3. MP3
    4. Video
+3. Android Archive
+   1. Aufbau
+   2. Funktionalität
+   3. Umgesetzt
+   4. Einbau in anderes Android Projekt
 ***
 # Nutzen
 ## Implementierte Funktionen
@@ -376,3 +381,185 @@ Auch das Zusammenfügen der einzelnen Frames ist umständlich, da die Metadaten 
 * Es kann ebenfalls versucht werden Farben zu ergänzen, wenn die Farbtabelle nicht voll ist.
 
 ***
+
+# Android Archive (Mario Teklic)
+## Allgemein
+Die Android Library soll praktisch als Authentication Manager dienen.
+In der Library wird die Logik des OAuth2-flow für das spezifische Netzwerk (Bspw. Reddit, Imgur, Twitter, ...)
+implementiert.
+
+Da das OAuth2 Protokoll ein Refreshtoken vorsieht und der Accesstoken nach 60 Minuten ungültig wird, ist es nötig einen automatischen 
+refresh durchzuführen.
+
+## Aufbau
+Der OAuth2 Flow ist im Prinzip bei allen Netzwerken ähnlich, unterscheidet sich aber in einigen entscheidenden Sachen, weshalb man nicht einfach eine einzige Implementation für alle Netzwerke nutzen kann.
+
+Die Netzwerke fordern beispielsweise spezielle Parameter im request, welche in anderen wiederum nicht vorgesehen sind und woran ein request scheitern kann.
+
+### Nötige Paramter 
+Beim starten der App werden sogenannte `NetworkParcel`'s erstellt.
+Jedes Netwerk hat ein NetworkParcel und jedes Parcel beinhaltet folgende Informationen:
+
+Erstellt werden kann ein NetworkParcel folgendermaßen:
+
+```java
+np = new NetworkParcel.Builder()
+                            .withNetworkName(networkName)
+                            .withTokenInformation(tokenInformation)
+                            .withAuthStrategy(new RedditAuthStrategy(authInformation))
+                            .withSocialMedia(reddit)
+                            .build();
+```
+* NetworkName (String) 
+** Beispie: "reddit"
+
+* TokenInformation (TokenInformation): 
+** Beinhaltet Token, AccessToken und RefreshToken sowieso den Key der zum speichern in SharedPrefs benutzt wird
+** Außerdem hat jeder Token einen Timestamp, welcher den Erstellungszeitpunkt/Empfangszeitpunkt darstellt.
+** Der Name des Netzwerkes
+** Es wird versucht, mit dem Key des Netzwerkes für die SharedPrefs, ein TokenInformation-Objekt wiederherzustellen. Wird keins gefunden, wird ein Objekt initial, nur mit dem Name des Netzwerkes erstellt:
+```java
+TokenInformation tokenInformation = getTokenInformationByNetworkNameFromSharedPref(network);
+if (tokenInformation == null) {
+   tokenInformation = new TokenInformation(network.replace(Constants.TOKEN_OBJ_SUFFIX, ""));
+}
+```
+hierdurch wird automatisch im Constructor der Key für die SharedPrefs generiert.
+
+* AuthStrategy 
+** Explizite Implementation vom AuthStrategy Interface, hier bspw. RedditAuthStrategy
+
+* SocialMedia
+** Das SocialMedia-Objekt aus der Jar Library.
+** Da einem das NetworkParcel immer zur Verfügung stellt, kann man nach einem erfolgreichen refresh den Token im SocialMediaobjekt ändern und dann dem Nutzer zur Verfügung stellen.
+
+Das NetworkParcel bündelt also jegliche Informationen und Funktionen, welche benötigt werden um einen Nutzer bei einem Netzwerk zu authentifizieren.
+Alle NetworkParcels werden in einer Map gespeichert, wobei der Netzwerkname den Key der Map darstellt.
+
+```java
+this.parcelMap.put(np.getNetworkName(), np);
+```
+
+**Info:**
+Jedes Model hat ein Builder Pattern, was die Übersicht beim erstellen erleichtern soll.
+
+### Authentifizierungsflow
+Da wie bereits erwähnt, jedes Netzwerk einen ähnlichen aber nicht gleiche Vorgang beim Authentifizieren hat, habe ich mich für ein Strategy Pattern entschieden, um unterschiedliche Implementationen für den Authentifizirungsflow zu ermöglichen.
+
+Das Interface der Strategy sieht folgende Methoden vor, welche zwanghaft implementiert werden müssen.
+
+```java
+public interface AuthStrategy {
+
+    /**
+     * Represents the oauth2 authorization flow
+     */
+    View.OnClickListener authorize();
+
+    /**
+     * Represents the oauth2 access token & refresh token retrieving flow
+     */
+    View.OnClickListener token();
+
+    /**
+     * Represents the oauth2 refresh token flow
+     */
+    View.OnClickListener refresh();
+
+    /**
+     * @return Authorization information
+     */
+    AuthInformation getAuthInformation();
+
+    void setAuthInformation(AuthInformation authInformation);
+
+    /**
+     *
+     * @param context
+     * @param network Example "reddit", "imgur", ...
+     * @return Returns current token information for a specific network.
+     */
+    TokenInformation getTokenInformation(Context context, String network);
+
+    /**
+     * Stores the token information in the shared preferences.
+     * @param context
+     * @param tokenInformation
+     */
+    void applyTokenInformation(Context context, TokenInformation tokenInformation);
+}
+```
+
+Es gibt eine `BasicAbstractAuthStrategy` Implementation, welche einige Methoden bereits vorab implementiert.
+Es muss je SocialMedia dann noch folgende Methoden implementiert werden:
+
+```java
+    @Override
+    public abstract View.OnClickListener authorize();
+
+    @Override
+    public abstract View.OnClickListener token();
+
+    @Override
+    public abstract View.OnClickListener refresh();
+```
+Die Implementation muss die `BasicAbstractAuthStrategy` extenden.
+
+### Automatischer Refresh
+
+Ein OAuth2 Accesstoken ist 60 Minuten valide und kann dann durch den Refreshtoken erneuert werden, ohne dass der Nutzer selbst etwas machen muss.
+Folgende Methode muss einmalig am Ende einer erfolgreichen bzw. am Ende der ersten erfolgreichen Authentifizierung aufgerufen werden:
+
+```java
+    public void addAutoRefreshTimer(String network, long timer) {
+        ScheduledExecutorService scheduler = Executors.newScheduledThreadPool(1);
+        scheduler.schedule((Runnable) getParcelMap().get(network).getAuthStrategy(), timer, TimeUnit.MILLISECONDS);
+        Log.i("MYY", "Auto refresh was set."
+                + "\nNetwork: " + network
+                + "\nMS: " + timer);
+    }
+```
+
+Der Token wird dann automatisch erneuert.
+
+Im Log sieht das dann folgendermaßen aus:
+
+```
+2020-12-08 15:11:51.808 8397-15032/de.berlin.htw.myapplication I/MYY: Alt: imgur -> 
+    [Token: 2c34aa911c24ebe8c23f9740956c3d8482d81e77/1607096734401]
+    [Access Token: 8a3eff9d532a946b806df5396bb3bc7d4986a699/1607433241402]
+    [Refresh Token: 8a3eff9d532a946b806df5396bb3bc7d4986a699/1607433241402]
+2020-12-08 15:11:51.809 8397-15032/de.berlin.htw.myapplication I/MYY: Neu: imgur -> 
+    [Token: 2c34aa911c24ebe8c23f9740956c3d8482d81e77/1607096734401]
+    [Access Token: e11a5f75dc190bec566159398aa9b2f4979d754b/1607436711805]
+    [Refresh Token: e11a5f75dc190bec566159398aa9b2f4979d754b/1607436711805]
+2020-12-08 15:12:01.109 8397-14759/de.berlin.htw.myapplication I/MYY: Auto refresh was set.
+    Network: imgur
+    MS: 3600000
+```
+Am Ende eines solchen refreshs, könnte man den Token im SocialMedia Objekt ersetzen oder man implementiert ein weiteres Observerpattern, worüber der Nutzer den aktuellen Token abholen kann.
+
+## Umgesetzt
+Jeglichen Funktionalitäten für Reddit & Imgur.
+
+## Einbau in anderes Android Projekt
+Die Jar Library wird in ein Android Projekt gepackt, welches zum Android Archive erstellt wird.
+Dieses Android Archive kann der Nutzer nun in seine App einbinden und so die gesamte Implementation nutzen.
+![Aufbau von Jar über AAR bis zur Benutzerapp](https://i.imgur.com/oQm7puS.png)
+
+Die MainActivity muss folgendermaßen application-tag, im Manifest der App des Benutzers festgelegt werden, um diese öffnen zu können:
+
+```
+<activity android:name="de.htw.berlin.steganography.OAuthMainActivity"/>
+```
+
+## Bild der App
+Das AAR besitzt auch ein Layout, welches in anderen Apps aufrufbar ist:
+
+```java
+Intent intent = new Intent(android.content.Intent.ACTION_VIEW);
+intent.setComponent(new ComponentName("packagename//de.htw.berlin.steganography", "classname//de.htw.berlin.steganography.MainActivity"));
+startActivity(intent);
+```
+
+![Android App](https://i.imgur.com/s3qf4N9.jpg)
