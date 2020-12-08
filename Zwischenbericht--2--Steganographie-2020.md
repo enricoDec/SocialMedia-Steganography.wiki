@@ -82,7 +82,6 @@ Alle Dienste die nur JPEG zulassen sind daher nicht mit dieser Bibliothek nutzba
 ## Imgur (Mario Teklic)
 
 ## Allgemein
-Informationen zur API:
 ### Was ist es für eine Social Media?
 Imgur ist ein Filehostingdienst sowie "eine kommentargetriebene Soziale Gemeinschaft".
 Nutzer können Bilder unter Angabe von Hashtags und Beschreibungen hochladen und der Öffentlichkeit zur Verfügung stellen.
@@ -190,8 +189,6 @@ Testing beenden.
 # Reddit (Mario Teklic)
 
 ## Allgemein
-
-Informationen zur API:
 ### Was ist es für eine Social Media?
 Reddit ist ein Social Media Netzwerk, auf dem registrierte Nutzer Posts erstellen können.
 Hier können dann Bilder und Links geteilt werden. Dies geschieht immer in einem "Subreddit".
