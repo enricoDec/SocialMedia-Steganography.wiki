@@ -414,10 +414,10 @@ np = new NetworkParcel.Builder()
 ** Beispie: "reddit"
 
 * TokenInformation (TokenInformation): 
-** Beinhaltet Token, AccessToken und RefreshToken sowieso den Key der zum speichern in SharedPrefs benutzt wird
-** Außerdem hat jeder Token einen Timestamp, welcher den Erstellungszeitpunkt/Empfangszeitpunkt darstellt.
-** Der Name des Netzwerkes
-** Es wird versucht, mit dem Key des Netzwerkes für die SharedPrefs, ein TokenInformation-Objekt wiederherzustellen. Wird keins gefunden, wird ein Objekt initial, nur mit dem Name des Netzwerkes erstellt:
+* * Beinhaltet Token, AccessToken und RefreshToken sowieso den Key der zum speichern in SharedPrefs benutzt wird
+* * Außerdem hat jeder Token einen Timestamp, welcher den Erstellungszeitpunkt/Empfangszeitpunkt darstellt.
+* * Der Name des Netzwerkes
+* * Es wird versucht, mit dem Key des Netzwerkes für die SharedPrefs, ein TokenInformation-Objekt wiederherzustellen. Wird keins gefunden, wird ein Objekt initial, nur mit dem Name des Netzwerkes erstellt:
 ```java
 TokenInformation tokenInformation = getTokenInformationByNetworkNameFromSharedPref(network);
 if (tokenInformation == null) {
@@ -427,11 +427,11 @@ if (tokenInformation == null) {
 hierdurch wird automatisch im Constructor der Key für die SharedPrefs generiert.
 
 * AuthStrategy 
-** Explizite Implementation vom AuthStrategy Interface, hier bspw. RedditAuthStrategy
+* * Explizite Implementation vom AuthStrategy Interface, hier bspw. RedditAuthStrategy
 
 * SocialMedia
-** Das SocialMedia-Objekt aus der Jar Library.
-** Da einem das NetworkParcel immer zur Verfügung stellt, kann man nach einem erfolgreichen refresh den Token im SocialMediaobjekt ändern und dann dem Nutzer zur Verfügung stellen.
+* * Das SocialMedia-Objekt aus der Jar Library.
+* * Da einem das NetworkParcel immer zur Verfügung stellt, kann man nach einem erfolgreichen refresh den Token im SocialMediaobjekt ändern und dann dem Nutzer zur Verfügung stellen.
 
 Das NetworkParcel bündelt also jegliche Informationen und Funktionen, welche benötigt werden um einen Nutzer bei einem Netzwerk zu authentifizieren.
 Alle NetworkParcels werden in einer Map gespeichert, wobei der Netzwerkname den Key der Map darstellt.
