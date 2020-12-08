@@ -22,7 +22,7 @@
    3. Nicht umsetzbare Funktionen
 2. Social Media API
    1. Reddit API & Imgur API
-   2. Instagramm API
+   2. Instagramm API & Tumblr API
    3. Twitter API
    4. TikTok, YouTube und Dailymotion API
    5. Persistenz für API Keywords und Zeitpunkt der letzten Suchanfrage
@@ -327,6 +327,83 @@ wäre es völlig in Ordnung alle 5-10 Minuten zu prüfen.
 
 Testing beenden.
 
+## Instagram (Mario Fenzl)
+### Allgemein
+
+#### Was ist es für eine Social Media?
+  
+  Instagram ist eine von Facebook betriebene Platform auf der Privatpersonen so wie 
+  Unternehmen Bilder und Kurze Videoclips teilen können
+#### Bietet der Dienst eine API an?
+  
+  Instagram bietet 2  verschiedene APIs an
+  - ##### Instagram Graph API (Die für unser Projekt relevantere):
+    
+    Speziell für Business und Creator Konten um Einblicke in ihre eigenen Interaktionen zu bekommen.
+    Wird unter anderem verwendet zum Abrufen und Verwalten öffentlicher Fotos und Videos, Abrufen von Bassidaten anderer
+    Businesskonten und vor allem der Suche nach Medien mit bestimmten Hashtags.
+  - ##### Instagram Basic Display API (irrelevant für dieses Projekt):
+    
+    Die Basic Display API dient normalen Nutzerkonten zum Abrufen von Profilen und deren Beiträgen.
+    
+* Welche API's wurden genutzt?
+  
+    Graph API
+### Funktionen
+#### Anmelden
+Die Anmeldung bei Instagram erfolgt über OAuth2
+#### Posten
+Das Posten von Beiträgen auf Instagram ist nur über die offizielle App möglich.
+
+#### Suchen
+Zur Suche nach Beiträgen mit Hashtags müsste die Anwendung einen Review-Prozess durch Facebook durchlaufen
+und unter Umständen darüber Verträge mit Facebook geschlossen werde
+
+### Probleme
+Aufgrund der Tatsachen dass das Posten von Medien nur über die offizielle App möglich ist und zum Suchen 
+von Beiträgen mit bestimmten Hashtags extra Verträge mit Facebook geschlossen werden müssten wurde die 
+Verwendung von Instagram für dieses Projekt verworfen.
+
+
+## Tumblr (Mario Fenzl)
+### Allgemein
+Informationen zur API:
+#### Was ist es für eine Social Media?
+Tumblr ist eine Platform für Blogs mit der Möglichkeit verschiedene Dateiformate zu posten.
+#### Bietet der Dienst eine API an?
+
+Die Base URL für alle anfragen lauet https://api.tumblr.com. Um die API zu verwenden muss auf der Tumblr Homepage eine 
+Anwendung registriert werden um den consumer_key und das consumer_secret zu erhalten welche für die Anmeldung und 
+Authorisierung benötigt werden. Zusätzlich muss eine Callback-Url angegeben werden zu der der User nach erfolgter Anmeldung
+umgeleitet wird. Um Anfragen an die API zu stellen bietet Tumblr verschiedene SDKs, unter anderem auch eine 
+für Java namesn "Jumblr"
+### Funktionen
+#### Anmelden
+Tumblr verwendet zur Anmeldung den OAuth-1 Standard. Für die Umsetzung des OAuth1 Authorization Flow wird die 
+Bibliothek Scribejava(https://github.com/scribejava/scribejava) verwendet. 
+
+Im ersten Schritt erhält man nach Angabe des Consumer-Key und -Secret einen unauthorisierten Request Token aus dem nun eine URL zur Authorisierung generiert wird
+Unter der erhaltenen URL muss der User sich nun mit seinen Daten anmelden und die Anwendung authorisieren.
+Der User wird nun zur angegebenen Callback URL weitergeleitet. An die Callback URL angehängt befindet sich der 
+oAuth-verifier der zusammen mit dem Request Token nun gegen den endgültigen Acces Token getauscht werden kann.
+#### Posten
+Zum Posten wird das von Tumblr zur Verfügung gestellte Jumblr SDK verwendet. Unter Verwendung von Jumblr können ganz
+einfach Posts erstellt und bei Tumblr geuploaded werden.
+#### Suchen
+Zur Suche wird ebenfalls Jumblr verwendet. Tumblr erlaubt nur die Rückgabe der letzten 20 Posts mit einem bestimmten Keword.
+Da Jumblr nicht nur den Upload von Bild, Video und Audio Dateien ermöglicht sondern
+bspw. auch reinen text und die Suche nach Keywords auch Kommentare und Antworten enthält werden die zurückgegebenen Posts
+erst nach den richtigen Typen gefiltert und für die übrigen eine Short-URL zurückgegeben.
+#### Downloaden
+nächster Schritt
+### Probleme
+
+
+### Weiteres Vorgehen
+Als nächstes kümmere ich mich um den Download der Bilder und eine sinnvolle Strategie zum regelmäßigen suchen nach Keywords
+um trotz der maximal 20 Posts trotzdem alle relevanten zu erhalten (Stichwort möglichst seltene Keywords).
+
+Testen abschließen
 # Datenformate
 
 
