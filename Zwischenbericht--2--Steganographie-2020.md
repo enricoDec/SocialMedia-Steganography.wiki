@@ -78,8 +78,6 @@ byte[] payload = steganographie.decode(gifHiddenFrames[0]);
 Das steghanographische Bearbeiten eines JPEGs ist nich möglich, da es sich um ein verlustbehaftetes Datenformat handelt und kleine Änderungen an den Pixelwerten bei der Kompression verloren gehen. 
 Alle Dienste die nur JPEG zulassen sind daher nicht mit dieser Bibliothek nutzbar.
 
-================================================================================================
-
 # Social Media API' s
 ## Imgur (Mario Teklic)
 
@@ -154,44 +152,32 @@ Imgur besitzt einen `ImgurSubscriptionDeamon`, welcher im wenn gewünscht, selbs
 Der Deamon geht dabei jedes mit 
 
 ```java
-    @Override
-    public boolean subscribeToKeyword(String keyword) {
-        this.imgurUtil.storeKeyword(IMGUR, keyword);
-        listen(DEFAULT_INTERVALL);
-        return true;
-    }
+@Override
+public boolean subscribeToKeyword(String keyword);
 ```
 persistierten Keywords in Imgur durch, lädt gefundene neue Posts herunter und kann diese als byte[]-Liste weiter zum dekodieren zurückgeben. 
 
 Das Suchintervall lässt sich mit folgender Methode einstellen:
 
 ```java
-    public void listen(Integer interval) {
-        if (!executor.isShutdown())
-            executor.shutdown();
-
-        if (interval == null) {
-            executor.scheduleAtFixedRate(this.imgurSubscriptionDeamon, 0, 5, TimeUnit.MINUTES);
-        } else {
-            executor.scheduleAtFixedRate(this.imgurSubscriptionDeamon, 0, interval, TimeUnit.MINUTES);
-        }
-    }
+public void listen(Integer interval);
 ```
 Der Parameter `interval` ist hier in Minuten anzugeben.
 
 ## Probleme
 
 ### Welche Funktionen waren schwierig umzusetzen und warum?
--
+Keine.
 
 ### Was funktioniert nicht und warum?
--
+Keine.
 
 ### Welche Ansätze wurden verworfen?
--
+Keine.
 
 ### Welche Probleme konnten gelöst werden
--
+Anmeldung über OAuth2 funktioniert nur mit dem physischen Finger des Nutzers.
+Anmeldung findet in Android App/AAR statt.
 
 ## Weiteres Vorgehen
 ### Was muss noch getan werden zu Vervollständigung?
@@ -294,12 +280,8 @@ Er wird mit einem `ScheduledExecutorService`, alle 5 Minuten (falls nicht anders
 Zum hinzufügen eines Keywords und starten des Suchintervalls, muss folgendes aufgerufen werden:
 
 ```java
-    @Override
-    public boolean subscribeToKeyword(String keyword) {
-        this.redditUtil.storeKeyword(REDDIT, keyword);
-        listen(DEFAULT_INTERVALL);
-        return true;
-    }
+@Override
+public boolean subscribeToKeyword(String keyword);
 ```
 
 Zum einstellen des Suchintervalls kann folgende Methode aufgerufen werden:
@@ -322,6 +304,9 @@ Diese sind aber nicht dokumentiert und somit wohl eventuell auch nicht vorgesehe
 Direkter Redditupload
 
 ### Welche Probleme konnten gelöst werden
+Anmeldung über OAuth2 funktioniert nur mit dem physischen Finger des Nutzers.
+Anmeldung findet in Android App/AAR statt.
+
 Alternativ durch Imgurupload sehr gut handhabbar.
 
 
