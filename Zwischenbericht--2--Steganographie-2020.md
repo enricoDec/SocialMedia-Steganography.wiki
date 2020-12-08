@@ -274,6 +274,12 @@ Es werden nur Medien heruntergeladen, welche nach sortieren und eliminieren wäh
 socialMedia.getRecentMediaForKeyword(keyword);
 ```
 Über diesen Aufruf wird nach neuen Posts zu einem Keyword in Reddit gesucht.
+Anschließend wird dekodiert und je nachdem wie das Ergebnis ausfällt, die verborgene Nachricht ausgegeben
+```java
+Dez. 08, 2020 3:05:39 NACHM. socialmediasteganography.SocialMediaSteganographyImpl searchForHiddenMessages
+INFO: Decoded successfully.
+Hidden message was: This is a secret message which was built by ProjectStudiumSteganography
+```
 
 ### Subscriben
 Zum Subscriben besitzt das Redditobjekt ein `RedditSubscriptionDeamon`, welcher stets im Hintergrund und in einem eigenen Thread läuft. Somit wird nichts blockiert.
