@@ -27,7 +27,7 @@
    4. TikTok, YouTube und Dailymotion API
    5. Persistenz für API Keywords und Zeitpunkt der letzten Suchanfrage
 2. Datenformate
-   1. PNG
+   1. [PNG](#png-henk-joas-lubig)
    2. [JPEG und GIF](#jpeg-und-gif-selina-wernike)
    3. [MP3](#mp3-richard-rudek)
    4. [Video](#video-enrico-gamil-toros-de-chadarevian)
@@ -74,7 +74,7 @@ byte[] payload = steganographie.decode(gifHiddenFrames[0]);
 
 **Encode**  
 Carrier (Video hier) darf alle [hier](https://ffmpeg.org/ffmpeg-codecs.html#Video-Decoders) gelistete Formate haben  
-Payload (Geheime nachricht)
+Payload (Geheime nachricht) darf eine Menge beliebige binäre Daten sein
 ```java
         //CARRIER
         File carrier = new File("PATH_TO_CARRIER");
@@ -513,6 +513,108 @@ Twitter ist eine Plattform die es einem erlaubt kurze Beiträge (Tweets) zu send
 
 # Datenformate
 
+## PNG (Henk-Joas Lubig)
+
+### 0. Vorbemerkung
+Weite Teile dieses Zwischenberichtes entsprechen dem ersten Zwischenbericht. Aktualisierte Teile sind in den Überschriften vermerkt, der Text des ersten Zwischenberichts ist zitiert / ausgegraut, wenn er Aktualisierungen erfahren hat.
+
+Abschnitte, die die Nutzung der Bibliothek betreffen haben Unterabschnitte, die auf mögliche Änderungen an der Nutzung eingehen.
+
+### 1. Allgemein (Aktualisiert)
+>Zu Beginn des Projekts lag der Fokus ausschließlich auf dem PNG-Format. Da ein Bild dieses Formats verlustlos gespeichert wird, kleine Änderungen von Farben also erhalten bleiben, ist PNG nach wie vor ein guter Kandidat für die Steganografie.
+>
+>Inzwischen können von unserer Implementation auch andere Bildformate unterstützt werden (Abschnitt 2.2), allerdings sollten wir uns weiterhin auf Formate mit verlustloser Speicherung / Komprimierung konzentrieren, da die Bearbeitung von Formaten mit verlustbehafteter Speicherung wahrscheinlich zu aufwändig ist, insbesondere im Hinblick auf die begrenzte Zeit dieses Projekts.
+
+Seit dem ersten Zwischenbericht wurde die meiste Arbeitszeit auf die Benutzbarkeit, Lesbarkeit, und Struktur der bisherigen Implementation, sowie auf die Unterstützung bei der Implementation für andere Medientypen sowie deren Integration verwendet. Innovationen bei der Enkodierung von PNGs gab es daher wenige.
+
+### 2. Bisheriges Vorgehen (Aktualisiert: siehe 2.4, 2.6 und 2.7)
+#### 2.1 Analyse / Versuch der Steganografie per ByteStream
+PNGs sind in Abschnitte, sog. Chunks, aufgeteilt. Durch Einlesen der Bilddatei per InputStream kann man diese Chunks und ihre jeweiligen Header auswerten. Die Header der Chunks unterliegen einem bestimmten Standard, der unter anderem aussagt, ob der Chunk wichtig für die Bilddarstellung ist oder ignoriert werden kann.
+
+Man kann einen ignorierten Chunk hinzufügen und in ihm verschlüsselt Nachrichten jeglicher Art unterbringen. Dies verändert das Bild in keiner Weise, ist bei genauerer Betrachtung der Datei jedoch leicht zu entdecken.
+
+Dieses Vorgehen wurde daher verworfen.
+
+#### 2.2 BufferedImage in Java
+Mit BufferedImage bietet Java eine eigene Repräsentation von Bildern an, die (bei erfüllten Randbedingungen) in unterschiedliche Bildformate exportiert werden kann. Durch die Benutzung von BufferedImage wird uns die De- und Enkodierung der Formate abgenommen, die Werte einzelner Pixel können leicht abgefragt und gesetzt werden.
+
+#### 2.3 Entwicklung eines Algorithmus zur Steganografie
+Bei der Recherche bestehender Algorithmen zur Steganografie von Bildern besteht der am Häufigsten verwendete Ansatz darin, die Nachricht im niederwertigsten Bit jedes Farbkanals eines Pixels zu verschlüsseln. Das größte Problem bei dieser Methode ist die statistische Auffälligkeit der veränderten Pixel (z.B. häufiges Vorkommen gerader Zahlen in den Farbkanälen, Vielfalt eines bestimmten Farbkanals).
+
+Zur Lösung dieses Problems sollte der Informationsgehalt je Pixel reduziert werden und die Änderung der Pixelfarbe möglichst gering und ungleichmäßig sein. Repetetive Muster werden so eher vermieden, wodurch das Auffinden einer versteckten Nachricht durch statistische Analyse erschwert wird.
+
+Der entwickelte Lösungsansatz (im Weiteren als (Henk-)Algorithmus bezeichnet) ist [hier](https://github.com/enricoDec/ProjektStudiumSteganography/wiki/PixelBit-base-logic/) zu finden. Erste Analysen mit Drittsoftware ergaben bei den hiermit manipulierten Bildern keine Auffälligkeiten.
+
+#### 2.4 Verteilung der Information im Trägerbild (Aktualisiert)
+>Sollte einem Angreifer ein manipuliertes Bild sowie der verwendete Algorithmus bekannt sein, könnte er die verschlüsselte Information relativ einfach auslesen, beginnend mit dem ersten Pixel (links oben).
+>
+>Durch pseudozufällige Verteilung der verschlüsselten Information im Trägerbild anhand eines *Seeds* kann man dieses Vorgehen erheblich erschweren. Ohne den korrekten Seed ist die Reihenfolge der verschlüsselten Bits nicht feststellbar. Außerdem sind die zur Verschlüsselung genutzten Pixel nun gleichmäßig über das Bild verteilt, wodurch die Manipulation statistisch weniger auffällig ist.
+>
+>Umgesetzt wurde dies mit der Methode Collections.shuffle(), der ein Objekt der Klasse Random mit gesetztem Seed übergeben wurde. Dies wird von einer vorsortierenden Klasse übernommen, die dem Verschlüsselungsalgorithmus die zu verwendenden Pixel sequenziell (ähnlich einem Iterator) anbietet. Diese Klasse kann, solange sie ein bestimmtes Interface implementiert, problemlos weitere (Aus-)Sortierungen vornehmen, um Verbesserungen (Abschnitt 4.3) unkompliziert umsetzen zu können.
+
+*Anmerkung: Der Verweis auf den Abschnitt 4.3 ist nicht aktuell. Der Abschnitt ist nun unter 4.1 zu finden.*
+
+Die "vorsortierende Klasse" im Text des ersten Zwischenberichts wird nun im Weiteren als **Overlay** bezeichnet und wird inzwischen sowohl bei Bild als auch bei Audio verwendet. Hier denken wir aktuell über eine Generalisierung nach, um Redundanzen zu vermeiden.
+
+Es gibt nun mehrere Overlays, die die Auswahl und Reihenfolge der Pixel ihrer jeweiligen Logik entsprechend festlegen (siehe z.B. 4.1). Collections.shuffle(Random(Seed)) wird jedoch weiterhin zur Verteilung und Pseudorandomisierung genutzt.
+
+#### 2.5 Verwendung eines Headers
+Um sicherzugehen, dass ein zu entschlüsselndes Bild tatsächlich (entsprechend formatierte) Informationen enthält (Dekodierungskandidat), wird nun ein fester Header mitverschlüsselt, der auch Auskunft über die Anzahl der zu lesenden Bytes bereitstellt. Für die Kennzeichnung und Länge wird jeweils ein Integer verwendet. Die Wahrscheinlichkeit des zufälligen Auftretens der Headerkennzeichnung in einem unbehandelten Bild liegt bei 1/(2<sup>32</sup>). Wird die Menge der Dekodierungskandidaten sehr groß, sollten lieber 64 Bit zur Headerkennzeichnung verwendet werden, für die aktuell angenommene Menge reicht ein Integer jedoch aus.
+
+#### 2.6 Bessere Integration in das Projekt / Tests (Aktualisiert: ehem 4.1)
+> Zwichenbericht 1 4.1: Der Algorithmus wurde unter Verwendung des vereinbarten Interfaces in das Projekt integriert. Die Implementierung ist jedoch noch sehr grob und nur zu Testzwecken geeignet. Es existieren kaum Unit-Tests und das Exception-Handling muss noch deutliche Verbesserungen erfahren. Außerdem könnten ein paar Anpassungen am Interface dessen Benutzung erheblich vereinfachen (z.B. die Verwendung von InputStreams statt Byte Arrays als Methodenparamter zur Übergabe der Trägerbilder und Nachrichten).
+
+Die Implementierung des Interfaces "Steganography" wurde erheblich verbessert. Der Code ist nun besser lesbar und die Verantwortlichkeiten einzelner Methoden und verwendeter Klassen deutlicher getrennt. Um die Integration neuer Algorithmen und Overlays zu vereinfachen (siehe auch 2.7), wurden Vererbung und Interfaces überarbeitet.
+
+Das Werfen und Fangen von Exceptions erfolgt nun strukturierter und aussagekräftiger. Aktuell beschäftigen wir uns mit der Generalisierung spezieller Exceptions für die einzelnen Medientypen (Bild, Video, Audio).
+
+Es wurden einige Tests ergänzt, allerdings sind die Tests längst nicht vollständig. Schwierigkeiten bestehen hier im Auffinden (oder Erstellen) aller möglichen Kombinationen von Bildformaten und -typen sowie im (dem hier stattfindenden Auswahlprozess geschuldeten) Fehlen von Dependency Injection in der Hauptklasse, was Mocking und UnitTesting erschwert.
+
+#### 2.7 Bilder unterschiedlicher Farbtiefen (Aktualisiert: ehem. 4.2)
+> Zwischenbericht 1 4.2: Die aktuelle Implementation des Algorithmus arbeitet ausschließlich mit Farbtiefen von 24 und 32 Bit. Bilder mit anderen Farbtiefen werden von der Implementation aktuell abgelehnt. Hier muss sich also noch weiter mit der Repräsentation solcher Bilder in BufferedImage beschäftigt und die Entscheidung gefällt werden, sie zukünftig zu unterstützen oder weiterhin abzulehnen.
+
+Die Akzeptanz oder Ablehnung bestimmter Bildformate richtet sich nun nicht mehr allein nach ihrer Farbtiefe. Um die korrekte Funktionsweise des Algorithmus zu garantieren, wird nun genauer nach dem Typ (BufferedImage.TYPE) unterschieden. Falls der Typ des Bildes unterstützt wird, wird der korrekte Algorithmus ausgewählt und angewendet, ansonsten wird eine Exception geworfen.
+
+Durch die Integration des Color Couple Algorithmus werden nun auch GIFs (8 Bit Farbtiefe, TYPE_BYTE_INDEXED) unterstützt. Die Integration erfolgte über Vererbung und Implementation von Klassen und Interfaces, die schon von den bisherigen Algorithmen und Overlays verwendet werden.
+
+##### 2.7.1 Nutzung
+Die Nutzung (durch Verwender der Bibliothek) ist hierdurch nicht betroffen, die Auswahl des Algorithmus erfolgt ohne externes Zutun.
+
+### 3. Probleme
+#### 3.1 Verknüpfung mit Kryptographie / Header-Problematik
+Um der Möglichkeit, dass ein Angreifer trotz der Vorsichtsmaßnahmen die Informationen aus einem Bild extrahieren kann, sinnvoll zu begegnen, sollte die Information kryptografisch verschlüsselt werden. Die Frage ist, ob der in 2.5 angesprochene Header mitverschlüsselt werden sollte.
+
+##### 3.1.1 Header verschlüsseln 
+Da Kryptografie nicht in den Algorithmus integriert wird, muss der Header von außen gegeben werden, daher kann hier kein *fester*, vorgegebener Header verwendet werden. Der Verwender der Bibliothek müsste also selbst Maßnahmen zur Kennzeichnung ergreifen, sowie die Länge der zu entschlüsselnden Bytes angeben.
+
+##### 3.1.2 Header nicht verschlüsseln
+Wenn einem Angreifer Header, Algorithmus und Trägerbild bekannt sind, muss er zur Entschlüsselung der Informationen "nur" alle möglichen Seeds (Datentyp Long; 2<sup>64</sup> Möglichkeiten) durchgehen. Sobald er den korrekten Header auslesen kann, ist der Rest der Information auch in der richtigen Reihenfolge.
+
+##### 3.1.3 Mögliche Lösung: Standard-Header nur optional
+Man könnte dem Verwender der Bibliothek die Entscheidung überlassen, einen Standard-Header zu verwenden oder die benötigten Meta-Informationen selbst zu verwalten. Dies verkompliziert allerdings das Interface und muss daher durchdacht werden.
+
+#### 3.2 Dateigröße (zu 4.2 und 4.3)
+Trägerbilder werden durch die Verschlüsselung teilweise erheblich aufgebläht. Die Verschlüsselung von 10 Bytes kann eine Bilddatei von 1.279.547 Bytes (Original) auf 1.328.113 Bytes (verschlüsselt), also um 48.566 Bytes (3,8%) vergrößern. Bis jetzt auffällig (und auch logisch) ist, dass Fotos deutlich weniger aufgebläht werden als computergenerierte Bilder. 
+
+Der Verlauf der Vergrößerung der Datei bei Verschlüsselung einer steigenden Anzahl von Bytes sollte untersucht werden. Außerdem sollten Gegenmaßnahmen gefunden werden, da die Dateigröße besonders im Hinblick auf soziale Netzwerke eine wichtige Rolle spielt.
+
+### 4. Weiteres Vorgehen (Aktualisiert: [4.3ff &#8594; 4.1ff] und siehe 4.1)
+
+#### 4.1 Verbesserungen am Algorithmus (Aktualisiert)
+>Zwischenbericht 1 4.3: Auch nach Umsetzung von Lösungen der genannten Probleme (Abschnitt 3) sind noch diverse Verbesserungen am entwickelten Algorithmus denkbar, beispielsweise sollten einfarbige Flächen (besonders vollständig durchsichtige) nur an ihren Rändern manipuliert werden, um den Algorithmus gegenüber bestimmten optischen steganalytischen Verfahren robuster zu machen. Da dies rechnerisch einigermaßen aufwändig ist und die Kapazität der Bilder zur Aufnahme versteckter Informationen verringert, sollte darüber nachgedacht werden, solche Verbesserungen in der Bibliothek nur optional anzubieten.
+
+Die Vorauswahl der zu ändernden Pixel durch ein Overlay ermöglicht die relativ einfache Anpassung des Verhaltens beim Enkodieren. Es wurde bereits ein Overlay erstellt, das alle vollständig durchsichtigen Pixel unverändert lässt. Der verschlüsselnde Algorithmus selbst bietet nun die Möglichkeit, die Anzahl der verwendeten Farbkanäle auszuwählen (intern, wird nicht nach außen angeboten). Sinnvoll voreingestellt ist, dass der Alphakanal unverändert bleibt, alle anderen aber benutzt werden.
+
+##### 4.1.1 Nutzung
+Da die Aufnahmekapazität für versteckte Nachrichten sinkt, je mehr Einschränkungen bei der Pixelauswahl gelten, sollen die Einschränkungen per Enum auswählbar gemacht werden (z.B. "all": Alle Pixel werden geändert, "ignore-invisible": Durchsichtige Pixel bleiben unverändert, etc.). Die Präsentation im Interface soll einfach gehalten sein, die unserer Meinung nach sinvollsten Einschränkungen sollen voreingestellt sein.
+
+#### 4.2 Algorithmus besser beschreiben
+Die bisherige Beschreibung des Algorithmus ist lediglich ein Entwurf und enthält z.B. noch keine Kennziffern der Steganalyse. Die Beschreibung sollte also vervollständigt werden.
+
+#### 4.3 Seeds (String vs. Long)
+Seeds werden aktuell als Longs übergeben, da die zur Verteilung der Nachricht verwendete Klasse (Random) Longs entgegennimmt. Man sollte über die Möglichkeit nachdenken, Seeds stattdessen von Strings repräsentieren zu lassen.
+
+***
 
 ## JPEG und GIF (Selina Wernike)
 
