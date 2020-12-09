@@ -147,7 +147,25 @@ Payload (Geheime nachricht) binäre Date
 ```
 
 **Audioformate:**
-* MP3,...
+* MP3
+```java
+// Variables
+// -------------------------------------------------
+byte[] message = "Hallo Welt".getBytes();
+byte[] mp3Bytes = ByteArrayUtils.read(new File("path/to/mp3File.mp3"));
+long seed = 1234L;  // can be used to influence how the message is hidden in the byte array
+Steganography steganography = new MP3Steganography();  // uses default Overlay
+                           // new MP3Steganography(MP3Overlays.MP3ShuffleOverlay)  // uses shuffle Overlay
+
+// Encode
+// -------------------------------------------------
+byte[] encodedBytes = steganography.encode(mp3Bytes, message /* , seed */ );
+
+// Decode
+// -------------------------------------------------
+byte[] decodedMessage = steganography.decode(encodedBytes /* , seed */ );
+ ```
+
 ***
 ## Mögliche Funktionen
 
