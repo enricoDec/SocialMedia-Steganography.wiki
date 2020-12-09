@@ -2,7 +2,10 @@
 ### Unterstützte Formate:
 
 **Videoformate:**
-* Input Carrier darf alle [hier](https://ffmpeg.org/ffmpeg-codecs.html#Video-Decoders) gelistete Formate haben
+* AVI  
+
+**Encode**  
+Carrier darf alle [hier](https://ffmpeg.org/ffmpeg-codecs.html#Video-Decoders) gelistete Formate haben
 ```java
         //CARRIER
         File carrier = new File("PATH_TO_CARRIER");
@@ -33,7 +36,7 @@
 
         fileOutputStream.close();
 ```
-* Output ist immer .AVI (codec ...)
+**Decode**
 ```java
         VideoSteg videoSteg = new VideoSteg();
 
@@ -67,10 +70,13 @@ Das steghanographische Bearbeiten eines JPEGs ist nicht möglich, da es sich um 
 
 ### MP4 H264
 Da alle Informationen aller Frames zu speichern sehr schnell zu einer riesigen Datenmenge führen würde, versuchen die meisten codecs diese  irgendwie stark zu reduzieren. Das heißt auch das die meisten Video Formate verlustbehaftet sind.
+
 Die Idee war aber ein H264 codiertes Video direkt zu decodieren und encodieren, ohne erst das Video zu einzelne Bildern zu konvertieren, um zu vermeiden, dass das Payload in irgendeiner Stelle geschrieben wird die vielleicht später verändert oder überschrieben würde.
 Eine mögliche Lösung dafür ist das Payload mittels Manipulation der MVs des Video zu enkodieren.
 Dafür braucht man ein tool was MVs eines Video auslesen, manipulieren und schreiben kann. 
+
 Erste möglichkeit, man schreibt dieses tool selbst, dass heißt ein transkoder selbst zu implementieren und dieses für jedes codec was man unterstützen will. Möglich, aber eine sehr Große Aufgabe. 
+
 Zweite Variante ein schon existierenden zu benutzten. Ich konnte aber nicht viele libraries die in Java geschrieben sind finden, die es ermöglichen Video zu decodieren und encodieren. Eigentlich nur eine "pure" Java library, [**Jcodec**](https://github.com/jcodec/jcodec) (sehr schlecht dokumentiert). 
 Grund dafür ist wahrscheinlich, dass Videoverarbeitung sehr platformabhängig ist und platformabhängigkeit in Java ist schwer zu programmieren und macht wenig sinn. Ein weiteres Grund ist, um Video zu en- und dekodieren muss man viel mit Arbeitsspeicher arbeiten, was ja in Java kaum direkt einflussbar ist.
 
@@ -83,8 +89,8 @@ Grund dafür ist wahrscheinlich, dass Videoverarbeitung sehr platformabhängig i
 
 ## Bisheriges Vorgehen
 
-#### Enkodierung
-**Enkodierung schritte Übersicht:**
+### Enkodierung
+**Enkodierung schritte:**
 * Video -> Frames
 * Frames -> BufferedImage
 * BufferedImage -> Henk Algo
@@ -94,7 +100,7 @@ Ein Video wird ausgelesen und als byte[] interpretiert. Mittels FFmpeg wird das 
 Ein so genanntes Frame consumer liest aus dem Video Stream die einzelnen Frames aus und konvertiert diese zu BufferedImage. Die Bilder werden dann durchs "Henk-Algorithmus" enkodiert. Die enkodierten Bilder und das originale Audio stream werden dann durchs Video Encoder wieder zu einem Video enkodiert.
 
 ### Dekodierung
-**Dekodierung schritte Übersicht:**
+**Dekodierung schritte:**
 * Video -> Frames
 * Frames -> BufferedImage
 * BufferedImage -> Henk Algo -> Payload
