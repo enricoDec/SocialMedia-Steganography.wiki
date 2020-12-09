@@ -74,7 +74,7 @@ byte[] payload = steganographie.decode(gifHiddenFrames[0]);
 
 **Encode**  
 Carrier (Video hier) darf alle [hier](https://ffmpeg.org/ffmpeg-codecs.html#Video-Decoders) gelistete Formate haben  
-Payload (Geheime nachricht) darf eine Menge beliebige binäre Daten sein
+Payload (Geheime nachricht) binäre Date
 ```java
         //CARRIER
         File carrier = new File("PATH_TO_CARRIER");
