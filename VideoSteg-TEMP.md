@@ -24,6 +24,7 @@
 - Multi-threading zum Decodieren implementiert
 - Multi-threading zum Encodieren implementiert
 - In-Memory Encodierung und Decodierung
+- Windows und Mac kompatibel
 
 Das Erstellen von Klassen mit welchen man Datenformate steganographisch bearbeiten kann.
 Dazu gehört das **encodieren**, mit welchem man ein Video und eine zu verschlüsselnde Payload übergibt. Anschließend wird die Payload im Video versteckt und dieses bearbeitete zurückgegeben.
