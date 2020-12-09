@@ -105,12 +105,13 @@ Dazu gehört das **encodieren**, mit welchem man ein Video und eine zu verschlü
 Das steghanographische Bearbeiten eines JPEGs ist nich möglich, da es sich um ein verlustbehaftetes Datenformat handelt und kleine Änderungen an den Pixelwerten bei der Kompression verloren gehen. 
 
 ### MP4 H264
-Da alle Informationen aller Frames zu speichern sehr schnell zu einer riesigen Datenmenge führen würde, versuchen die meisten codecs diese  irgendwie zu reduzieren. Das heißt auch die meisten Video Formate sind verlustbehaftet.
-Die Idee war aber ein H264 codiertes Video direkt zu decodieren und encodieren, ohne erst das Video zu einzelne Bildern zu konvertieren, um zu vermeiden, dass das Payload in irgendeiner Stelle geschrieben wird die vielleicht später verändert wird.
+Da alle Informationen aller Frames zu speichern sehr schnell zu einer riesigen Datenmenge führen würde, versuchen die meisten codecs diese  irgendwie stark zu reduzieren. Das heißt auch das die meisten Video Formate verlustbehaftet sind.
+Die Idee war aber ein H264 codiertes Video direkt zu decodieren und encodieren, ohne erst das Video zu einzelne Bildern zu konvertieren, um zu vermeiden, dass das Payload in irgendeiner Stelle geschrieben wird die vielleicht später verändert oder überschrieben würde.
 Eine mögliche Lösung dafür ist das Payload mittels Manipulation der MVs des Video zu enkodieren.
 Dafür braucht man ein tool was MVs eines Video auslesen, manipulieren und schreiben kann. 
-Möglichkeit 1, man schreibt dieses tool selbst, dass heißt ein de- und Encoder selbst zu implementieren und das für jedes codec was man unterstützen will. Möglich, aber eine sehr Große Aufgabe. 
-Zweite Variante ein schon existierenden zu benutzten. Ich konnte aber nicht viele libraries die in Java geschrieben sind finden, die es ermöglichen Video zu decodieren und encodieren. Eigentlich nur eine "pure" Java library, [**Jcodec**](https://github.com/jcodec/jcodec) (sehr schlecht dokumentiert). Grund dafür ist wahrscheinlich, dass Videoverarbeitung sehr platformabhängig ist und platformabhängigkeit in Java ist schwer zu programmieren und macht wenig sinn. Ein weiteres Grund ist, um Video zu en- und dekodieren muss man viel mit Arbeitsspeicher arbeiten, was ja in Java kaum direkt einflussbar ist.
+Erste möglichkeit, man schreibt dieses tool selbst, dass heißt ein transkoder selbst zu implementieren und dieses für jedes codec was man unterstützen will. Möglich, aber eine sehr Große Aufgabe. 
+Zweite Variante ein schon existierenden zu benutzten. Ich konnte aber nicht viele libraries die in Java geschrieben sind finden, die es ermöglichen Video zu decodieren und encodieren. Eigentlich nur eine "pure" Java library, [**Jcodec**](https://github.com/jcodec/jcodec) (sehr schlecht dokumentiert). 
+Grund dafür ist wahrscheinlich, dass Videoverarbeitung sehr platformabhängig ist und platformabhängigkeit in Java ist schwer zu programmieren und macht wenig sinn. Ein weiteres Grund ist, um Video zu en- und dekodieren muss man viel mit Arbeitsspeicher arbeiten, was ja in Java kaum direkt einflussbar ist.
 
 
 ...
@@ -126,11 +127,11 @@ Enkodierung schritte Übersicht:
 Dekodierung schritte Übersicht:
 * Video -> Frames
 * Frames -> Pictures
-* Pictures -> Henk Algo
+* Pictures -> Henk Algo -> Payload
 
 #### Enkodierung
-Ein Video wird ausgelesen und als byte[] interpretiert. Durch FFmpeg wird das Video zu unterschiedliche Streams dekodiert, alle Streams außer Video und Audio streams wergen ignoriert. Audio Stream wird als temporäre Datei gespeichert. 
-Ein so genanntes Frame consumer liest aus dem Video Stream die einzelnen Framen aus und konvertiert jede zu einem Buffered Image. Die Bilder werden dann durchs "Henk-Algorithmus" enkodiert. Die enkodierten Bilder und das originale Audio stream werden dann durchs Video Encoder wieder zu einem Video enkodiert.
+Ein Video wird ausgelesen und als byte[] interpretiert. Mittels FFmpeg wird das Video zu unterschiedliche Streams dekodiert, alle Streams außer Video und Audio streams werden ignoriert. Audio Stream wird als temporäre Datei gespeichert. 
+Ein so genanntes Frame consumer liest aus dem Video Stream die einzelnen Frames aus und konvertiert diese zu Buffered Images. Die Bilder werden dann durchs "Henk-Algorithmus" enkodiert. Die enkodierten Bilder und das originale Audio stream werden dann durchs Video Encoder wieder zu einem Video enkodiert.
 
 ### Dekodierung
 Steganographisches Video wird ausgelesen und als byte[] interpretiert und wie bei der Enkodierung dekodiert. Die einzelnen Bilder werden dann durchs „Henk-Algorithmus“ dekodiert. Alle bytes die dekodierte werden, werden zusammen gefugt und voilà.
@@ -138,9 +139,11 @@ Steganographisches Video wird ausgelesen und als byte[] interpretiert und wie be
 ### Probleme
 * .AVI wird von meisten Social medias re-enkodiert zu .mp4 mit h266 codec (Mehr als 80% verlust der enkodierte Informationen)
 
+### Mogliche Lösungen
 * Video auf Could-Platform hochladen und link auf Social Medias posten
 * Encoder und Algorithmus implementieren, der direkt mit h266 umgehen kann
+
 ### TODO
-* JSON Config datei zur Konfiguration (Pfad zu FFmpeg, multithreading etc..)
-* Logger
+* JSON Config datei zur Konfiguration
+* Logger der ausgabe
 * Progress Subscription 
