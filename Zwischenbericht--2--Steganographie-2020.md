@@ -30,7 +30,7 @@
    1. PNG
    2. [JPEG und GIF](#jpeg-und-gif-selina-wernike)
    3. MP3
-   4. [Video](#Video-(Enrico-Gamil-Toros-de-Chadarevian))
+   4. [Video](#video-enrico-gamil-toros-de-chadarevian)
 3. Android Archive
    1. Aufbau
    2. Funktionalität
