@@ -404,6 +404,42 @@ Als nächstes kümmere ich mich um den Download der Bilder und eine sinnvolle St
 um trotz der maximal 20 Posts trotzdem alle relevanten zu erhalten (Stichwort möglichst seltene Keywords).
 
 Testen abschließen
+
+## Twitter API (Omar El-Issa)
+### Allgemein
+Informationen zur API:
+* Was ist es für eine Social Media?
+Twitter ist eine Plattform die es einem erlaubt kurze Beiträge (Tweets) zu senden und zu empfangen. 
+* Bietet der Dienst eine API an?
+* Welche API's wurden genutzt?
+### Funktionen
+* Anmelden
+* Posten
+* Suchen
+* Downloaden
+### Probleme
+* Welche Funktionen waren schwierig umzusetzen und warum?
+* Was funktioniert nicht und warum?
+* Welche Ansätze wurden verworfen?
+* Welche Probleme konnten gelöst werden
+
+### Weiteres Vorgehen
+* Was muss noch getan werden zu Vervollständigung?
+# Datenformate
+## Datenformat (Vorname Nachname)
+### Allgemein
+* Informationen zum Datenformat.
+* Besonderheiten
+### Bisheriges Vorgehen
+* Ideen
+* Was wurde bisher ausprobiert / Ansätze
+* Bisheriger Ablauf
+### Probleme
+* Wo treten Probleme auf?
+* Gibt es Lösung für die Probleme?
+### Weiteres Vorgehen
+* Was muss zur Vollendung getan werden?
+
 # Datenformate
 
 
