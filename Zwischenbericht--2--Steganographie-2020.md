@@ -196,7 +196,7 @@ byte[] byts = BlobConverterImpl.downloadToByte("https://compress-or-die.com/publ
 String payload = "This is a secret message which was built by ProjectStudiumSteganography";
 
 //Encode and Post
-//sms.encodeAndPost(socialMedia, byts, payload.getBytes());
+sms.encodeAndPost(socialMedia, byts, payload.getBytes());
 ```
 
 Logoutput wäre nach diesem Vorgang folgender:
