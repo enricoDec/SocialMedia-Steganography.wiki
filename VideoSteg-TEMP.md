@@ -106,7 +106,7 @@ Das steghanographische Bearbeiten eines JPEGs ist nich möglich, da es sich um e
 
 ### MP4 H264
 Da alle Informationen aller Frames zu speichern sehr schnell zu einer riesigen Datenmenge führen würde, versuchen die meisten codecs diese  irgendwie zu reduzieren. Das heißt auch die meisten Video Formate sind verlustbehaftet.
-Die Idee war aber ein H264 codiertes Video direkt zu decodieren und encodieren, ohne erst das Video zu einzelne Bildern zu konvertieren, um zu vermeiden, dass das Payload in irgendeiner Stelle geschrieben wird die vielleicht später komprimiert wird. 
+Die Idee war aber ein H264 codiertes Video direkt zu decodieren und encodieren, ohne erst das Video zu einzelne Bildern zu konvertieren, um zu vermeiden, dass das Payload in irgendeiner Stelle geschrieben wird die vielleicht später verändert wird.
 Eine mögliche Lösung dafür ist das Payload mittels Manipulation der MVs des Video zu enkodieren.
 Dafür braucht man ein tool was MVs eines Video auslesen, manipulieren und schreiben kann. 
 Möglichkeit 1, man schreibt dieses tool selbst, dass heißt ein de- und Encoder selbst zu implementieren und das für jedes codec was man unterstützen will. Möglich, aber eine sehr Große Aufgabe. 
