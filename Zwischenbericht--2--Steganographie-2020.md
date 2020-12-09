@@ -29,7 +29,7 @@
 2. Datenformate
    1. PNG
    2. [JPEG und GIF](#jpeg-und-gif-selina-wernike)
-   3. MP3
+   3. [MP3](#mp3-richard-rudek)
    4. [Video](#video-enrico-gamil-toros-de-chadarevian)
 3. Android Archive
    1. Aufbau
@@ -638,6 +638,126 @@ Steganographisches Video wird ausgelesen und als byte[] interpretiert und wie be
 * Logger der Ausgabe implementieren
 * Progress Subscription implementieren
 
+## MP3 (Richard Rudek)
+(zuletzt aktualisiert am 09.12.2020, siehe Markierungen)
+
+### 1. Allgemein
+
+Ich habe mich die letzten Wochen mit dem Verstecken von Bytes in Audioformaten und speziell in MP3-Dateien beschäftigt. Dabei habe ich zwei Ansätze herausarbeiten können:
+
+#### 1.1. Erster Ansatz - Nutzen der Java Audioklassen
+
+In Java gibt es Klassen, die dazu dienen Audiodateien einzulesen und abzuspielen. Hierbei bestehen aber einige Probleme:
+1.  Diese Klassen dienen nur zum Einlesen des Formats, der Frameanzahl, des Encodings und ähnlichem. Diese Informationen reichen leider nicht aus, um Nachrichten zu verstecken.
+2. Es gibt zwar einen AudioFileReader und -Writer, diese sind aber abstrakt und müssen demnach selbst implementiert werden.
+3. Die Javaklassen unterstützen von den bekannten Audioformaten nur die .wav-Dateien. Diese enthalten nur die "Rohdaten" für die Tonspur(en) und sind deshalb relativ groß.
+
+Zusammenfassend kann man also sagen, dass Audiosteganografie mit Hilfe der Audioklassen in Java keine Mehrwert im Vergleich zu einer eigenen Implementierung bringen. Deshalb habe ich diesen Ansatz verworfen.
+
+#### 1.2. Zweiter Ansatz - Manuelle Bitänderung (mit MP3)
+
+##### 1.2.1. Idee:
+Die Idee hierbei ist, dass von einzelnen Bytes das letzte Bit (entsprechend der zu versteckenden Daten) geändert wird.
+**Zusatz 09.12.2020:**
+Dieses Vorgehen wird im Weiteren als **LSB-Algorithmus** bzw. **LSB-Changer**  (abgeleitet von **L**east-**S**ignificant-**B**it) bezeichnet.
+
+Da man die Datei direkt verändert, wird keine Kompression durchgeführt, wie es z.B. beim Konvertieren einer WAV- in eine MP3-Datei der Fall wäre. Somit ist die verlustbehaftete Kompression des MP3-Formats zumindest beim Verstecken und Herauslesen irrelevant. Trotzdem kann die Nachricht natürlich beim Hochladen in ein soziales Netzwerk verloren gehen.
+
+Um die Datei beim Verstecken der Nachricht nicht zu beschädigen, dürfen essentielle Bytes (Frameheader und Prüfsummen) nicht verändert werden. Es gilt also die **Datenbytes** des MP3s zu finden.
+
+
+##### 1.2.2. Aufbau von MP3-Dateien:
+Um die Datenbytes im MP3-Format zu finden, muss der Aufbau der Daei bekannt sein:
+- MP3-Dateien bestehen aus vielen Teilen, sogenannten Frames. Jeder dieser Frames ist per Definition für 0,026 Sekunden Spielzeit verantwortlich.
+- Ein Frame beginnt mit einem Header, der eine Länge von 32 Bit hat. Nach jedem Frameheader kann es eine Prüfsumme mit einer Länge von 16 Bit geben. Dies entscheidet sich am 16. Bit des Headers, sofern es gesetzt ist, folgt die Prüfsumme, andernfalls nicht.
+- Die Header sind an elf führenden Einsen zu erkennen.
+- Zusätzlich ist es möglich, dass am Anfang oder Ende der Datei, Metaddaten zu finden sind. Diese enthalten zum Beispiel den Titel oder das Album des Songs. Ob diese zu Beginn oder am Ende aufzufinden sind, hängt von der MP3-Version der Datei ab.
+> Zusatz 09.12.2020: [Quelle zum Aufbau von MP3-Frames](http://mpgedit.org/mpgedit/mpeg_format/mpeghdr.htm)
+
+### 2. Bisheriges Vorgehen
+
+Zuerst habe ich ausprobiert, wie man die MP3-Dateien am besten manipulieren kann. Dazu habe ich Methoden geschrieben, die Bytes einlesen und diese in Bitdarstellung umzuwandeln. Nun ist es mir möglich einzelne Bits von Dateien zu ändern.
+Mit Hilfe dieser Methoden konnte ich, Nachrichten in ein beliebiges Bytearray schreiben und herauslesen. Prinzipiell lässt sich dieser Algorithmus auf jedes beliebige Bytearray anwenden (also nicht nur auf MP3).
+
+#### 2.1. Overlays (Zusatz 09.12.2020)
+
+Das Verstecken und Herauslesen des Bytearrays erfolg nun mit Hilfe eines **Overlays**. Ein Overlay sorgt dafür, dass dem eigentlichen LSB-Changer die entsprechenden Bytes wie bei einem Iterator mit `overlay.next()` hereingereicht werden.
+
+Vorteile bei diesem Vorgehen:
+1. Der eigentliche LSB-Algorithmus ist nur für das Ändern der Bits zuständig, während das Heraussuchen der Datenbytes von einem Overlay übernommen wird.
+2. Das Overlay ist austauschbar. Momentan gibt es zwei Implementierungen, das **MP3SequenceOverlay** und das **MP3ShuffleOverlay**. Beide sind dafür zuständig die Datenbytes in dem Bytearray zu finden und bereitzustellen. Das Shuffleoverlay ermöglicht einen höheren Sicherheitsgrad, da die Reihenfolge der Bytes abhängig von einem Seed randomisiert wird. Dies wird mit der Javamethode `Collections.shuffle(liste, new Random(seed))` ermöglicht.
+
+### 3. Probleme
+
+#### 3.1. Herausforderungen bei MP3-Dateien:
+Eine Herausforderung besteht nun beim Finden der einzelnen Frameheader, da diese nur anhand der elf führenden Einsen zu erkennen sind. Im Header selbst gibt es auch keinen Teil, der etwas zur Framelänge aussagt.
+Außerdem kann es sein, dass die Datei mit Metadaten beginnt.
+
+Man kann sich also weder darauf verlassen, dass die Datei mit einem Frameheader beginnt, noch kann man sich sicher sein, dass die ersten elf Einsen, die man findet, wirklich einen Header ankündigen (könnten Teil der Metadaten sein).
+
+#### 3.2. Lösung der Probleme:
+Beide Probleme lassen sich lösen, wenn man sich Kandidaten für Header sucht und diese mit der MP3-Spezifikation abgleicht. Sollten alle Felder mit Werten besetzt sein, die dem Standard entsprechen, kann man sich sehr sicher sein, dass man den ersten Frameheader identifiziert hat.
+
+##### 3.2.1. Finden eines (des ersten) Headers:
+Gesucht ist die Bitfolge für einen Header: 11111111 111xxxxx xxxxxxxx xxxxxxxx
+1. Man sucht also ein Byte, welches dem binären Wert 11111111 entspricht. Java nutzt das Zweierkomplement zur Darstellung von Bytes. Ein Byte, bei dem jedes Bit gesetzt ist, entspricht in Java also dem dezimalen Wert -1.
+2. Wenn man eine -1 gefunden hat, holt man sich das folgende Byte und wandelt es in Bits um. Sind die ersten drei Bits gesetzt, hat man einen potentiellen Frameheader gefunden.
+**Zusatz 09.12.2020:**
+3. Nun gleicht man die folgenden Bits mit der MP3 Spezifikation ab. Dort gibt es einige Felder, die invalid Zustände ergeben.
+
+Ab dem zweiten Header wird das Verfahren etwas leichter, da man sich die Länge des Frames errechnen kann. Im Header gibt es zwar keine Framelänge, dafür aber eine Bitrate, die für diesen Frame konstant ist. Da jeder Frame 0,026 Sekunden lang ist, würde man z.B. bei einer Bitrate von 128 Kilobit pro Sekunde eine Länge von 416 Byte erwarten.
+
+##### 3.2.2. Beispielrechnung zur Framelänge: (Korrigiert 09.12.2020)
+Man kann den nächsten Header sehr eifnach finden, indem man die Framelänge des vorigen Frames errechnet.
+- Zuerst habe ich angenommen, dass die Framelänge wie folgt berechnet wird:
+
+```
+Falsche Rechnung aus Zwischenbericht 1:
+- gegeben:
+	- konstante Framezeit = 0.026 Sekunden = 26 Millisekunden
+	- Bitrate = 128 Kilobit pro Sekunde = 128.000 Bit pro Sekunde = 128 Bit pro Millisekunde
+- Rechnung:
+	- 128 Bit pro Millisekunde * 26 Millisekunden = 3328 Bit
+	- 3328 Bit / 8 = 416 Byte
+- Ergebnis:
+	- nach dem Frameheader, mit der Länge 4 Byte (evtl. +2 Byte Prüfsumme) hat, folgen 416 Datenbytes
+```
+
+- Die Framelänge ist aber auch von der Samplingrate und dem Layer der MP3-Datei abhängig. Zusätzlich kann es sein, dass ein Frame ein Padding besitzt. Diese Informationen lassen sich alle aus dem Frameheader herauslesen und sind für die Berechnung der Framelänge nötig:
+
+```
+- gegeben:
+	- Framezeit = 0.026 Sekunden
+	- Bitrate = 128.000 Bit pro Sekunde
+	- Samplingrate = 44100 Hz
+	- Padding:
+		bei Layer 1 = 4 Byte
+		bei Layer 2 und 3 = 1 Byte
+- Rechnung:
+	- Layer 1:
+		Framelänge = (12 * Bitrate / Samplingrate + Padding) * 4
+			= (12 * 128.000 / 44100 + 4) * 4
+			= (38,8) * 4		| es wird abgerundet, da hier eine ganzzahlig Division stattfindet
+			= 152 Byte
+	- Layer 2 und 3:
+		Framelänge = 144 * Bitrate / Samplingrate + Padding 
+			= 144 * 128.000 / 44100 + 1
+			= 417 + 1		| es wird abgerundet, da hier eine ganzzahlig Division stattfindet
+			= 418 Byte
+```
+
+Trotzdem sollte man diesen Header wieder analysieren, damit man sicher sein kann, dass der Frame valide ist. Außerdem findet man bei der Analyse heraus, unter welcher Bitrate der nächste Frame läuft, was zum Identifizieren des nächsten Frames nötig ist.
+
+### 4. Weiteres Vorgehen (Korrigiert 09.12.2020)
+
+> Geplant ist nun dem Dateiformat (vorerst nur von MP3) entsprechend, die Datenbytes zu finden und diese zu modifizieren. Dazu müssen bei MP3, wie schon beschrieben, die einzelnen Frames identifiziert werden.
+Das Problem bei diesem Vorgehen ist, dass die Nachricht sequentiell versteckt wird. Um das zu unterbinden, kann man die Nachrichtenbits verteilen. Ein Algorithmus dazu wurde von Henk Lubig und mir entworfen. Dieser wird beim Verstecken in PNG-Bildern genutzt und ist dementsprechend von Herrn Lubig erklärt worden.
+Zusätzlich ist noch geplant, den Algorithmus für weitere Audioformate zu realisieren (z.B. FLAC oder WAV).
+
+Die nächsten Schritte sind:
+- Testen mit .mp3-Dateien beenden
+- Dokumentation
+- Sofern die Zeit ausreicht Unterstützung für .flac-Dateien (+ testing)
 
 ***
 
