@@ -66,16 +66,15 @@ byte[] steganographicImage = steganography.encode(imageFileAsByteArray, message2
 // -------------------------------------------------
 byte[] hiddenMessage = steganography.decode(steganographicImage);
  ```
-* GIF
+* Animiertes GIF
 ```java
-// Vorläufige Version liegt auf Branch JPEG, noch nich komplett implementiert
 //Encode 
 AnimatedGif gifUtil = new AnimatedGif();
-Steganography steganographie = new ImageSteg();
+Steganography steganography = new ImageSteg();
 
 byte[][] gifFrames = gifUtil.splitGifDecoder(gifAsByteArray);
 
-// Nachricht wird nur im ersten Frame verschlüsselt
+// payload is saved in first frame
 gifFrames[0] = steganographie.encode(gifFrames[0],new byte[] {1,2,3,4,5,6,7,8,9});
 byte[] hiddenAnimatedGIF = gifUtil.sequenceGifDecoder(gifFrames);
 
