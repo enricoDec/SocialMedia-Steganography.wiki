@@ -18,7 +18,7 @@
 - Decodieren eines Video zu Buffered Images (Unterstützte Formate [hier](https://ffmpeg.org/ffmpeg-codecs.html#Video-Decoders))
 - Verteilung der Encodierung des Payload in decodierte Buffered Images
 - Encodierung des Payload durchs "Henk-Algorithmus"
-- Encodierung der Encodierte Buffered Images zum Video (Es wird immer zum .avi)
+- Encodierung der Encodierte Buffered Images zum Video (zu .avi)
 - Decodierung eines Encodiertes Video
 - Demuxing von Audio und Remuxing (Audio wird im Steganographischen Video original gehalten)
 - Multi-threading zum Decodieren implementiert
