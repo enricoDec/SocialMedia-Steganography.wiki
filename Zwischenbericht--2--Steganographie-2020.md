@@ -590,9 +590,9 @@ Twitter ist eine Plattform die es einem erlaubt kurze Beiträge (Tweets) zu send
 ## PNG (Henk-Joas Lubig)
 
 ### 0. Vorbemerkung
-Weite Teile dieses Zwischenberichtes entsprechen dem ersten Zwischenbericht. Aktualisierte Teile sind in den Überschriften vermerkt, der Text des ersten Zwischenberichts ist zitiert / ausgegraut, wenn er Aktualisierungen erfahren hat.
+Weite Teile dieses Kapitels entsprechen dem gleichnamigen Kapitel im ersten Zwischenbericht. Aktualisierte Teile sind in den Überschriften vermerkt, der Text des ersten Zwischenberichts ist zitiert / ausgegraut, wenn er Aktualisierungen erfahren hat.
 
-Abschnitte, die die Nutzung der Bibliothek betreffen haben Unterabschnitte, die auf mögliche Änderungen an der Nutzung eingehen.
+Abschnitte, die die Nutzung der Bibliothek betreffen haben Unterabschnitte, die auf mögliche (zukünftige) Änderungen an der Nutzung eingehen.
 
 ### 1. Allgemein (Aktualisiert)
 >Zu Beginn des Projekts lag der Fokus ausschließlich auf dem PNG-Format. Da ein Bild dieses Formats verlustlos gespeichert wird, kleine Änderungen von Farben also erhalten bleiben, ist PNG nach wie vor ein guter Kandidat für die Steganografie.
