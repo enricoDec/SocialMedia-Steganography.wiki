@@ -1,34 +1,8 @@
-# Nutzen
-1. [Implementierte Funktionen](#Implementierte-Funktionen)
-   1. [Video](#Video-Steganographie)
 
-2. [Unterstützte Formate](#Unterstützte-Formate)
-3. [Unterstützte API's](#unterstützte-apis)
-   1. [Reddit](#reddit)
-   2. [Imgur](#imgur)
-4. [Mögliche Funktionen](#Mögliche-Funktionen)
-5. [Social media API's](#Social-media-APIs)
-   1. [Beispiel](#name-der-api-vorname-nachname)
-6. [Datenformate](#Datenformate)
-   1. [Beispiel](#datenformat-vorname-nachname)
-   2. [Video](#video-enrico-gamil-toros-de-chadarevian)
+### Unterstützte Formate:
 
-## Implementierte Funktionen:
-### Video Steganographie
-- Decodieren eines Video zu Buffered Images (Unterstützte Formate [hier](https://ffmpeg.org/ffmpeg-codecs.html#Video-Decoders))
-- Verteilung der Encodierung des Payload in decodierte Buffered Images
-- Encodierung des Payload durchs "Henk-Algorithmus"
-- Encodierung der Encodierte Buffered Images zum Video (zu .avi)
-- Decodierung eines Encodiertes Video
-- Demuxing von Audio und Remuxing (Audio wird im Steganographischen Video original gehalten)
-- Multi-threading zum Decodieren implementiert
-- Multi-threading zum Encodieren implementiert
-- In-Memory Encodierung und Decodierung
-- Windows und Mac kompatibel
-
-Das Erstellen von Klassen mit welchen man Datenformate steganographisch bearbeiten kann.
-Dazu gehört das **encodieren**, mit welchem man ein Video und eine zu verschlüsselnde Payload übergibt. Anschließend wird die Payload im Video versteckt und dieses bearbeitete zurückgegeben.
-
+**Videoformate:**
+* Input Carrier darf alle [hier](https://ffmpeg.org/ffmpeg-codecs.html#Video-Decoders) gelistete Formate haben
 ```java
         //CARRIER
         File carrier = new File("PATH_TO_CARRIER");
@@ -59,9 +33,7 @@ Dazu gehört das **encodieren**, mit welchem man ein Video und eine zu verschlü
 
         fileOutputStream.close();
 ```
-
-Über das **Decodieren** können die im Video versteckten Informationen wieder herausgelesen werden. Der User erhält die versteckte Payload zurück.
-
+* Output ist immer .AVI (codec ...)
 ```java
         VideoSteg videoSteg = new VideoSteg();
 
@@ -88,21 +60,10 @@ Dazu gehört das **encodieren**, mit welchem man ein Video und eine zu verschlü
         secretOutput.close();
 ```
 
-### Unterstützte Formate:
-**Bildformate:**
-* PNG, GIF, TIFF, BMP, ...
-
-**Videoformate:**
-* Input Carrier darf alle [hier](https://ffmpeg.org/ffmpeg-codecs.html#Video-Decoders) gelistete Formate haben
-* Output ist immer .AVI (codec ...)
-
-**Audioformate:**
-* MP3,...
-
 ....
 
 ### JPEG Steganographie
-Das steghanographische Bearbeiten eines JPEGs ist nich möglich, da es sich um ein verlustbehaftetes Datenformat handelt und kleine Änderungen an den Pixelwerten bei der Kompression verloren gehen. 
+Das steghanographische Bearbeiten eines JPEGs ist nicht möglich, da es sich um ein verlustbehaftetes Datenformat handelt und kleine Änderungen an den Pixelwerten bei der Kompression verloren gehen. 
 
 ### MP4 H264
 Da alle Informationen aller Frames zu speichern sehr schnell zu einer riesigen Datenmenge führen würde, versuchen die meisten codecs diese  irgendwie stark zu reduzieren. Das heißt auch das die meisten Video Formate verlustbehaftet sind.
@@ -117,33 +78,51 @@ Grund dafür ist wahrscheinlich, dass Videoverarbeitung sehr platformabhängig i
 ...
 
 ## Video (Enrico Gamil Toros de Chadarevian)
-### Allgemein
-Enkodierung schritte Übersicht:
-* Video -> Frames
-* Frames -> Pictures
-* Pictures -> Henk Algo
-* Encoded Pictures -> Video
+## Allgemein
+(Siehe Zwischenbericht 1)
 
-Dekodierung schritte Übersicht:
-* Video -> Frames
-* Frames -> Pictures
-* Pictures -> Henk Algo -> Payload
+## Bisheriges Vorgehen
 
 #### Enkodierung
+**Enkodierung schritte Übersicht:**
+* Video -> Frames
+* Frames -> BufferedImage
+* BufferedImage -> Henk Algo
+* Encoded Pictures -> Video
+
 Ein Video wird ausgelesen und als byte[] interpretiert. Mittels FFmpeg wird das Video zu unterschiedliche Streams dekodiert, alle Streams außer Video und Audio streams werden ignoriert. Audio Stream wird als temporäre Datei gespeichert. 
-Ein so genanntes Frame consumer liest aus dem Video Stream die einzelnen Frames aus und konvertiert diese zu Buffered Images. Die Bilder werden dann durchs "Henk-Algorithmus" enkodiert. Die enkodierten Bilder und das originale Audio stream werden dann durchs Video Encoder wieder zu einem Video enkodiert.
+Ein so genanntes Frame consumer liest aus dem Video Stream die einzelnen Frames aus und konvertiert diese zu BufferedImage. Die Bilder werden dann durchs "Henk-Algorithmus" enkodiert. Die enkodierten Bilder und das originale Audio stream werden dann durchs Video Encoder wieder zu einem Video enkodiert.
 
 ### Dekodierung
+**Dekodierung schritte Übersicht:**
+* Video -> Frames
+* Frames -> BufferedImage
+* BufferedImage -> Henk Algo -> Payload
+
 Steganographisches Video wird ausgelesen und als byte[] interpretiert und wie bei der Enkodierung dekodiert. Die einzelnen Bilder werden dann durchs „Henk-Algorithmus“ dekodiert. Alle bytes die dekodierte werden, werden zusammen gefugt und voilà.
 
-### Probleme
-* .AVI wird von meisten Social medias re-enkodiert zu .mp4 mit h266 codec (Mehr als 80% verlust der enkodierte Informationen)
+### Was wurde schon Implementiert
+- Decodierung eines Video zu BufferedImage (Unterstützte Video Formate [hier](https://ffmpeg.org/ffmpeg-codecs.html#Video-Decoders))
+- Steganographische Encodierung des Payload durchs "Henk-Algorithmus"
+- Verteilung Algorithmus für die Encodierung des Payload im Steganographisch-Encodiertes Carrier
+- Encodierung der Steganographisch-Encodierte BufferedImage zum Video (.avi png slideshow codec)
+- Decodierung eines Steganographisch-Encodiertes Video
+- Demuxing von Audio und Remuxing (Audio wird im Steganographisch-Encodiertes Video original gehalten)
+- Multi-threading zum Decodieren implementiert
+- Multi-threading zum Encodieren implementiert
+- In-Memory Encodierung und Decodierung
+- Windows und Mac Kompatibilität
+- Unit und Integration Tests 
 
-### Mogliche Lösungen
+## Probleme
+* .AVI wird von meisten Social medias re-enkodiert zu .mp4 mit h266 codec (Mehr als 80% verlust der enkodierte Informationen)
+### Lösungen
 * Video auf Could-Platform hochladen und link auf Social Medias posten
 * Encoder und Algorithmus implementieren, der direkt mit h266 umgehen kann
 
-### TODO
-* JSON Config datei zur Konfiguration
-* Logger der ausgabe
-* Progress Subscription 
+## Weiteres Vorgehen
+* h264 kommt im Moment nicht als mögliches Datenformat infrage, möglicherweise aber als Bachelorarbeit 😃  
+
+* JSON Config datei zur Konfiguration implementieren
+* Logger der Ausgabe implementieren
+* Progress Subscription implementieren
