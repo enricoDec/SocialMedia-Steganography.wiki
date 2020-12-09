@@ -169,6 +169,66 @@ Erste möglichkeit, man schreibt dieses tool selbst, dass heißt ein transkoder 
 Zweite Variante ein schon existierenden zu benutzten. Ich konnte aber nicht viele libraries die in Java geschrieben sind finden, die es ermöglichen Video zu decodieren und encodieren. Eigentlich nur eine "pure" Java library, [**Jcodec**](https://github.com/jcodec/jcodec) (sehr schlecht dokumentiert). 
 Grund dafür ist wahrscheinlich, dass Videoverarbeitung sehr platformabhängig ist und platformabhängigkeit in Java ist schwer zu programmieren und macht wenig sinn. Ein weiteres Grund ist, um Video zu en- und dekodieren muss man viel mit Arbeitsspeicher arbeiten, was ja in Java kaum direkt einflussbar ist.
 
+### Unterstützte API's
+#### Name der API: Reddit
+Was ist damit möglich?
+* Anmelden
+* Hochladen
+* Downloaden
+* Suchen
+* Automatisch im Intervall Suchen
+
+Für welche Datenformate wurde getestet?
+* PNG
+
+Mit Reddit ist es möglich Steganograhische Daten **hochzuladen** und auch wieder **herunterzuladen**. 
+Bisher funktionierte der Upload eines PNGs der mit dem Henk-Algorithmus steganographisch bearbeitet wurde. 
+Nach dem Herunterladen konnten die Daten über den Algorithmus entnommen werden.
+
+```java
+//Setup
+SocialMedia socialMedia = new Imgur();
+socialMedia.setToken(new Token("e1e5f0ff327cb45aa5440f456297317cbcb77859", 100));
+SocialMediaSteganography sms = new SocialMediaSteganographyImpl(new ImageSteg());
+
+//Carrier, Payload
+byte[] byts = BlobConverterImpl.downloadToByte("https://compress-or-die.com/public/understanding-png/assets/lena-dirty-transparency-corrected-cv.png");
+String payload = "This is a secret message which was built by ProjectStudiumSteganography";
+
+//Encode and Post
+//sms.encodeAndPost(socialMedia, byts, payload.getBytes());
+```
+
+Logoutput wäre nach diesem Vorgang folgender:
+
+```
+Dez. 08, 2020 11:56:01 VORM. apis.reddit.RedditUtil isImageUploadAllowed
+INFO: Response Code: 200. No error.
+Dez. 08, 2020 11:56:03 VORM. apis.imgur.Imgur uploadPicture
+INFO: Successfull uploaded anonymously.
+URL: https://i.imgur.com/AKrioOX.png
+Dez. 08, 2020 11:56:04 VORM. apis.reddit.Reddit postToSocialNetwork
+INFO: Response code: 200
+Dez. 08, 2020 11:56:04 VORM. apis.reddit.Reddit postToSocialNetwork
+INFO: Uploaded: https://www.reddit.com/r/test/comments/k928l6/hello_world/
+Dez. 08, 2020 3:05:39 NACHM. socialmediasteganography.SocialMediaSteganographyImpl searchForHiddenMessages
+INFO: Decoded successfully.
+Hidden message was: This is a secret message which was built by ProjectStudiumSteganography
+```
+
+### Unterstützte API's
+#### Name der API: Imgur
+Was ist damit möglich?
+* Anmelden
+* Hochladen
+* Downloaden
+* Suchen
+* Automatisch im Intervall Suchen
+
+Mit Imgur funktioniert alles genau gleich wie mit Reddit. 
+
+Weitere Codebeispiele und Implementationsbeispiele sind unter Reddit und Imgur zu finden.
+
 # Social Media API' s
 ## Imgur (Mario Teklic)
 
