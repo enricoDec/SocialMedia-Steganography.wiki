@@ -60,7 +60,7 @@ Steganography steganography = new ImageSteg();
 
 // Encode
 // -------------------------------------------------
-byte[] steganographicImage = steganography.encode(iamgeFileAsByteArray, message2Hide);
+byte[] steganographicImage = steganography.encode(imageFileAsByteArray, message2Hide);
 
 // Decode
 // -------------------------------------------------
