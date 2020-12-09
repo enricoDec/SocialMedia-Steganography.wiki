@@ -50,13 +50,28 @@ Dazu gehört das **encodieren**, mit welchem man eine Bild und eine zu verschlü
 
 ### Unterstützte Formate:
 **Bildformate:**
-* PNG, GIF, TIFF, BMP, ...
+* PNG und weitere verlustfreie (24 und 32 Bit Farbtiefe)
+```java
+// Variables
+// -------------------------------------------------
+byte[] message2Hide = "Hallo Welt".getBytes();
+byte[] imageFileAsByteArray = ByteArrayUtils.read(new File("some/path/to/anImage.png"));
+Steganography steganography = new ImageSteg();
+
+// Encode
+// -------------------------------------------------
+byte[] steganographicImage = steganography.encode(iamgeFileAsByteArray, message2Hide);
+
+// Decode
+// -------------------------------------------------
+byte[] hiddenMessage = steganography.decode(steganographicImage);
+ ```
 * GIF
 ```java
 // Vorläufige Version liegt auf Branch JPEG, noch nich komplett implementiert
 //Encode 
 AnimatedGif gifUtil = new AnimatedGif();
-ImageSteg steganographie = new ImageSteg();
+Steganography steganographie = new ImageSteg();
 
 byte[][] gifFrames = gifUtil.splitGifDecoder(gifAsByteArray);
 
