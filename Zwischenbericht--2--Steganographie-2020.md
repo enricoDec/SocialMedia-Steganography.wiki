@@ -813,7 +813,7 @@ Es gibt eine Reihe von Video Formate die innerhalb eines Container benutzt werde
 
 Die meisten Formate legen irgendwelche Methoden fest um Video Dateien zu komprimieren, da ohne Komprimierung diese sehr schnell zu sehr große Dateien führen würde.
 
-Es gibt aber auch Video Formate die ferlustfrei sind, die aber zu riesige Datenmenge führen. 
+Es gibt aber auch Video Formate die verlustlos sind, die aber zu riesige Datenmenge führen. 
 Zum Beispiel FFV1, RGB 4:4:4 und MPNG.
 MPNG kann in einem AVI Container gepeichert werden, und sehr einfach mehrere Bilder zu einem Video enkodieren. Alle Bilder werden als I-Frames enkodiert mit einer Farb Bit-tiefe von 24 was in unserm fall es ermöglicht "Henks-Alorithmus" zu anwenden um das Payload Steganographisch zu Encodieren.
 
@@ -851,7 +851,9 @@ Steganographisches Video wird ausgelesen und als byte[] interpretiert und wie be
 - Unit und Integration Tests 
 
 ## Probleme
-* .AVI wird von meisten Social medias re-enkodiert zu .mp4 mit h266 codec (Mehr als 80% verlust der enkodierte Informationen)
+* Verlustbehaftete Formate sind naturlich die einzige Formate die die meisten Social medias unterstützen
+* Die meisten Social medias transkodieren verlustlose Formate zu mp4 Containers mit h266 codec (Beim testen mehr als 80% verlust der enkodierte Informationen gefunden)
+
 ### Lösungen
 * Video auf Could-Platform hochladen und link auf Social Medias posten
 * Encoder und Algorithmus implementieren, der direkt mit h266 umgehen kann
