@@ -84,7 +84,7 @@ byte[] payload = steganographie.decode(gifHiddenFrames[0]);
  ```
 
 **Videoformate:**
-* AVI
+* AVI(CorePNG)
 
 **Config**
 ```java
@@ -226,7 +226,7 @@ Weitere Codebeispiele und Implementationsbeispiele sind unter Reddit und Imgur z
 Das steghanographische Bearbeiten eines JPEGs ist nich möglich, da es sich um ein verlustbehaftetes Datenformat handelt und kleine Änderungen an den Pixelwerten bei der Kompression verloren gehen. 
 Alle Dienste die nur JPEG zulassen sind daher nicht mit dieser Bibliothek nutzbar.
 
-### MP4 H264 (Verlustbehaftete Video Formate)
+### MP4 H.264 (Verlustbehaftete Video Formate)
 Da alle Informationen aller Frames zu speichern sehr schnell zu einer riesigen Datenmenge führen würde, versuchen die meisten codecs diese irgendwie stark zu reduzieren. Das heißt auch oft, dass Video Formate eine Form von Kompression implementieren, meistens verlustbehaftet. Das verringert stark die Optionen zur Verfügung um Daten Steganographisch in einem Video zu verstecken. 
 
 Die Idee war aber ein H264 codiertes Video direkt zu decodieren und encodieren ohne zwischenschritte um zu vermeiden, dass das Payload in irgendeiner Stelle geschrieben wird die vielleicht später wegen Kompression verändert oder überschrieben wird.
