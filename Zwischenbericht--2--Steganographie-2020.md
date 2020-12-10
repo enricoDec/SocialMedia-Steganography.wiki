@@ -16,14 +16,14 @@
 
 * Thomas Schwotzer
 # Inhalt
-1. Nutzen
-   1. Implementierte Funktionen
-   2. Mögliche Funktionen
-   3. Nicht umsetzbare Funktionen
-2. Social Media API
-   1. Reddit API & Imgur API
-   2. Instagramm API & Tumblr API
-   3. Twitter API
+1. [Nutzen](#nutzen)
+   1. [Implementierte Funktionen](#implementierte-funktionen)
+   2. [Mögliche Funktionen](#m%C3%B6gliche-funktionen)
+   3. [Nicht umsetzbare Funktionen](#nicht-umsetzbare-funktionen)
+2. [Social Media API](#social-media-api-s)
+   1. [Reddit API & Imgur API](#imgur-mario-teklic)
+   2. [Instagramm API & Tumblr API](#instagram-mario-fenzl)
+   3. [Twitter API](#twitter-api-omar-el-issa)
    4. TikTok, YouTube und Dailymotion API
    5. Persistenz für API Keywords und Zeitpunkt der letzten Suchanfrage
 2. Datenformate
@@ -31,11 +31,11 @@
    2. [JPEG und GIF](#jpeg-und-gif-selina-wernike)
    3. [MP3](#mp3-richard-rudek)
    4. [Video](#video-enrico-gamil-toros-de-chadarevian)
-3. Android Archive
-   1. Aufbau
-   2. Funktionalität
-   3. Umgesetzt
-   4. Einbau in anderes Android Projekt
+3. [Android Archive](#android-archive-mario-teklic)
+   1. [Aufbau](#aufbau)
+   2. [Funktionalität]
+   3. [Umgesetzt](#umgesetzt)
+   4. [Einbau in anderes Android Projekt](#einbau-in-anderes-android-projekt)
 ***
 # Nutzen
 ## Implementierte Funktionen
@@ -166,26 +166,6 @@ byte[] encodedBytes = steganography.encode(mp3Bytes, message /* , seed */ );
 byte[] decodedMessage = steganography.decode(encodedBytes /* , seed */ );
  ```
 
-***
-## Mögliche Funktionen
-
-## Nicht umsetzbare Funktionen
-### JPEG Steganographie
-Das steghanographische Bearbeiten eines JPEGs ist nich möglich, da es sich um ein verlustbehaftetes Datenformat handelt und kleine Änderungen an den Pixelwerten bei der Kompression verloren gehen. 
-Alle Dienste die nur JPEG zulassen sind daher nicht mit dieser Bibliothek nutzbar.
-
-### MP4 H264 (Verlustbehaftete Video Formate)
-Da alle Informationen aller Frames zu speichern sehr schnell zu einer riesigen Datenmenge führen würde, versuchen die meisten codecs diese  irgendwie stark zu reduzieren. Das heißt auch das die meisten Video Formate verlustbehaftet sind.
-
-Die Idee war aber ein H264 codiertes Video direkt zu decodieren und encodieren, ohne erst das Video zu einzelne Bildern zu konvertieren, um zu vermeiden, dass das Payload in irgendeiner Stelle geschrieben wird die vielleicht später verändert oder überschrieben würde.
-Eine mögliche Lösung dafür ist das Payload mittels Manipulation der MVs des Video zu enkodieren.
-Dafür braucht man ein tool was MVs eines Video auslesen, manipulieren und schreiben kann. 
-
-Erste möglichkeit, man schreibt dieses tool selbst, dass heißt ein transkoder selbst zu implementieren und dieses für jedes codec was man unterstützen will. Möglich, aber eine sehr Große Aufgabe. 
-
-Zweite Variante ein schon existierenden zu benutzten. Ich konnte aber nicht viele libraries die in Java geschrieben sind finden, die es ermöglichen Video zu decodieren und encodieren. Eigentlich nur eine "pure" Java library, [**Jcodec**](https://github.com/jcodec/jcodec) (sehr schlecht dokumentiert). 
-Grund dafür ist wahrscheinlich, dass Videoverarbeitung sehr platformabhängig ist und platformabhängigkeit in Java ist schwer zu programmieren und macht wenig sinn. Ein weiteres Grund ist, um Video zu en- und dekodieren muss man viel mit Arbeitsspeicher arbeiten, was ja in Java kaum direkt einflussbar ist.
-
 ### Unterstützte API's
 #### Name der API: Reddit
 Was ist damit möglich?
@@ -245,6 +225,26 @@ Was ist damit möglich?
 Mit Imgur funktioniert alles genau gleich wie mit Reddit. 
 
 Weitere Codebeispiele und Implementationsbeispiele sind unter Reddit und Imgur zu finden.
+
+***
+## Mögliche Funktionen
+
+## Nicht umsetzbare Funktionen
+### JPEG Steganographie
+Das steghanographische Bearbeiten eines JPEGs ist nich möglich, da es sich um ein verlustbehaftetes Datenformat handelt und kleine Änderungen an den Pixelwerten bei der Kompression verloren gehen. 
+Alle Dienste die nur JPEG zulassen sind daher nicht mit dieser Bibliothek nutzbar.
+
+### MP4 H264 (Verlustbehaftete Video Formate)
+Da alle Informationen aller Frames zu speichern sehr schnell zu einer riesigen Datenmenge führen würde, versuchen die meisten codecs diese  irgendwie stark zu reduzieren. Das heißt auch das die meisten Video Formate verlustbehaftet sind.
+
+Die Idee war aber ein H264 codiertes Video direkt zu decodieren und encodieren, ohne erst das Video zu einzelne Bildern zu konvertieren, um zu vermeiden, dass das Payload in irgendeiner Stelle geschrieben wird die vielleicht später verändert oder überschrieben würde.
+Eine mögliche Lösung dafür ist das Payload mittels Manipulation der MVs des Video zu enkodieren.
+Dafür braucht man ein tool was MVs eines Video auslesen, manipulieren und schreiben kann. 
+
+Erste möglichkeit, man schreibt dieses tool selbst, dass heißt ein transkoder selbst zu implementieren und dieses für jedes codec was man unterstützen will. Möglich, aber eine sehr Große Aufgabe. 
+
+Zweite Variante ein schon existierenden zu benutzten. Ich konnte aber nicht viele libraries die in Java geschrieben sind finden, die es ermöglichen Video zu decodieren und encodieren. Eigentlich nur eine "pure" Java library, [**Jcodec**](https://github.com/jcodec/jcodec) (sehr schlecht dokumentiert). 
+Grund dafür ist wahrscheinlich, dass Videoverarbeitung sehr platformabhängig ist und platformabhängigkeit in Java ist schwer zu programmieren und macht wenig sinn. Ein weiteres Grund ist, um Video zu en- und dekodieren muss man viel mit Arbeitsspeicher arbeiten, was ja in Java kaum direkt einflussbar ist.
 
 # Social Media API' s
 ## Imgur (Mario Teklic)
