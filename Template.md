@@ -1,4 +1,5 @@
 # Nutzen
+**Die Stichpunkte sind keine Überschriften sondern Denkanstöße**
 ## Implementierte Funktionen:
 * Hier soll das stehen was schon funktioniert.
 
