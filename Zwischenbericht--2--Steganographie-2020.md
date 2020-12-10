@@ -87,54 +87,54 @@ byte[] payload = steganographie.decode(gifHiddenFrames[0]);
 * AVI  
 **Config**
 ```java
-        //CONFIG
-        //Optional but suggested
-        ImageIO.setUseCache(false);
-        videoSteg.setDebug(true);
-        //Can be omitted (Default is Single-threaded) 
-        //When Encoding both DecodingThreads and EncodingThreads are used (Video is Decoded to Buffered Images)
-        videoSteg.setMaxDecodingThreads(MAX_NUMBER_OF_THREADS_TO_DECODE);
-        videoSteg.setMaxEncodingThreads(MAX_NUMBER_OF_THREADS_TO_ENCODE);
+//CONFIG
+//Optional but suggested
+ImageIO.setUseCache(false);
+videoSteg.setDebug(true);
+//Can be omitted (Default is Single-threaded) 
+//When Encoding both DecodingThreads and EncodingThreads are used (Video is Decoded to Buffered Images)
+videoSteg.setMaxDecodingThreads(MAX_NUMBER_OF_THREADS_TO_DECODE);
+videoSteg.setMaxEncodingThreads(MAX_NUMBER_OF_THREADS_TO_ENCODE);
 ```
 **Encode**  
 *Carrier* (Video hier) darf alle [hier](https://ffmpeg.org/ffmpeg-codecs.html#Video-Decoders) gelistete Formate haben  
 *Payload* (Geheime nachricht)
 ```java
-        //CARRIER
-        File carrier = new File("PATH_TO_CARRIER");
-        //PAYLOAD
-        File payload = new File("PATH_TO_PAYLOAD");
+//CARRIER
+File carrier = new File("PATH_TO_CARRIER");
+//PAYLOAD
+File payload = new File("PATH_TO_PAYLOAD");
 
-        VideoSteg videoSteg = new VideoSteg();
+VideoSteg videoSteg = new VideoSteg();
 
-        //ENCODE
-        byte[] stegVideo;
-        //Option 1: With Default Seed
-        stegVideo = videoSteg.encode(Files.readAllBytes(carrier.toPath()), Files.readAllBytes(payload.toPath()));
-        //Option 2: With Custom Seed
-        stegVideo = videoSteg.encode(Files.readAllBytes(carrier.toPath()), Files.readAllBytes(payload.toPath()), CUSTOM_SEED_L);
+//ENCODE
+byte[] stegVideo;
+//Option 1: With Default Seed
+stegVideo = videoSteg.encode(Files.readAllBytes(carrier.toPath()), Files.readAllBytes(payload.toPath()));
+//Option 2: With Custom Seed
+stegVideo = videoSteg.encode(Files.readAllBytes(carrier.toPath()), Files.readAllBytes(payload.toPath()), CUSTOM_SEED_L);
 
-        //Save Result to File
-        FileOutputStream fileOutputStream = new FileOutputStream(new File("PATH_TO_SAVE_LOCATION/Steg-Video.avi"));
-        fileOutputStream.write(stegVideo);
-        fileOutputStream.close();
+//Save Result to File
+FileOutputStream fileOutputStream = new FileOutputStream(new File("PATH_TO_SAVE_LOCATION/Steg-Video.avi"));
+fileOutputStream.write(stegVideo);
+fileOutputStream.close();
 ```
 **Decode**
 ```java
-        File stegVideo = new File("PATH_TO_SAVE_LOCATION/Steg-Video.avi");
+File stegVideo = new File("PATH_TO_SAVE_LOCATION/Steg-Video.avi");
 
-        //DECODE
-        byte[] secret;
-        VideoSteg videoSteg = new VideoSteg();
-        //Option 1: If Default Seed used to Encode
-        secret = videoSteg.decode(Files.readAllBytes(stegVideo.toPath()));
-        //Option 2: If Custom Seed used to Encode
-        secret = videoSteg.decode(ByteArrayUtils.read(stegVideo), CUSTOM_SEED_L);
+//DECODE
+byte[] secret;
+VideoSteg videoSteg = new VideoSteg();
+//Option 1: If Default Seed used to Encode
+secret = videoSteg.decode(Files.readAllBytes(stegVideo.toPath()));
+//Option 2: If Custom Seed used to Encode
+secret = videoSteg.decode(ByteArrayUtils.read(stegVideo), CUSTOM_SEED_L);
 
-        //Save Output
-        FileOutputStream secretOutput = new FileOutputStream(new File("SAVE_LOCATION/PAYLOAD.FORMAT"));
-        secretOutput.write(secret);
-        secretOutput.close();
+//Save Output
+FileOutputStream secretOutput = new FileOutputStream(new File("SAVE_LOCATION/PAYLOAD.FORMAT"));
+secretOutput.write(secret);
+secretOutput.close();
 ```
 
 **Audioformate:**
