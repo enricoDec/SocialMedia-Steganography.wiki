@@ -597,38 +597,43 @@ br = new BufferedReader(new InputStreamReader(System.in));
 Mit einem direkten Link kann dann der Accesstoken angefordert werden. 
 ### Posten
 Posten funktioniert nach erfolgreicher Authentifizierung. 
-`OAuthAuthorization auth = new OAuthAuthorization(conf);`
-                `ImageUpload upload = new ImageUploadFactory(conf).getInstance(auth);`
+```java
+OAuthAuthorization auth = new OAuthAuthorization(conf);`
+                ImageUpload upload = new ImageUploadFactory(conf).getInstance(auth);
 
-                `String url;`
-                `if (ImagePath.length()>0) {`
-                    `url = upload.upload(new File(ImagePath), Message);`
-                `} else {`
-                    `url = upload.upload(Message,null);`
-                `}`
+                String url;
+                if (ImagePath.length()>0) {
+                    url = upload.upload(new File(ImagePath), Message);
+                } else {
+                    url = upload.upload(Message,null);
+                }
+```
 In diesem Beispiel wird ein Bild gepostet welches sich in einem lokalen Ordners befindet.
 ### Suchen
 Das suchen nach bestimmten Tweets oder Hashtags ist auch möglich, jedoch begrenzt. Es können maximal 300 Tweets oder Retweets in der Zeit von 3 Stunden gesendet werden. 
 Tweets die älter als 9 Tage sind können nicht gesucht werden. Die Suchanfrage sollte auf 10 Schlüsselwörter limitiert sein.
 
-`try {`
-            `Query query = new Query("#goStegaSaiyajin");`
-            `QueryResult result;`
-            `result = twitter.search(query);`
-            `List<Status> tweets = result.getTweets();`
-            `for (Status tweet : tweets) {`
-                `System.out.println("@" + tweet.getUser().getScreenName() + " - " + tweet.getText());`
-            `}`
+```java
+try {
+            Query query = new Query("#goStegaSaiyajin");
+            QueryResult result;
+            result = twitter.search(query);
+            List<Status> tweets = result.getTweets();
+            for (Status tweet : tweets) {
+                System.out.println("@" + tweet.getUser().getScreenName() + " - " + tweet.getText());
+            }
+```
 Für das Suchen wird auch hier eine Authentifizierung benötigt. Danach gibt man in der Query den Hashtag bzw ein Wort oder eine ganze Wortguppe an, welches dann gesucht wird. 
 ### Downloaden
 Funktioniert bis jetzt soweit, dass der Pfad des Formats manuell eingegeben werden muss um in zu downloaden.
 
-` HttpsURLConnection conn = (HttpsURLConnection) url.openConnection();`
-            `InputStream is = conn.getInputStream();`
-            `buf = new byte[conn.getContentLength()];`
-            `while ((byteRead = is.read(buf)) != -1) {`
-                `outStream.write(buf, 0, byteRead);`
-            `}`
+```java 
+HttpsURLConnection conn = (HttpsURLConnection) url.openConnection();
+            InputStream is = conn.getInputStream();
+            buf = new byte[conn.getContentLength()];
+            while ((byteRead = is.read(buf)) != -1) {
+                outStream.write(buf, 0, byteRead);
+            }
 
 ### Probleme
 
