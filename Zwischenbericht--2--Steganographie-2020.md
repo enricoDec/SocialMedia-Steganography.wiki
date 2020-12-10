@@ -917,74 +917,137 @@ Die nächsten Schritte sind:
 - Dokumentation
 - Sofern die Zeit ausreicht Unterstützung für .flac-Dateien (+ testing)
 
+***
+
 ## Video (Enrico Gamil Toros de Chadarevian)
+
 ## Allgemein
 
-### Video Container
+### Begriffs Erklärung
 
-Eigentlich um genau zu sein sollten wir über Video Containers sprechen, da Video Dateien wie z.B MP4 nicht nur aus Video bestehen, sondern häufiger aus einer Sammlung von Video, Audio und Text. Allgemein gesagt ein Video Container legt eine Datenstruktur fest um mehrere multimediale Inhalte zu speichern. Diese Struktur wir dann von so genannte codecs benutzt um z.B Video oder Audio Dateien zu lesen (decodieren) und schreiben (encodieren).
+#### Video Formate
 
-### Video Formate
+Ein Video Format besteht normalerweise aus ein Video Container der jeweils aus Video-Containerformate und Audio-Containerformate.
 
-Es gibt eine Reihe von Video Formate die innerhalb eines Container benutzt werden können. Jedes Video Container legt fest welche Video formate unterstützt werden. Zum Beispiel innerhalb eines MP4 Container dürfen unteranderem diese Video Formate benutz werden:
+#### Video Container
+
+Video Container beinhalten normalerwiese einer Sammlung von Video, Audio und Text. Allgemein gesagt ein Video Container legt eine Datenstruktur fest um mehrere multimediale Inhalte zu speichern. Container sind Standardisiert um zu definieren welche Containerformate im Container erlaubt sind.
+
+Beispiel dafür wäre MPEG-4 Part 12 Format mit File Extension .MP4 und Video Format H.264.
+
+#### Codecs
+
+Um Containerformate zu lesen und schreiben werden so genannte codecs benutzt. Codecs sind Programme oder Hardware die z.B Video oder Audio Dateien lesen (decodieren) und schreiben (encodieren) können.
+
+#### Video (Container)Formate
+
+Es gibt eine Reihe von Video Format.
+
+Zum Beispiel innerhalb eines MP4 Container dürfen unteranderem diese Video Formate benutz werden:
 
 * HEVC/H.265
+
 * MPEG-4
+
 * AVC/H.264
 
-Die meisten Formate legen irgendwelche Methoden fest um Video Dateien zu komprimieren, da ohne Komprimierung diese sehr schnell zu sehr große Dateien führen würde.
+### MP4 (H.264) - Verlustbehaftete Video Formate
 
-Es gibt aber auch Video Formate die verlustlos sind, die aber zu riesige Datenmenge führen. 
-Zum Beispiel FFV1, RGB 4:4:4 und MPNG.
-MPNG kann in einem AVI Container gepeichert werden, und sehr einfach mehrere Bilder zu einem Video enkodieren. Alle Bilder werden als I-Frames enkodiert mit einer Farb Bit-tiefe von 24 was in unserm fall es ermöglicht "Henks-Alorithmus" zu anwenden um das Payload Steganographisch zu Encodieren.
+Die meisten Video Formate legen irgendwelche Methoden fest um Video zu komprimieren, da ohne Komprimierung dieses sehr schnell zu sehr große Daten führen würde. Die meisten Codec sind Verlustbehaftet und einer der meist benutze davon ist der H.264 Codec.
+
+Wegen die schon im Zwischenbericht 1 erwähnten Gründen habe ich mich aber entschieden diese Route nicht mehr zu folgen.
+
+### AVI (CorePNG) - Verlustfreie Video Formate
+
+Es gibt aber auch (wenige im Vergleich) Video Formate die verlustlos sind. Zum Beispiel FFV1, RGB 4:4:4 und CorePNG.
+
+CorePNG kann in einem AVI Container gespeichert werden, und sehr einfach mehrere Bilder zu einem Video enkodieren. Dieser Codec ist auf dem Bildkompressionsformat PNG basiert, das heißt jedes Einzelbild (Frame) wird dabei als PNG komprimiert.
+
+Alle Frames könne mit einer Farb Bit-tiefe von 24 enkodiert werden, was in unserm Fall es ermöglicht "Henks-Algorithmus" zu anwenden um das Payload Steganographisch zu Encodieren.
 
 ## Bisheriges Vorgehen
 
 ### Enkodierung
-**Enkodierung schritte:**
-* Video -> Frames
-* Frames -> BufferedImage
-* BufferedImage -> Henk Algo
-* Encoded Pictures -> Video
 
-Ein Video wird ausgelesen und als byte[] interpretiert. Mittels FFmpeg wird das Video zu unterschiedliche Streams dekodiert, alle Streams außer Video und Audio streams werden ignoriert. Audio Stream wird als temporäre Datei gespeichert. 
-Ein so genanntes Frame consumer liest aus dem Video Stream die einzelnen Frames aus und konvertiert diese zu BufferedImage. Die Bilder werden dann durchs "Henk-Algorithmus" enkodiert. Die enkodierten Bilder und das originale Audio stream werden dann durchs Video Encoder wieder zu einem Video enkodiert.
+**Enkodierung schritte:**
+
+1. Video -> Frames
+
+2. Frames -> BufferedImage
+
+3. BufferedImage -> Henk Algo
+
+4. Encoded Pictures -> Video
+
+Ein Video wird ausgelesen und als byte[] interpretiert. Mittels FFmpeg wird das Video zu unterschiedliche Streams dekodiert, alle Streams außer Video und Audio streams werden ignoriert. Audio Stream wird als temporäre Datei gespeichert.
+
+Ein so genanntes Frame consumer liest aus dem Video Stream die einzelnen Frames aus und konvertiert diese zu BufferedImage. Die einzelne Bilder werden dann durchs "Henk-Algorithmus" enkodiert. Die enkodierten Bilder und das originale Audio stream werden dann durchs Video Encoder wieder zu einem Video enkodiert. Zum enkodieren wird das CorePNG codec benutzt.
+
+#### Verteilung des Payload
+Um das Payload in den einzelnen BufferedImage zu enkodieren musste ich ein Verteilung Algorithmus schreiben. Ich habe bis jetzt ein einfaches sequenzielles Verteilung Algorithmus implementiert, der das Payload vom ersten Frame an hintereinander in "chunks" zerteilt bis das Payload komplett zerteilt wurde. 
 
 ### Dekodierung
+
 **Dekodierung schritte:**
-* Video -> Frames
-* Frames -> BufferedImage
-* BufferedImage -> Henk Algo -> Payload
 
-Steganographisches Video wird ausgelesen und als byte[] interpretiert und wie bei der Enkodierung dekodiert. Die einzelnen Bilder werden dann durchs „Henk-Algorithmus“ dekodiert. Alle bytes die dekodierte werden, werden zusammen gefugt und voilà.
+1. Video -> Frames
 
-### Was wurde schon Implementiert
-- Decodierung eines Video zu BufferedImage (Unterstützte Video Formate [hier](https://ffmpeg.org/ffmpeg-codecs.html#Video-Decoders))
-- Steganographische Encodierung des Payload durchs "Henk-Algorithmus"
-- Verteilung Algorithmus für die Encodierung des Payload im Steganographisch-Encodiertes Carrier
-- Encodierung der Steganographisch-Encodierte BufferedImage zum Video (.avi png slideshow codec)
-- Decodierung eines Steganographisch-Encodiertes Video
-- Demuxing von Audio und Remuxing (Audio wird im Steganographisch-Encodiertes Video original gehalten)
-- Multi-threading zum Decodieren implementiert
-- Multi-threading zum Encodieren implementiert
-- In-Memory Encodierung und Decodierung
-- Windows und Mac Kompatibilität
-- Unit und Integration Tests 
+2. Frames -> BufferedImage
+
+3. BufferedImage -> Henk Algo -> Payload
+
+Steganographisches Video wird ausgelesen und als byte[] interpretiert und wie bei der Enkodierung dekodiert. Die einzelnen Bilder werden dann durchs „Henk-Algorithmus“ dekodiert. Alle bytes die dekodierte werden, werden zusammen gefugt. Liste der unterstützte Video Formate [hier](https://ffmpeg.org/ffmpeg-codecs.html#Video-Decoders).
+
+### Performance
+
+Da die Steganographische De- und Enkodierung abhängig von der Video Auflösung und framerate auch sehr lange dauern kann, habe ich mich lange mit der Performance Optimierung beschäftigt. 
+Das erste was ich natürlich implementiert habe ist multi-Threading. Eine sehr Interessante klasse dafür ist die ExecutorService Klasse. Es folg ein Beispiel welches die Enkodierung demonstriert.
+Man definiert als erstes ein festes Pool an threads:
+``` java
+ExecutorService taskExecutor = Executors.newFixedThreadPool(maxDecodingThreads);
+```
+Der ExecutorService kann Callables oder Runnables in separate Threads ausführen, Callables haben ein rückgabewert während Runnables nicht. Ich definiere eine Liste aus Callables die für jedes Frame das jeweilige Payload Chunk enkodiert:
+``` java
+//Make list of callable tasks that will be run by threads  
+List<Callable<byte[]>> taskList = new ArrayList<>();  
+for (int i = 0; i < imageList.size(); i++) {  
+  int finalI = i;  
+    
+  //Each thread encodes a single image and returns result  
+  taskList.add(() -> {  
+                if (payloadChunk.get(finalI) != null) {  
+	                //ImageSteg is not threads safe yet, so need to make an instance for each thread  
+			ImageSteg steganography = new ImageSteg();  
+			return steganography.encode(imageList.get(finalI), payloadChunk.get(finalI), seed);  
+		} else {  
+                    return imageList.get(finalI);  
+		}  
+            }  
+    );  
+}
+```
+Alle Callables werden in separaten threads ausgeführt und das main thread wartet auf die Rückgabe aller.
+Default wird eine Single-Threaded variante benutze, man kann aber per Aufruf der Methode *videoSteg.setMaxDecodingThreads* multi-Threading einschalten.
+
+Eine weitere Optimierung die implementiert wurde, ist alle Output streams "In-Memory" zu halten und keine Artefakte in der Festplatte geschrieben. Das Resultat der Enkodierung wird auch als byte[] gegeben um eine weitere "In-Memory" Verarbeitung zu ermöglichen.
 
 ## Probleme
-* Verlustbehaftete Formate sind naturlich die einzige Formate die die meisten Social medias unterstützen
-* Die meisten Social medias transkodieren verlustlose Formate zu mp4 Containers mit h266 codec (Beim testen mehr als 80% verlust der enkodierte Informationen gefunden)
+
+Verlustbehaftete Formate sind natürlich die einzige Formate die die meisten Social Medias unterstützen, da ja Speicher (leider) nicht kostenlos ist.
+
+Die meisten Social Medias transkodieren verlustlose Formate zu mp4 Containers mit H.264 codec oder H.265 (Beim Testen der bis jetzt implementierte Variante mehr als 80% Verlust der enkodierte Informationen gefunden). 
 
 ### Lösungen
-* Video auf Could-Platform hochladen und link auf Social Medias posten
-* Encoder und Algorithmus implementieren, der direkt mit h266 umgehen kann
+
+Eine mögliche Lösung wäre die Steganographische Videos auf eine Could-Platform hochladen und link dazu auf Social Medias posten.
 
 ## Weiteres Vorgehen
-* h264 kommt im Moment nicht als mögliches Datenformat infrage, möglicherweise aber als Bachelorarbeit 😃  
 
-* JSON Config datei zur Konfiguration implementieren
-* Logger der Ausgabe implementieren
-* Progress Subscription implementieren
+H.264 kommt im Moment nicht als mögliches Datenformat infrage, möglicherweise aber als Bachelorarbeit 😃
+Ich würde in den kommenden Tagen:
+ * ein besseres Verteilung Algorithmus implementieren der nicht sequentiell das Payload schreibt sondern semi-Random.
+* ein Logger implementieren zum debuggen
+* ein Progress Listener zum abfragen des Status des de- und enkodieren
 
 ***
 
