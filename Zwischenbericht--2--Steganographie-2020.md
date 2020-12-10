@@ -51,6 +51,7 @@ Dazu gehört das **encodieren**, mit welchem man eine Bild und eine zu verschlü
 ### Unterstützte Formate:
 **Bildformate:**
 * PNG und weitere verlustfreie (24 und 32 Bit Farbtiefe)
+* GIF (8 Bit Farbtiefe - Farbtabelle)
 ```java
 // Variables
 // -------------------------------------------------
