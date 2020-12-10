@@ -572,36 +572,65 @@ Testen abschließen
 ### Allgemein
 Informationen zur API:
 * Was ist es für eine Social Media?
-Twitter ist eine Plattform die es einem erlaubt kurze Beiträge (Tweets) zu senden und zu empfangen. 
+Twitter ist eine Plattform die es einem erlaubt kurze Beiträge (Tweets) zu senden und zu empfangen. Die Tweets können bis zu 140
+Zeilen lang sein und können außerdem Links zu relevanten Webseiten und Ressourcen beinhalten. Man kann anderen Users folgen, private Messages schreiben und dessen öffentlichen Posts betrachten.
 * Bietet der Dienst eine API an?
+Twitter bietet die die Twitter Developer Api an https://developer.twitter.com/en/docs/twitter-api. Sie ist sehr gut dokumentiert und die einzelnen nutzbaren Features sind ausführlich kommentiert.
+Um die Twitter APi zu benutzen ist ein Developer Account nötig. Pro Benutzer muss eine Applikation erstellt werden. 
 * Welche API's wurden genutzt?
+Twitter Developer Api
 ### Funktionen
 * Anmelden
+Das Anmelden funktioniert mit dem OAuth 1.0
+`twitter.setOAuthConsumer("Consumer Key", "Consumer Key Secret");`
+
+`br = new BufferedReader(new InputStreamReader(System.in));`
+        `while (null == accessToken) {`
+            `System.out.println("Open the following URL and grant access to your account:");`
+            `System.out.println(requestToken.getAuthorizationURL());`
+            `System.out.print("Enter the PIN(if available) and hit enter after you granted access.[PIN]:");`
+            `String pin = br.readLine();`
+Mit einem direkten Link kann dann der Accesstoken angefordert werden. 
 * Posten
+Posten funktioniert nach erfolgreicher Authentifizierung. 
+`OAuthAuthorization auth = new OAuthAuthorization(conf);`
+                `ImageUpload upload = new ImageUploadFactory(conf).getInstance(auth);`
+
+                `String url;`
+                `if (ImagePath.length()>0) {`
+                    `url = upload.upload(new File(ImagePath), Message);`
+                `} else {`
+                    `url = upload.upload(Message,null);`
+                `}`
+In diesem Beispiel wird ein Bild gepostet welches sich in einem lokalen Ordners befindet.
 * Suchen
+Das suchen nach bestimmten Tweets oder Hashtags ist auch möglich, jedoch begrenzt. Es können maximal 300 Tweets oder Retweets in der Zeit von 3 Stunden gesendet werden. 
+Tweets die älter als 9 Tage sind können nicht gesucht werden. Die Suchanfrage sollte auf 10 Schlüsselwörter limitiert sein.
+
+`try {`
+            `Query query = new Query("#goStegaSaiyajin");`
+            `QueryResult result;`
+            `result = twitter.search(query);`
+            `List<Status> tweets = result.getTweets();`
+            `for (Status tweet : tweets) {`
+                `System.out.println("@" + tweet.getUser().getScreenName() + " - " + tweet.getText());`
+            `}`
+Für das Suchen wird auch hier eine Authentifizierung benötigt. Danach gibt man in der Query den Hashtag bzw ein Wort oder eine ganze Wortguppe an, welches dann gesucht wird. 
 * Downloaden
+Funktioniert bis jetzt soweit, dass der Pfad des Formats manuell eingegeben werden muss um in zu downloaden.
+
+` HttpsURLConnection conn = (HttpsURLConnection) url.openConnection();`
+            `InputStream is = conn.getInputStream();`
+            `buf = new byte[conn.getContentLength()];`
+            `while ((byteRead = is.read(buf)) != -1) {`
+                `outStream.write(buf, 0, byteRead);`
+            `}`
+
 ### Probleme
-* Welche Funktionen waren schwierig umzusetzen und warum?
-* Was funktioniert nicht und warum?
-* Welche Ansätze wurden verworfen?
-* Welche Probleme konnten gelöst werden
 
 ### Weiteres Vorgehen
-* Was muss noch getan werden zu Vervollständigung?
-# Datenformate
-## Datenformat (Vorname Nachname)
-### Allgemein
-* Informationen zum Datenformat.
-* Besonderheiten
-### Bisheriges Vorgehen
-* Ideen
-* Was wurde bisher ausprobiert / Ansätze
-* Bisheriger Ablauf
-### Probleme
-* Wo treten Probleme auf?
-* Gibt es Lösung für die Probleme?
-### Weiteres Vorgehen
-* Was muss zur Vollendung getan werden?
+* Was muss noch getan werden zur Vervollständigung?
+Das ausführliche Testen der einzelnen Datentypen, sowie das direkte Downloaden einer Datei über Twitter. 
 
 # Datenformate
 
