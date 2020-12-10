@@ -582,14 +582,18 @@ Twitter Developer Api
 ### Funktionen
 ### Anmelden
 Das Anmelden funktioniert mit dem OAuth 1.0
-`twitter.setOAuthConsumer("Consumer Key", "Consumer Key Secret");`
+```java
+twitter.setOAuthConsumer("Consumer Key", "Consumer Key Secret");
+```
 
-`br = new BufferedReader(new InputStreamReader(System.in));`
-        `while (null == accessToken) {`
-            `System.out.println("Open the following URL and grant access to your account:");`
-            `System.out.println(requestToken.getAuthorizationURL());`
-            `System.out.print("Enter the PIN(if available) and hit enter after you granted access.[PIN]:");`
-            `String pin = br.readLine();`
+```java
+br = new BufferedReader(new InputStreamReader(System.in));
+        while (null == accessToken) {
+            System.out.println("Open the following URL and grant access to your account:");
+            System.out.println(requestToken.getAuthorizationURL());
+            System.out.print("Enter the PIN(if available) and hit enter after you granted access.[PIN]:");
+            String pin = br.readLine();
+```
 Mit einem direkten Link kann dann der Accesstoken angefordert werden. 
 ### Posten
 Posten funktioniert nach erfolgreicher Authentifizierung. 
