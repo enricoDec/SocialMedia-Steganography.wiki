@@ -84,7 +84,8 @@ byte[] payload = steganographie.decode(gifHiddenFrames[0]);
  ```
 
 **Videoformate:**
-* AVI  
+* AVI
+
 **Config**
 ```java
 //CONFIG
@@ -226,16 +227,15 @@ Das steghanographische Bearbeiten eines JPEGs ist nich möglich, da es sich um e
 Alle Dienste die nur JPEG zulassen sind daher nicht mit dieser Bibliothek nutzbar.
 
 ### MP4 H264 (Verlustbehaftete Video Formate)
-Da alle Informationen aller Frames zu speichern sehr schnell zu einer riesigen Datenmenge führen würde, versuchen die meisten codecs diese  irgendwie stark zu reduzieren. Das heißt auch das die meisten Video Formate verlustbehaftet sind.
+Da alle Informationen aller Frames zu speichern sehr schnell zu einer riesigen Datenmenge führen würde, versuchen die meisten codecs diese irgendwie stark zu reduzieren. Das heißt auch oft, dass Video Formate eine Form von Kompression implementieren, meistens verlustbehaftet. Das verringert stark die Optionen zur Verfügung um Daten Steganographisch in einem Video zu verstecken. 
 
-Die Idee war aber ein H264 codiertes Video direkt zu decodieren und encodieren, ohne erst das Video zu einzelne Bildern zu konvertieren, um zu vermeiden, dass das Payload in irgendeiner Stelle geschrieben wird die vielleicht später verändert oder überschrieben würde.
-Eine mögliche Lösung dafür ist das Payload mittels Manipulation der MVs des Video zu enkodieren.
-Dafür braucht man ein tool was MVs eines Video auslesen, manipulieren und schreiben kann. 
+Die Idee war aber ein H264 codiertes Video direkt zu decodieren und encodieren ohne zwischenschritte um zu vermeiden, dass das Payload in irgendeiner Stelle geschrieben wird die vielleicht später wegen Kompression verändert oder überschrieben wird.
+Eine mögliche Lösung dafür ist das Payload mittels Manipulation der MVs des Video zu enkodieren. Dafür braucht man ein Tool was MVs eines Video auslesen, manipulieren und schreiben kann. 
 
-Erste möglichkeit, man schreibt dieses tool selbst, dass heißt ein transkoder selbst zu implementieren und dieses für jedes codec was man unterstützen will. Möglich, aber eine sehr Große Aufgabe. 
-
-Zweite Variante ein schon existierenden zu benutzten. Ich konnte aber nicht viele libraries die in Java geschrieben sind finden, die es ermöglichen Video zu decodieren und encodieren. Eigentlich nur eine "pure" Java library, [**Jcodec**](https://github.com/jcodec/jcodec) (sehr schlecht dokumentiert). 
-Grund dafür ist wahrscheinlich, dass Videoverarbeitung sehr platformabhängig ist und platformabhängigkeit in Java ist schwer zu programmieren und macht wenig sinn. Ein weiteres Grund ist, um Video zu en- und dekodieren muss man viel mit Arbeitsspeicher arbeiten, was ja in Java kaum direkt einflussbar ist.
+Erste Möglichkeit, man schreibt dieses Tool selbst, das würde heißen ein Transkoder selbst zu implementieren und dieses für jedes codec was man unterstützen will. Möglich, aber eine sehr, sehr große Aufgabe.
+Zweite Variante ein schon existierendes Tool zu benutzten. Ich konnte aber nicht viele libraries die in Java geschrieben sind finden, die es ermöglichen Video zu decodieren und encodieren. 
+Eigentlich nur eine "pure" Java library, [**Jcodec**](https://github.com/jcodec/jcodec) (sehr schlecht dokumentiert). Mögliche gründen der sehr wenige native Java librarys sind wahrscheinlich, dass Videoverarbeitung sehr platformabhängig ist und platformabhängigkeit in Java macht wenig sinn. Ein weiterer Grund ist, um Video zu en- und dekodieren muss man viel mit Arbeitsspeicher arbeiten und am besten direkt „Hardware acceleration“ benutzen, was ja in Java kaum direkt machbar ist.
+Aus diese Gründen würde diese Variante verwerft.
 
 # Social Media API' s
 ## Imgur (Mario Teklic)
