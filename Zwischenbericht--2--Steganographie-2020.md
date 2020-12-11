@@ -751,8 +751,9 @@ JPEG ist ein verlusbelastetes Datenformart mit einem starken Kompressionsalgorit
 4. Quantisierung(verlust)
 5. Entropiekodierung(verlustfrei)
 
-### GIF
-GIF ist wie auch PNG ein verlustfreies Bildformat. Es kann Transparenz darstellen und Animationen erzeugen. Es kann 265 verschieden Farben darstellen(weniger als JPEG). Im gegensatz zu JPEG hat es eine 8 Bit Farbtiefe. Was hierbei zu beachten ist, dass ein GIF eine Farbtabelle mit 256 Einträgen besitzt, welche von den 8 Bit Zahlen referenziert wird. Die Farben in der Farbtabelle sind mit 8 Bit pro Farbkanal codiert.
+### GIF (Anmerkung 11.12.2020)
+GIF ist wie auch PNG ein verlustfreies Bildformat. Es kann Transparenz darstellen und Animationen erzeugen. Es kann 265 verschieden Farben darstellen(weniger als JPEG).
+Im Gegensatz zu JPEG hat es eine 8 Bit Farbtiefe. Was hierbei zu beachten ist, ist das ein GIF eine Farbtabelle mit 256 Einträgen besitzt, welche von den 8 Bit Zahlen referenziert wird. Die Farben in der Farbtabelle sind mit 8 Bit pro Farbkanal(RGB) codiert.
 
 ## Bisheriges Vorgehen
 ### JPEG
@@ -763,7 +764,7 @@ GIF ist wie auch PNG ein verlustfreies Bildformat. Es kann Transparenz darstelle
 3. Henk-Algorithmus
 * Das Bild wurde mit dem **BufferedImage** decodiert und die Farbwerte mit dem Henkalgorithmus verändert.
 
-### GIF 
+### GIF (update 11.12.2020) 
 Ein einzelnes GIF lässt sich wie andere verlustfreie Datenformate (z.B. PNG) mithilfe von **BufferedImage** auslesen und steganographisch bearbeiten. 
 
 Mit einem animierten GIF ist dies nicht möglich.
@@ -777,7 +778,7 @@ Für die Zerlegeung werden zwei Implementierungen genutzt. Die erste ist der Jav
 ### JPEG
 Keine der genannten Ansätze kann für JPEG in der jetzigen Form umgesetzt werden. JPEG ist ein verlustbehaftetes Datenformat und daher können kleine Änderungen bei der encodierung verloren gehen.
 
-### GIF
+### GIF (update 11.12.2020)
 Das größte Problem war einen alternativen Algorithmus zum encodieren zu finden, da man mithilfe von Bufferd Image die Farbwerte nicht direkt ändern konnte.
 Dafür wurde der **Color Couple Algorithmus** entwickelt, welcher dieses Problem umgeht.
 
@@ -790,7 +791,7 @@ Auch das Zusammenfügen der einzelnen Frames ist umständlich, da die Metadaten 
 * Einen De- und Encoder schreiben der die Quantisierung der versteckten Daten umgeht. Dies ist sehr aufwendig und erfordert viel wissen um die Kompressionsalgorithmen hinter JPEG.
 * Möglich ist es jedoch, so gibt es z.B das Programm [jphide](https://github.com/h3xx/jphs) um Dateien in einer JPEG Datei zu verstecken.
 
-### GIF
+### GIF (Update 11.12.2020)
 * Es muss getestet werden ein animiertes GIF zu zerlegen, die Payload über alle Bilder zu verteilen und dann wieder zusammenzusetzen. Kann die Payload danach wieder ausgelesen werden sind die Tests erfolgreich.
 * Es kann ebenfalls versucht werden Farben zu ergänzen, wenn die Farbtabelle nicht voll ist.
 
@@ -932,7 +933,7 @@ Ein Video Format besteht normalerweise aus ein Video Container der jeweils aus V
 
 #### Video Container
 
-Video Container beinhalten normalerwiese einer Sammlung von Video, Audio und Text. Allgemein gesagt ein Video Container legt eine Datenstruktur fest um mehrere multimediale Inhalte zu speichern. Container sind Standardisiert um zu definieren welche Containerformate im Container erlaubt sind.
+Video Container beinhalten eine Sammlung von Video, Audio und Text. Allgemein gesagt, ein Video Container legt eine Datenstruktur fest um mehrere multimediale Inhalte zu speichern. Container sind Standardisiert um zu definieren welche Containerformate im Container erlaubt sind.
 
 Beispiel dafür wäre MPEG-4 Part 12 Format mit File Extension .MP4 und Video Format H.264.
 
@@ -982,10 +983,10 @@ Alle Frames könne mit einer Farb Bit-tiefe von 24 enkodiert werden, was in unse
 
 Ein Video wird ausgelesen und als byte[] interpretiert. Mittels FFmpeg wird das Video zu unterschiedliche Streams dekodiert, alle Streams außer Video und Audio streams werden ignoriert. Audio Stream wird als temporäre Datei gespeichert.
 
-Ein so genanntes Frame consumer liest aus dem Video Stream die einzelnen Frames aus und konvertiert diese zu BufferedImage. Die einzelne Bilder werden dann durchs "Henk-Algorithmus" enkodiert. Die enkodierten Bilder und das originale Audio stream werden dann durchs Video Encoder wieder zu einem Video enkodiert. Zum enkodieren wird das CorePNG codec benutzt.
+Ein so genanntes Frame consumer liest aus dem Video Stream die einzelnen Frames aus und konvertiert diese zu BufferedImage. Die einzelne Bilder werden dann durch den "Henk-Algorithmus" enkodiert. Die enkodierten Bilder und das originale Audio stream werden dann durch den Video Encoder wieder zu einem Video enkodiert. Zum Enkodieren wird das CorePNG codec benutzt.
 
 #### Verteilung des Payload
-Um das Payload in den einzelnen BufferedImage zu enkodieren musste ich ein Verteilung Algorithmus schreiben. Ich habe bis jetzt ein einfaches sequenzielles Verteilung Algorithmus implementiert, der das Payload vom ersten Frame an hintereinander in "chunks" zerteilt bis das Payload komplett zerteilt wurde. 
+Um das Payload in den einzelnen BufferedImage zu enkodieren musste ich einen Verteilungs Algorithmus schreiben. Ich habe bis jetzt ein einfaches sequenzielles Verteilungs Algorithmus implementiert, der das Payload vom ersten Frame an hintereinander in "chunks" zerteilt bis das Payload komplett zerteilt wurde. 
 
 ### Dekodierung
 
@@ -1002,7 +1003,7 @@ Steganographisches Video wird ausgelesen und als byte[] interpretiert und wie be
 ### Performance
 
 Da die Steganographische De- und Enkodierung abhängig von der Video Auflösung und framerate auch sehr lange dauern kann, habe ich mich lange mit der Performance Optimierung beschäftigt. 
-Das erste was ich natürlich implementiert habe ist multi-Threading. Eine sehr Interessante klasse dafür ist die ExecutorService Klasse. Es folg ein Beispiel welches die Enkodierung demonstriert.
+Das erste was ich natürlich implementiert habe ist multi-Threading. Eine sehr Interessante klasse dafür ist die ExecutorService Klasse. Es folgt ein Beispiel welches die Enkodierung demonstriert.
 Man definiert als erstes ein festes Pool an threads:
 ``` java
 ExecutorService taskExecutor = Executors.newFixedThreadPool(maxDecodingThreads);
@@ -1030,7 +1031,7 @@ for (int i = 0; i < imageList.size(); i++) {
 *Code Beispiel eingefügt da ich es sehr Interessant fand*
 
 Alle Callables werden in separaten threads ausgeführt und das main thread wartet auf die Rückgabe aller.
-Default wird eine Single-Threaded variante benutze, man kann aber per Aufruf der Methode *videoSteg.setMaxDecodingThreads* multi-Threading einschalten.
+Default wird eine Single-Threaded Variante benutze, man kann aber per Aufruf der Methode *videoSteg.setMaxDecodingThreads* multi-Threading einschalten.
 
 Eine weitere Optimierung die implementiert wurde, ist alle Output streams "In-Memory" zu halten und keine Artefakte in der Festplatte geschrieben. Das Resultat der Enkodierung wird auch als byte[] gegeben um eine weitere "In-Memory" Verarbeitung zu ermöglichen.
 
