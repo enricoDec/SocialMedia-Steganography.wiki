@@ -1027,6 +1027,8 @@ for (int i = 0; i < imageList.size(); i++) {
     );  
 }
 ```
+*Code Beispiel eingefügt da ich es sehr Interessant fand*
+
 Alle Callables werden in separaten threads ausgeführt und das main thread wartet auf die Rückgabe aller.
 Default wird eine Single-Threaded variante benutze, man kann aber per Aufruf der Methode *videoSteg.setMaxDecodingThreads* multi-Threading einschalten.
 
