@@ -639,7 +639,11 @@ HttpsURLConnection conn = (HttpsURLConnection) url.openConnection();
                 outStream.write(buf, 0, byteRead);
             }
 ```
+
 ### Probleme
+### Weiteres Vorgehen
+* Was muss noch getan werden zur Vervollständigung?
+Das ausführliche Testen der einzelnen Datentypen, sowie das direkte Downloaden einer Datei über Twitter.
 
 ## TikTok YouTube Dailymotion und Vimeo API (Robert Dreyer)
 ### TikTok
@@ -665,9 +669,7 @@ Vimeo ist zwar für eine sehr hohe Qualität der Videos bekannt, eine Verwendung
 Auch hier liegt es an der Internen Konvertierung/Rekodierung der Formate zu .mp4 und den damit verbunden Datenverlust.
 
 
-### Weiteres Vorgehen
-* Was muss noch getan werden zur Vervollständigung?
-Das ausführliche Testen der einzelnen Datentypen, sowie das direkte Downloaden einer Datei über Twitter. 
+ 
 
 # Datenformate
 
