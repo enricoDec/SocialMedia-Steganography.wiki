@@ -39,16 +39,19 @@
 ***
 # Nutzen
 ## Implementierte Funktionen
-Das Erstellen von Klassen mit welchen man Datenformate steganographisch berbeiten kann.
-Dazu gehört das **encodieren**, mit welchem man eine Bild und eine zu verschlüsselnde Paylaoad übergibt. Anschließend wird die Payload im Bild versteckt und dieses bearbeitete zurückgegeben.
-
-` Code Beispiel`
-
+Die steganographische Bearbeitung eines Datenformats wird über das Interface Steganography umgesetzt.
+Dazu gehört das **encodieren**, mit welchem man eine Bild und eine zu verschlüsselnde Paylaoad übergibt. Anschließend wird die Payload im Bild versteckt und das bearbeitete Bild wird zurückgegeben.
 Über das **Decodieren** können die im Bild versteckten Informationen wieder herausgelesen werden. Der User erhält die versteckte Payload zurück.
 
-`Code Beispiel`
+```java
+Steganography steg = new ImageSteg()
+steg.encode(image, payload)
+steg.decode(steganographicData)
+```
 
 ### Unterstützte Formate:
+Folgende Formate lassen sich steganographisch bearbeiten:
+
 **Bildformate:**
 * PNG und weitere verlustfreie (24 und 32 Bit Farbtiefe)
 * GIF (8 Bit Farbtiefe - Farbtabelle)
@@ -58,18 +61,16 @@ Dazu gehört das **encodieren**, mit welchem man eine Bild und eine zu verschlü
 byte[] message2Hide = "Hallo Welt".getBytes();
 byte[] imageFileAsByteArray = ByteArrayUtils.read(new File("some/path/to/anImage.png"));
 Steganography steganography = new ImageSteg();
-long seed = 1234L;  // optional, can be used to influence how the message is hidden in the image
 
 // Encode
 // -------------------------------------------------
 byte[] steganographicImage = steganography.encode(imageFileAsByteArray, message2Hide);
-// or byte[] steganographicImage = steganography.encode(imageFileAsByteArray, message2Hide, seed); // to use a custom seed
 
 // Decode
 // -------------------------------------------------
 byte[] hiddenMessage = steganography.decode(steganographicImage);
-// or byte[] hiddenMessage = steganography.decode(steganographicImage, seed); // to use a custom seed
  ```
+Animierte Formate müssen zuerst in ihre einzelnen Frames aufgespalten werden, diese können dann en- und decodiert werden.
 * Animiertes GIF
 ```java
 //Encode 
@@ -163,7 +164,9 @@ byte[] decodedMessage = steganography.decode(encodedBytes /* , seed */ );
  ```
 
 ### Unterstützte API's
-#### Name der API: Reddit
+Über verschiedene Social Media Seiten lassen sich die steganographischen Bilder hochladen. Zusätzlich werden die Datenformate unter einem bestimmten Keyword gepostet. Das Herunterladen von Inhalten kann sowohl manuel, als auch über einen Subscription erfolgen. Dabei wird nach einem bestimmten Keyword gesucht.
+
+#### Reddit
 Was ist damit möglich?
 * Anmelden
 * Hochladen
@@ -209,18 +212,17 @@ INFO: Decoded successfully.
 Hidden message was: This is a secret message which was built by ProjectStudiumSteganography
 ```
 
-### Unterstützte API's
-#### Name der API: Imgur
-Was ist damit möglich?
-* Anmelden
-* Hochladen
-* Downloaden
-* Suchen
-* Automatisch im Intervall Suchen
+#### Imgur
 
-Mit Imgur funktioniert alles genau gleich wie mit Reddit. 
+Mit Imgur unterstützt die gleichen Funktionen wie Reddit. Imgur lässt jedoch mehr Datenformate zu. Es können ebenfalls GIF, TIFF, AVI und PNG Dateien hochgeladen werden. 
 
 Weitere Codebeispiele und Implementationsbeispiele sind unter Reddit und Imgur zu finden.
+
+### Twitter
+Die Twitter API unterstützt ebenfalls die Funktionen **hochladen**, **herunterladen**, **suchen** und **subscriben**. Dabei werden die Datenformate PNG und GIF unterstützt.
+
+### Tumblr
+Für Tumbler sind bis jetzt die Funktionen zum **downloaden** und **suchen** der Bilder implementiert worden. Tumblr lässt PNG, GIF Dateien zu.
 
 ***
 ## Mögliche Funktionen
@@ -239,8 +241,14 @@ Eine mögliche Lösung dafür ist das Payload mittels Manipulation der MVs des V
 Erste Möglichkeit, man schreibt dieses Tool selbst, das würde heißen ein Transkoder selbst zu implementieren und dieses für jedes codec was man unterstützen will. Möglich, aber eine sehr, sehr große Aufgabe.
 Zweite Variante ein schon existierendes Tool zu benutzten. Ich konnte aber nicht viele libraries die in Java geschrieben sind finden, die es ermöglichen Video zu decodieren und encodieren. 
 Eigentlich nur eine "pure" Java library, [**Jcodec**](https://github.com/jcodec/jcodec) (sehr schlecht dokumentiert). Mögliche gründen der sehr wenige native Java librarys sind wahrscheinlich, dass Videoverarbeitung sehr platformabhängig ist und platformabhängigkeit in Java macht wenig sinn. Ein weiterer Grund ist, um Video zu en- und dekodieren muss man viel mit Arbeitsspeicher arbeiten und am besten direkt „Hardware acceleration“ benutzen, was ja in Java kaum direkt machbar ist.
-Aus diese Gründen würde diese Variante verwerft.
+Aus diese Gründen würde diese Variante verworfen.
 
+### TikTok
+Eine der ersten Ideen war die Verwendung von TikTok. TikTok ist ein soziales Netzwerk mit welchem mam kurze Videoclips hochladen und somit veröffentlichen kann. Das Netzwerk wird hauptsächlich für Musikvideos verwendet.
+Bereits in einem führen Stadium wurde TikTok verworfen, da das Unternehmen keine aussreichende API anbietet mit der man die gewünschten Funktionen umsetzen kann.
+
+### YouTube und Dailymotion
+YouTube und Dailymotion sind bekannte Videoplattformen. Bei beiden Diensten war es möglich über verschiedene API's Videodateien 
 # Social Media API' s
 ## Imgur (Mario Teklic)
 
