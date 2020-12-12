@@ -6,7 +6,7 @@
 * Enrico de Chadarevian
 * Robert Dreyer
 * Omar El-Issa
-* Mario Fenzl
+* Mario FenzlF
 * Henk-Joas Lubig
 * Richard Rudek
 * Mario Teklic
@@ -255,8 +255,25 @@ Aus diese Gründen würde diese Variante verworfen.
 Eine der ersten Ideen war die Verwendung von TikTok. TikTok ist ein soziales Netzwerk mit welchem mam kurze Videoclips hochladen und somit veröffentlichen kann. Das Netzwerk wird hauptsächlich für Musikvideos verwendet.
 Bereits in einem führen Stadium wurde TikTok verworfen, da das Unternehmen keine aussreichende API anbietet mit der man die gewünschten Funktionen umsetzen kann.
 
-### YouTube und Dailymotion
-YouTube und Dailymotion sind bekannte Videoplattformen. Bei beiden Diensten war es möglich über verschiedene API's Videodateien 
+
+### YOUTUBE-API 
+Eine Verwendung von Youtube ist für dieses Projekt ist nicht möglich.
+Das liegt daran das es in Java nicht möglich ist Videos im .mp4 Container steganographisch zu kodieren.
+Youtube bietet zwar den Upload der Files in den unterschiedlichsten Formaten an, diese werden jedoch Intern wieder zu .mp4 konvertiert/rekodiert.
+Des weiteren ist es nur von Google geprüften APIs möglich die Upload Funktion zu verwenden.
+
+
+### Dailymotion
+Eine Verwendung von Dailymotion ist für dieses Projekt ebenfalls ist nicht möglich.
+Das liegt daran das es in Java nicht möglich ist Videos im .mp4 Container steganographisch zu kodieren.
+Dailymotion bietet zwar den Upload der Files in den unterschiedlichsten Formaten an, diese werden jedoch Intern wieder zu .mp4 konvertiert/rekodiert.
+
+### Vimeo
+
+Vimeo ist zwar für eine sehr hohe Qualität der Videos bekannt, eine Verwendung von Vimeo ist jedoch für dieses Projekt ebenfalls ist nicht möglich.
+Auch hier liegt es an der Internen Konvertierung/Rekodierung der Formate zu .mp4 und den damit verbunden Datenverlust.
+
+ 
 # Social Media API' s
 ## Imgur (Mario Teklic)
 
