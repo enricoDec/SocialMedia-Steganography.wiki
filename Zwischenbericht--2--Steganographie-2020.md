@@ -61,14 +61,17 @@ Folgende Formate lassen sich steganographisch bearbeiten:
 byte[] message2Hide = "Hallo Welt".getBytes();
 byte[] imageFileAsByteArray = ByteArrayUtils.read(new File("some/path/to/anImage.png"));
 Steganography steganography = new ImageSteg();
+long seed = 1234L;  // optional, can be used to influence how the message is hidden in the image
 
 // Encode
 // -------------------------------------------------
 byte[] steganographicImage = steganography.encode(imageFileAsByteArray, message2Hide);
+// or byte[] steganographicImage = steganography.encode(imageFileAsByteArray, message2Hide, seed); // to use a custom seed
 
 // Decode
 // -------------------------------------------------
 byte[] hiddenMessage = steganography.decode(steganographicImage);
+// or byte[] hiddenMessage = steganography.decode(steganographicImage, seed); // if a custom seed was used
  ```
 Animierte Formate müssen zuerst in ihre einzelnen Frames aufgespalten werden, diese können dann en- und decodiert werden.
 * Animiertes GIF
