@@ -24,7 +24,7 @@
    1. [Reddit API & Imgur API](#imgur-mario-teklic)
    2. [Instagramm API & Tumblr API](#instagram-mario-fenzl)
    3. [Twitter API](#twitter-api-omar-el-issa)
-   4. TikTok, YouTube und Dailymotion API
+   4. [TikTok, YouTube, Dailymotion und Vimeo API](#TikTok-YouTube-Dailymotion-und-Vimeo-API-robert-dreyer)
    5. Persistenz für API Keywords und Zeitpunkt der letzten Suchanfrage
 2. Datenformate
    1. [PNG](#png-henk-joas-lubig)
@@ -250,6 +250,7 @@ Zweite Variante ein schon existierendes Tool zu benutzten. Ich konnte aber nicht
 Eigentlich nur eine "pure" Java library, [**Jcodec**](https://github.com/jcodec/jcodec) (sehr schlecht dokumentiert). Mögliche gründen der sehr wenige native Java librarys sind wahrscheinlich, dass Videoverarbeitung sehr platformabhängig ist und platformabhängigkeit in Java macht wenig sinn. Ein weiterer Grund ist, um Video zu en- und dekodieren muss man viel mit Arbeitsspeicher arbeiten und am besten direkt „Hardware acceleration“ benutzen, was ja in Java kaum direkt machbar ist.
 Aus diese Gründen würde diese Variante verworfen.
 
+## TikTok YouTube Dailymotion und Vimeo API (Robert Dreyer)
 ### TikTok
 Eine der ersten Ideen war die Verwendung von TikTok. TikTok ist ein soziales Netzwerk mit welchem mam kurze Videoclips hochladen und somit veröffentlichen kann. Das Netzwerk wird hauptsächlich für Musikvideos verwendet.
 Bereits in einem führen Stadium wurde TikTok verworfen, da das Unternehmen keine aussreichende API anbietet mit der man die gewünschten Funktionen umsetzen kann.
