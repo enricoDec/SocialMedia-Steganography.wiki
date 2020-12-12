@@ -18,24 +18,21 @@
 # Inhalt
 1. [Nutzen](#nutzen)
    1. [Implementierte Funktionen](#implementierte-funktionen)
-   2. [Mögliche Funktionen](#m%C3%B6gliche-funktionen)
-   3. [Nicht umsetzbare Funktionen](#nicht-umsetzbare-funktionen)
+   2. [Nicht umsetzbare Funktionen](#nicht-umsetzbare-funktionen)
 2. [Social Media API](#social-media-api-s)
    1. [Reddit API & Imgur API](#imgur-mario-teklic)
    2. [Instagramm API & Tumblr API](#instagram-mario-fenzl)
    3. [Twitter API](#twitter-api-omar-el-issa)
-   4. [TikTok, YouTube, Dailymotion und Vimeo API](#TikTok-YouTube-Dailymotion-und-Vimeo-API-robert-dreyer)
    5. [Persistenz für API Keywords und Zeitpunkt der letzten Suchanfrage](#persistenz-für-api-Keywords-und-Zeitpunkt-der-letzten-Suchanfrage-robert-dreyer)
-2. Datenformate
+2. [Datenformate](#datenformate)
    1. [PNG](#png-henk-joas-lubig)
    2. [JPEG und GIF](#jpeg-und-gif-selina-wernike)
    3. [MP3](#mp3-richard-rudek)
    4. [Video](#video-enrico-gamil-toros-de-chadarevian)
 3. [Android Archive](#android-archive-mario-teklic)
    1. [Aufbau](#aufbau)
-   2. [Funktionalität]
-   3. [Umgesetzt](#umgesetzt)
-   4. [Einbau in anderes Android Projekt](#einbau-in-anderes-android-projekt)
+   2. [Umgesetzt](#umgesetzt)
+   3. [Einbau in anderes Android Projekt](#einbau-in-anderes-android-projekt)
 ***
 # Nutzen
 ## Allgemein
@@ -80,19 +77,15 @@ byte[] hiddenMessage = steganography.decode(steganographicImage);
 Animierte Formate müssen zuerst in ihre einzelnen Frames aufgespalten werden, diese können dann en- und decodiert werden.
 * Animiertes GIF
 ```java
+//Variables
+byte[] payload = "HelloWorld".toBytes() // Message to hide
+byte[] animatedGif = Files.readAllBytes(file.toPath()); //Load gif from file
 //Encode 
 AnimatedGif gifUtil = new AnimatedGif();
-Steganography steganography = new ImageSteg();
-
-byte[][] gifFrames = gifUtil.splitGifDecoder(gifAsByteArray);
-
-// payload is saved in first frame
-gifFrames[0] = steganographie.encode(gifFrames[0],new byte[] {1,2,3,4,5,6,7,8,9});
-byte[] hiddenAnimatedGIF = gifUtil.sequenceGifDecoder(gifFrames);
+byte[] hiddenAnimatedGIF = steganography.encode(animatedGif, payload);
 
 // Decode
-byte[][] gifHiddenFrames = gifUtil.splitGifDecoder(hiddenAnimatedGIF);
-byte[] payload = steganographie.decode(gifHiddenFrames[0]);
+byte[] payload = steganographie.decode(hiddenAnimatedGif);
  ```
 
 **Videoformate:**
@@ -232,7 +225,6 @@ Die Twitter API unterstützt ebenfalls die Funktionen **hochladen**, **herunterl
 Für Tumbler sind bis jetzt die Funktionen zum **downloaden** und **suchen** der Bilder implementiert worden. Tumblr lässt PNG, GIF Dateien zu.
 
 ***
-## Mögliche Funktionen
 
 ## Nicht umsetzbare Funktionen
 ### JPEG Steganographie
@@ -250,23 +242,42 @@ Zweite Variante ein schon existierendes Tool zu benutzten. Ich konnte aber nicht
 Eigentlich nur eine "pure" Java library, [**Jcodec**](https://github.com/jcodec/jcodec) (sehr schlecht dokumentiert). Mögliche gründen der sehr wenige native Java librarys sind wahrscheinlich, dass Videoverarbeitung sehr platformabhängig ist und platformabhängigkeit in Java macht wenig sinn. Ein weiterer Grund ist, um Video zu en- und dekodieren muss man viel mit Arbeitsspeicher arbeiten und am besten direkt „Hardware acceleration“ benutzen, was ja in Java kaum direkt machbar ist.
 Aus diese Gründen würde diese Variante verworfen.
 
+### TikTok
+Eine der ersten Ideen war die Verwendung von TikTok. TikTok ist ein soziales Netzwerk mit welchem mam kurze Videoclips hochladen und somit veröffentlichen kann. Das Netzwerk wird hauptsächlich für Musikvideos verwendet.
+Bereits in einem führen Stadium wurde TikTok verworfen, da das Unternehmen keine aussreichende API anbietet mit der man die gewünschten Funktionen umsetzen kann.
+
+
+### YOUTUBE-API 
+Eine Verwendung von Youtube ist für dieses Projekt ist nicht möglich.
+Das liegt daran das es in Java nicht möglich ist Videos im .mp4 Container steganographisch zu kodieren.
+Youtube bietet zwar den Upload der Files in den unterschiedlichsten Formaten an, diese werden jedoch Intern wieder zu .mp4 konvertiert/rekodiert.
+Des weiteren ist es nur von Google geprüften APIs möglich die Upload Funktion zu verwenden.
+
+
+### Dailymotion
+Eine Verwendung von Dailymotion ist für dieses Projekt ebenfalls ist nicht möglich.
+Das liegt daran das es in Java nicht möglich ist Videos im .mp4 Container steganographisch zu kodieren.
+Dailymotion bietet zwar den Upload der Files in den unterschiedlichsten Formaten an, diese werden jedoch Intern wieder zu .mp4 konvertiert/rekodiert.
+
+### Vimeo
+
+Vimeo ist zwar für eine sehr hohe Qualität der Videos bekannt, eine Verwendung von Vimeo ist jedoch für dieses Projekt ebenfalls ist nicht möglich.
+Auch hier liegt es an der Internen Konvertierung/Rekodierung der Formate zu .mp4 und den damit verbunden Datenverlust.
+
+***
+
 # Social Media API' s
 ## Imgur (Mario Teklic)
 
 ## Allgemein
-### Was ist es für eine Social Media?
+
 Imgur ist ein Filehostingdienst sowie "eine kommentargetriebene Soziale Gemeinschaft".
 Nutzer können Bilder unter Angabe von Hashtags und Beschreibungen hochladen und der Öffentlichkeit zur Verfügung stellen.
 Der Upload geht auch anonym. Nachteil ist dann aber, dass man das Bild nicht publizieren kann und es somit durch die Suche nicht auffindbar ist.
-
-### Bietet der Dienst eine API an?
-Ja der Dienst bietet eine API an.
+Der Dienst bietet eine API an.
 https://api.imgur.com/
 Es ist nötig, eine App auf Imgur zu erstellen, um requests auf die API zu machen.
 Die API ist gut dokumentiert und bietet sehr viele Endpunkte, welche für unsere Zwecke ausreichend sind.
-
-### Welche API's wurden genutzt?
-Imgur API
 
 ## Funktionen
 ### Anmelden
@@ -335,33 +346,20 @@ public void listen(Integer interval);
 ```
 Der Parameter `interval` ist hier in Minuten anzugeben.
 
-## Probleme
-
-### Welche Funktionen waren schwierig umzusetzen und warum?
-Keine.
-
-### Was funktioniert nicht und warum?
-Keine.
-
-### Welche Ansätze wurden verworfen?
-Keine.
-
-### Welche Probleme konnten gelöst werden
-Anmeldung über OAuth2 funktioniert nur mit dem physischen Finger des Nutzers.
-Anmeldung findet in Android App/AAR statt.
 
 ## Weiteres Vorgehen
-### Was muss noch getan werden zu Vervollständigung?
-Es muss im Interface noch eine Methode zum einstellen des Suchintervalls geben, oder man einigt sich alle 5 Minuten zu prüfen.
+
+Es muss im Interface eine Methode zum einstellen des Suchintervalls geben, oder man einigt sich alle 5 Minuten zu prüfen.
 Dadurch dass bei Reddit nicht direkt alles runtergeladen werden muss, sondern vorab geprüft werden kann, welche Bilder runtergeladen werden müssen,
 wäre es völlig in Ordnung alle 5-10 Minuten zu prüfen.
 
 Testing beenden.
 
-# Reddit (Mario Teklic)
+***
 
-## Allgemein
-### Was ist es für eine Social Media?
+## Reddit (Mario Teklic)
+
+### Allgemein
 Reddit ist ein Social Media Netzwerk, auf dem registrierte Nutzer Posts erstellen können.
 Hier können dann Bilder und Links geteilt werden. Dies geschieht immer in einem "Subreddit".
 Ein Subreddit repräsentiert praktisch eine Art Thema, zu dem sich Benutzer die etwas dazu beitragen wollen/können
@@ -370,21 +368,17 @@ Einen Subreddit können nur Accounts erstellen, welche älter als 30 Tage sind u
 Karma kann gesammelt werden, indem Posts positiv bewertet werden. Posts können auch negativ bewertet werden.
 Unter anderem ist bei einem Subreddit einstellbar, ob Nutzer z.B. Bilder posten können oder nur der Subredditeigentümer.
 Subreddits werden unter dem Punkt Reddit, auch als Keywords oder Hashtags bezeichnet.
-
-### Bietet der Dienst eine API an?
 Reddit bietet eine API an, welche an einigen Stellen nicht allzu gut dokumentiert wurde und auch nicht immer 100% up-to-date ist.
-https://www.reddit.com/dev/api/
+[https://www.reddit.com/dev/api/](https://www.reddit.com/dev/api/)
 Es ist nötig eine App auf Reddit zu erstellen, um requests auf die API zu machen.
 
-### Welche API's wurden genutzt?
-Reddit API
 
-## Funktionen
-### Anmelden
+### Funktionen
+#### Anmelden
 Anmeldung mit OAuth2 ist möglich und wurde in der Android App/in dem AAR realisiert.
 Siehe mehr zur Android App unter dem Unterpunkt Android App.
 
-### Posten
+#### Posten
 Posten ist möglich, wenn man einen validen OAuth2 Token besitzt und dem Social Media Objekt hinzugefügt hat.
 
 ```java
@@ -428,12 +422,12 @@ INFO: Uploaded: https://www.reddit.com/r/test/comments/k928l6/hello_world/
 Zunächst wird geprüft, ob beim ausgewählten Hashtag/Subreddit ein Upload vom Nutzer möglich ist.
 Danach wird ein Bild bei Imgur anonym hochgeladen und schließlich bei Reddit gepostet.
 
-### Suchen
+#### Suchen
 Gesucht werden kann anonym in jeglichen Subreddits. Hierfür ist kein Token notwendig.
 Bei jeder Suche wird (pro Keyword/Hashtag/Subreddit) der Timestamp des letzten gefundenen Posts gespeichert.
 Anhand dieses Timestamps, wird bei der nächsten Suchen geprüft, ob neue Posts vorhanden sind oder nicht.
 
-### Downloaden
+#### Downloaden
 Downloaden ist ebenfalls auch für Nutzer ohne Token möglich.
 Es werden nur Medien heruntergeladen, welche nach sortieren und eliminieren während der Suche (siehe Vorgang während einer Suche), übrig bleiben.
 
@@ -448,7 +442,7 @@ INFO: Decoded successfully.
 Hidden message was: This is a secret message which was built by ProjectStudiumSteganography
 ```
 
-### Subscriben
+#### Subscriben
 Zum Subscriben besitzt das Redditobjekt ein `RedditSubscriptionDeamon`, welcher stets im Hintergrund und in einem eigenen Thread läuft. Somit wird nichts blockiert.
 Er wird mit einem `ScheduledExecutorService`, alle 5 Minuten (falls nicht anders eingestellt) ausgeführt und prüft dann in Reddit, ob es irgendwelche neuen Posts zu den gespeicherten Keywords gibt.
 
@@ -467,41 +461,27 @@ public void listen(Integer interval);
 
 Das Interval ist hier in Minuten anzugeben.
 
-## Probleme
-### Welche Funktionen waren schwierig umzusetzen und warum?
-Upload war nicht ersichtlich durch die Dokumentation. Es gibt wohl Wege, direkt auf Reddit hochzuladen.
+### Probleme
+
+Der Upload Vorgang war nicht ersichtlich durch die Dokumentation. Es gibt wohl Wege, direkt auf Reddit hochzuladen.
 Diese sind aber nicht dokumentiert und somit wohl eventuell auch nicht vorgesehen.
-
-### Was funktioniert nicht und warum?
--
-
-### Welche Ansätze wurden verworfen?
-Direkter Redditupload
-
-### Welche Probleme konnten gelöst werden
-Anmeldung über OAuth2 funktioniert nur mit dem physischen Finger des Nutzers.
-Anmeldung findet in Android App/AAR statt.
-
 Alternativ durch Imgurupload sehr gut handhabbar.
 
 
-## Weiteres Vorgehen
-### Was muss noch getan werden zu Vervollständigung?
-
+### Weiteres Vorgehen
 Es muss im Interface noch eine Methode zum einstellen des Suchintervalls geben, oder man einigt sich alle 5 Minuten zu prüfen.
 Dadurch dass bei Reddit nicht direkt alles runtergeladen werden muss, sondern vorab geprüft werden kann, welche Bilder runtergeladen werden müssen,
 wäre es völlig in Ordnung alle 5-10 Minuten zu prüfen.
 
 Testing beenden.
 
+***
+
 ## Instagram (Mario Fenzl)
 ### Allgemein
 
-#### Was ist es für eine Social Media?
-  
   Instagram ist eine von Facebook betriebene Platform auf der Privatpersonen so wie 
-  Unternehmen Bilder und Kurze Videoclips teilen können
-#### Bietet der Dienst eine API an?
+  Unternehmen Bilder und Kurze Videoclips teilen können.
   
   Instagram bietet 2  verschiedene APIs an
   - ##### Instagram Graph API (Die für unser Projekt relevantere):
@@ -513,9 +493,6 @@ Testing beenden.
     
     Die Basic Display API dient normalen Nutzerkonten zum Abrufen von Profilen und deren Beiträgen.
     
-* Welche API's wurden genutzt?
-  
-    Graph API
 ### Funktionen
 #### Anmelden
 Die Anmeldung bei Instagram erfolgt über OAuth2
@@ -531,13 +508,12 @@ Aufgrund der Tatsachen dass das Posten von Medien nur über die offizielle App m
 von Beiträgen mit bestimmten Hashtags extra Verträge mit Facebook geschlossen werden müssten wurde die 
 Verwendung von Instagram für dieses Projekt verworfen.
 
+***
 
 ## Tumblr (Mario Fenzl)
 ### Allgemein
 Informationen zur API:
-#### Was ist es für eine Social Media?
 Tumblr ist eine Platform für Blogs mit der Möglichkeit verschiedene Dateiformate zu posten.
-#### Bietet der Dienst eine API an?
 
 Die Base URL für alle anfragen lauet https://api.tumblr.com. Um die API zu verwenden muss auf der Tumblr Homepage eine 
 Anwendung registriert werden um den consumer_key und das consumer_secret zu erhalten welche für die Anmeldung und 
@@ -563,7 +539,7 @@ bspw. auch reinen text und die Suche nach Keywords auch Kommentare und Antworten
 erst nach den richtigen Typen gefiltert und für die übrigen eine Short-URL zurückgegeben.
 #### Downloaden
 nächster Schritt
-### Probleme
+
 
 
 ### Weiteres Vorgehen
@@ -572,17 +548,16 @@ um trotz der maximal 20 Posts trotzdem alle relevanten zu erhalten (Stichwort m�
 
 Testen abschließen
 
+***
+
 ## Twitter API (Omar El-Issa)
 ### Allgemein
 Informationen zur API:
-* Was ist es für eine Social Media?
 Twitter ist eine Plattform die es einem erlaubt kurze Beiträge (Tweets) zu senden und zu empfangen. Die Tweets können bis zu 140
 Zeilen lang sein und können außerdem Links zu relevanten Webseiten und Ressourcen beinhalten. Man kann anderen Users folgen, private Messages schreiben und dessen öffentlichen Posts betrachten.
-* Bietet der Dienst eine API an?
 Twitter bietet die die Twitter Developer Api an https://developer.twitter.com/en/docs/twitter-api. Sie ist sehr gut dokumentiert und die einzelnen nutzbaren Features sind ausführlich kommentiert.
 Um die Twitter APi zu benutzen ist ein Developer Account nötig. Pro Benutzer muss eine Applikation erstellt werden. 
-* Welche API's wurden genutzt?
-Twitter Developer Api
+
 ### Funktionen
 ### Anmelden
 Das Anmelden funktioniert mit dem OAuth 1.0
@@ -640,33 +615,9 @@ HttpsURLConnection conn = (HttpsURLConnection) url.openConnection();
             }
 ```
 
-### Probleme
 ### Weiteres Vorgehen
-* Was muss noch getan werden zur Vervollständigung?
+
 Das ausführliche Testen der einzelnen Datentypen, sowie das direkte Downloaden einer Datei über Twitter.
-
-## TikTok YouTube Dailymotion und Vimeo API (Robert Dreyer)
-### TikTok
-Eine der ersten Ideen war die Verwendung von TikTok. TikTok ist ein soziales Netzwerk mit welchem mam kurze Videoclips hochladen und somit veröffentlichen kann. Das Netzwerk wird hauptsächlich für Musikvideos verwendet.
-Bereits in einem führen Stadium wurde TikTok verworfen, da das Unternehmen keine aussreichende API anbietet mit der man die gewünschten Funktionen umsetzen kann.
-
-
-### YOUTUBE-API 
-Eine Verwendung von Youtube ist für dieses Projekt ist nicht möglich.
-Das liegt daran das es in Java nicht möglich ist Videos im .mp4 Container steganographisch zu kodieren.
-Youtube bietet zwar den Upload der Files in den unterschiedlichsten Formaten an, diese werden jedoch Intern wieder zu .mp4 konvertiert/rekodiert.
-Des weiteren ist es nur von Google geprüften APIs möglich die Upload Funktion zu verwenden.
-
-
-### Dailymotion
-Eine Verwendung von Dailymotion ist für dieses Projekt ebenfalls ist nicht möglich.
-Das liegt daran das es in Java nicht möglich ist Videos im .mp4 Container steganographisch zu kodieren.
-Dailymotion bietet zwar den Upload der Files in den unterschiedlichsten Formaten an, diese werden jedoch Intern wieder zu .mp4 konvertiert/rekodiert.
-
-### Vimeo
-
-Vimeo ist zwar für eine sehr hohe Qualität der Videos bekannt, eine Verwendung von Vimeo ist jedoch für dieses Projekt ebenfalls ist nicht möglich.
-Auch hier liegt es an der Internen Konvertierung/Rekodierung der Formate zu .mp4 und den damit verbunden Datenverlust.
 
 ### Persistenz für API Keywords und Zeitpunkt der letzten Suchanfrage (Robert Dreyer)
 Da nach einem Schließen der Anwendung die nicht konstanten Variablen der Klassen verloren gehen, müssen die Keywords auf denen ein Social Media subscribed wird persistiert werden.
@@ -678,6 +629,7 @@ Der JSONPersistentManager ist der Controller und ermöglicht das lesen und schre
 
 Der JSONPersistentManager muss zum Start der Anwendung ein JSONPersistentHelper via Setter übergeben bekommen!
  
+***
 
 # Datenformate
 
@@ -841,6 +793,7 @@ Auch das Zusammenfügen der einzelnen Frames ist umständlich, da die Metadaten 
 * Es muss getestet werden ein animiertes GIF zu zerlegen, die Payload über alle Bilder zu verteilen und dann wieder zusammenzusetzen. Kann die Payload danach wieder ausgelesen werden sind die Tests erfolgreich.
 * Es kann ebenfalls versucht werden Farben zu ergänzen, wenn die Farbtabelle nicht voll ist.
 
+***
 ## MP3 (Richard Rudek)
 (zuletzt aktualisiert am 09.12.2020, siehe Markierungen)
 
