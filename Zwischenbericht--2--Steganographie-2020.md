@@ -36,7 +36,7 @@
 ***
 # Nutzen
 ## Allgemein
-Die Bibliothek bietet, als zentrale Elemente, zwei Interfaces und eine abstrakte Klasse(SocialMediaSteganographie, Steganographie und SocialMedia)  an. Die Schnitstelle zum Nutzer, welche alle anderen Klassen zusammenführt ist SocialMediaSteganographie. Für das Enkodieren und Dekodieren der einzelnen Datenformate ist Steganographie zuständig und das Hochladen bzw. Herunterladen von Daten auf eine Social Media Plattform übernimmt die Klasse SocialMedia. Bisher lassen sich durch Kombination der beiden Letzteren steganographische Inhalte in ein soziales Netzwerk posten bzw. downlaoden. Im Folgenden wird genauer auf die bereits umgesetzten, sowie nicht umsetzbaren Funktionen der Bibliothek eingegangen nach dem Stand des 12.12.2020.
+Die Bibliothek bietet, als zentrale Elemente, zwei Interfaces und eine abstrakte Klasse (SocialMediaSteganographie, Steganographie und SocialMedia)  an. Die Schnitstelle zum Nutzer, welche alle anderen Klassen zusammenführt ist SocialMediaSteganographie. Für das Enkodieren und Dekodieren der einzelnen Datenformate ist Steganographie zuständig. Das Hochladen bzw. Herunterladen von Daten auf eine Social Media Plattform übernimmt die Klasse SocialMedia. Bisher lassen sich durch Kombination der beiden Letzteren steganographische Inhalte in ein soziales Netzwerk posten bzw. downlaoden. Im Folgenden wird genauer auf die bereits umgesetzten, sowie nicht umsetzbaren Funktionen der Bibliothek eingegangen (Stand 12.12.2020).
 
 ### Unterstützte Formate:
 
