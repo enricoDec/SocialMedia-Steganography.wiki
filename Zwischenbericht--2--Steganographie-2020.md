@@ -74,7 +74,7 @@ byte[] steganographicImage = steganography.encode(imageFileAsByteArray, message2
 byte[] hiddenMessage = steganography.decode(steganographicImage);
 // or byte[] hiddenMessage = steganography.decode(steganographicImage, seed); // if a custom seed was used
  ```
-Animierte Formate müssen zuerst in ihre einzelnen Frames aufgespalten werden, diese können dann en- und decodiert werden.
+Animierte Formate müssen zuerst in ihre einzelnen Frames aufgespalten werden, diese können dann en- und dekodiert werden.
 * Animiertes GIF
 ```java
 //Variables
@@ -169,14 +169,14 @@ Danach lassen sich die steganographischen Dateien hochladen. Zusätzlich werden 
 Die gefunden Dateien können dann an das Steganographie Interface geschickt werden.
 
 #### Reddit
-Was ist damit möglich?
+Die Unterstützten Operationen:
 * Anmelden
 * Hochladen
 * Downloaden
 * Suchen
 * Automatisch im Intervall Suchen
 
-Für welche Datenformate wurde getestet?
+Die unterstützten Datenformate:
 * PNG
 
 Mit Reddit ist es möglich Steganograhische Daten **hochzuladen** und auch wieder **herunterzuladen**. 
@@ -215,16 +215,47 @@ Hidden message was: This is a secret message which was built by ProjectStudiumSt
 ```
 
 #### Imgur
+Die Unterstützten Operationen:
+* Anmelden
+* Hochladen
+* Downloaden
+* Suchen
+* Automatisch im Intervall Suchen
 
-Mit Imgur unterstützt die gleichen Funktionen wie Reddit. Imgur lässt jedoch mehr Datenformate zu. Es können ebenfalls GIF, TIFF, AVI und PNG Dateien hochgeladen werden. 
+Die unterstützten Datenformate:
+* PNG, TIFF
+* GIF
+* AVI
+
+Mit Imgur unterstützt die gleichen Funktionen wie Reddit. Imgur lässt jedoch mehr Datenformate zu. Auch hier wurde bereits ein erfolgreicher Test mit einem steganographisch bearbeiteten PNG durchgeführt.
 
 Weitere Codebeispiele und Implementationsbeispiele sind unter Reddit und Imgur zu finden.
 
 #### Twitter
-Die Twitter API unterstützt ebenfalls die Funktionen **hochladen**, **herunterladen**, **suchen** und **subscriben**. Dabei werden die Datenformate PNG und GIF unterstützt.
+Die Unterstützten Operationen:
+* Anmelden
+* Hochladen
+* Downloaden
+* Suchen
+* Automatisch im Intervall Suchen
 
+Die unterstützten Datenformate:
+* PNG
+* GIF
+
+Auf Twitter müssen noch Tests mit steganographisch bearbeiteten Datenformaten durchgeführt werden. 
 #### Tumblr
-Für Tumbler sind bis jetzt die Funktionen zum **downloaden** und **suchen** der Bilder implementiert worden. Tumblr lässt PNG, GIF Dateien zu.
+Die Unterstützten Operationen:
+* Anmelden
+* Downloaden
+* Suchen
+* Automatisch im Intervall Suchen
+
+Die unterstützten Datenformate:
+* PNG
+* GIF
+
+Für Tumbler muss eine noch eine Funktion zum herunterladen der Dateien implementiert werden.
 
 ***
 
@@ -403,29 +434,46 @@ Im Gegensatz zu JPEG hat es eine 8 Bit Farbtiefe. Was hierbei zu beachten ist, i
 Ein einzelnes GIF lässt sich wie andere verlustfreie Datenformate (z.B. PNG) mithilfe von **BufferedImage** auslesen und steganographisch bearbeiten. 
 
 Mit einem animierten GIF ist dies nicht möglich.
-Animierte GIFs können mit einem Zerlege Algorithmus in ihre einzelnen Frames aufgespalten werden. Nun können diese mit den oberen Algorithmen bearbeitet werden und anschließend mit einem GIF Sequenzer wieder zusammengeführt werden. Dafür müssen nach dem zerlegen die Metadaten des Bildes verändert werden um die einzelnen Bilder mit korrektem zeitlichen Abstand wiederzugeben.
+Animierte GIFs können mit einem Zerlegungsalgorithmus in ihre einzelnen Frames aufgespalten werden. Diese Frames werden anschließend steganographisch bearbeitet und wieder zu einem animierten GIF zusammengesetzt.
 
-Bisherige Implementierungen haben es möglich gemacht, dass Gif nach der Zerlegung ohne größere Bildfehler wieder zusammen zu führen. In den einzelnen Gif Frames können auch Informationen versteckt und herausgelesen werden. Dafür wurde der **Color Couple Algorithmus** genutzt. Hierbei geht der Algorithmus die Farbtabelle durch und speichert die Farbpaare mit ähnlichen Farbwerten und anderer Parität. Mit diesen Farbwerten werden die Daten mit Pixelbit versteckt und können später wieder decodiert werden.
+Bisherige Implementierungen haben es möglich gemacht, dass Gif nach der Zerlegung ohne größere Bildfehler wieder zusammen zu führen. In den einzelnen Gif Frames können auch Informationen versteckt und herausgelesen werden. Dafür wurde der **Color Couple Algorithmus** genutzt. Hierbei geht der Algorithmus die Farbtabelle des GIF durch und speichert die Farbpaare mit ähnlichen Farbwerten und anderer Parität. Mit diesen Farbwerten werden die Daten mit Pixelbit versteckt und können später wieder decodiert werden.
 
-```
-// Parameter
-int[] colorTabele; // Farbtabelle des Gifs als Integer Werte
+```java
+// parameter
+int[] colorTabele; // global ColorTable of a GIF with ARBG values represented as Integer
 
 
-// Berechnung
-Map<Integer, List<Integer>> colorCouple
-für alle Werte i in colorTable tue
-    List<Integer> couples = neue Liste<>
-    für alle Werte j in colorTable tue
-       wenn i != j && Farbwertunterschied < 8 in jedem RGB Wert tue
-          wenn Parität von j !=  Parität von i tue 
-             schreibe j in Liste
- 
-  wenn Listegröße > 0 tue
-    ColorCouple.put(i, couples)
+// calculation
+public Map<Integer,List<Integer>> getColorCouples(int[] colorTable) {
+        Map<Integer, List<Integer>> colorCouples = new HashMap<>();
+        for (int i = 0; i < colorTable.length;i++) { // algorithem seraches for similar colors to i
+            List<Integer> couples = new ArrayList<>();
+            boolean pixelIsOne = PixelBit.pixelIsOne(colorTable[i]);
+            for (int j = 0; j < colorTable.length; j++) {
+                if (i != j) {
+                    //Check if the color is within the given color range
+                    if (Math.abs(getRed(colorTable[i]) - getRed(colorTable[j])) <= 8) {
+                        if (Math.abs(getGreen(colorTable[i]) - getGreen(colorTable[j])) <= 8) {
+                            if (Math.abs(getBlue(colorTable[i]) - getBlue(colorTable[j])) <= 8) {
+                                // Check if the colors have diffrent parity
+                                if (pixelIsOne != PixelBit.pixelIsOne(colorTable[j])) {
+                                    couples.add(colorTable[j]); // add the color to the list of couples
+                                }
+                            }
+                        }
+                    }
 
-// Rückgabe
-Map<Integer, List<Integer>> colorCouple;// Integer: Farbe für die ColorCouple gesucht wird List<Integer>: Alle Farbwerte die den Key ersetzen können
+                }
+            }
+            if (couples.size() > 0) {
+                colorCouples.put(colorTable[i],couples);
+            }
+        }
+        return colorCouples;
+    }
+
+// Returns
+Map<Integer, List<Integer>> colorCouple;// Integer: Color of current Pixel List<Integer>: Colors taht are similar to the key but have a diffrent parity
 ```
 
 Für die Zerlegeung werden zwei Implementierungen genutzt. Die erste ist der Java ImageIO Reader. Dieser führt bei einigen GIFs zu einer IndexOutOfBounce Exception. In der zweiten Implementation wird daher die Klasse [GifDecoder](https://github.com/DhyanB/Open-Imaging) von Dhyan Blum für die Zerlegung benutzt.
@@ -435,10 +483,10 @@ Für die Zerlegeung werden zwei Implementierungen genutzt. Die erste ist der Jav
 Keine der genannten Ansätze kann für JPEG in der jetzigen Form umgesetzt werden. JPEG ist ein verlustbehaftetes Datenformat und daher können kleine Änderungen bei der encodierung verloren gehen.
 
 ### GIF (Update 11.12.2020)
-Das größte Problem war einen alternativen Algorithmus zum encodieren zu finden, da man mithilfe von Bufferd Image die Farbwerte nicht direkt ändern konnte.
+Das größte Problem war einen alternativen Algorithmus zum enkodieren zu finden, da man mithilfe von Bufferd Image die Farbwerte nicht direkt ändern konnte.
 Dafür wurde der **Color Couple Algorithmus** entwickelt, welcher dieses Problem umgeht.
 
-Auch das Zusammenfügen der einzelnen Frames ist umständlich, da die Metadaten für den Delay der einzelnen Bilder verändert werden müssen.
+Auch das Zusammenfügen der einzelnen Frames ist umständlich, da der Delay der einzelnen Frames in den Metadaten  verändert werden muss.
 
 ## Weiteres Vorgehen
 ### JPEG
