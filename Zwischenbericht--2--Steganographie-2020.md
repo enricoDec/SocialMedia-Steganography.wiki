@@ -23,7 +23,7 @@
    1. [PNG](#png-henk-joas-lubig)
    2. [JPEG und GIF](#jpeg-und-gif-selina-wernike)
    3. [MP3](#mp3-richard-rudek)
-   4. [Video](#video-enrico-gamil-toros-de-chadarevian)[Social Media API](#social-media-api-s)
+   4. [Video](#video-enrico-gamil-toros-de-chadarevian)
 3. [Social Media API's](#social-media-api-s) 
    1. [Reddit API & Imgur API](#imgur-mario-teklic)
    2. [Instagramm API & Tumblr API](#instagram-mario-fenzl)
