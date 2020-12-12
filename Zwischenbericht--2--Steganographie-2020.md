@@ -36,7 +36,7 @@
 ***
 # Nutzen
 ## Allgemein
-Die Bibliothek bietet, als zentrale Elemente, zwei Interfaces und eine abstrakte Klasse(SocialMediaSteganographie, Steganographie und SocialMedia)  an. Die Schnitstelle zum Nutzer, welche alle anderen Klassen zusammenführt ist SocialMediaSteganographie. Für das Enkodieren und Dekodieren der einzelnen Datenformate ist Steganographie zuständig und das Hochladen bzw. Herunterladen von Daten auf eine Social Media Plattform übernimmt die Klasse SocialMedia. Bisher lassen sich durch Kombination der beiden letzteren steganographische Inhalte in ein soziales Netzwerk posten bzw. downlaoden. Im Folgenden wird genauer auf die bereits umgesetzten, sowie nicht umsetzbaren Funktionen der Bibliothek eingegangen nach dem Stand des 12.12.2020.
+Die Bibliothek bietet, als zentrale Elemente, zwei Interfaces und eine abstrakte Klasse(SocialMediaSteganographie, Steganographie und SocialMedia)  an. Die Schnitstelle zum Nutzer, welche alle anderen Klassen zusammenführt ist SocialMediaSteganographie. Für das Enkodieren und Dekodieren der einzelnen Datenformate ist Steganographie zuständig und das Hochladen bzw. Herunterladen von Daten auf eine Social Media Plattform übernimmt die Klasse SocialMedia. Bisher lassen sich durch Kombination der beiden Letzteren steganographische Inhalte in ein soziales Netzwerk posten bzw. downlaoden. Im Folgenden wird genauer auf die bereits umgesetzten, sowie nicht umsetzbaren Funktionen der Bibliothek eingegangen nach dem Stand des 12.12.2020.
 
 ### Unterstützte Formate:
 
@@ -164,7 +164,9 @@ byte[] decodedMessage = steganography.decode(encodedBytes /* , seed */ );
  ```
 
 ### Unterstützte API's
-Über verschiedene Social Media Seiten lassen sich die steganographischen Bilder hochladen. Zusätzlich werden die Datenformate unter einem bestimmten Keyword gepostet. Das Herunterladen von Inhalten kann sowohl manuel, als auch über einen Subscription erfolgen. Dabei wird nach einem bestimmten Keyword gesucht.
+Die abstrakte Klasse SocialMedia definiert verschiedene Funktionen für die verschiedenen PlattformImplementationen. Der Nutzer wird zuerst bei der entsprechenden Plattform angemeldet.
+Danach lassen sich die steganographischen Dateien hochladen. Zusätzlich werden die Datenformate unter einem bestimmten Keyword gepostet. Das Herunterladen von Inhalten kann sowohl manuell, als auch über einen Subscription erfolgen. Dabei wird nach einem bestimmten Keyword gesucht.
+Die gefunden Dateien können dann an das Steganographie Interface geschickt werden.
 
 #### Reddit
 Was ist damit möglich?
@@ -773,20 +775,22 @@ Bisherige Implementierungen haben es möglich gemacht, dass Gif nach der Zerlegu
 ```
 // Parameter
 int[] colorTabele; // Farbtabelle des Gifs als Integer Werte
-Map<Integer, List<Integer>> colorCouple;// Integer: Farbe für die ColorCouple gesucht wird List: Alle Farbwerte die den Key ersetzen können
+
 
 // Berechnung
-public Map<Integer, List<Integer>> getColorCouple(int[] colorTable) {
-  for(alle Werte in Farbtabelle) {
-    for(alle Werte in Farbtabelle) {
-      wenn(wert1 != wert2 && farbunterschied < 8 in jedem RGB Wert)
-        wenn(parität der Farben unterschiedlich) {
-          Farbe als zur ColorCouple Liste hinzufügen
-        }
-     }
+Map<Integer, List<Integer>> colorCouple
+für alle Werte i in colorTable tue
+    List<Integer> couples = neue Liste<>
+    für alle Werte j in colorTable tue
+       wenn i != j && Farbwertunterschied < 8 in jedem RGB Wert tue
+          wenn Parität von j !=  Parität von i tue 
+             schreibe j in Liste
+ 
+  wenn Listegröße > 0 tue
+    ColorCouple.put(i, couples)
 
-  }
-}
+// Rückgabe
+Map<Integer, List<Integer>> colorCouple;// Integer: Farbe für die ColorCouple gesucht wird List<Integer>: Alle Farbwerte die den Key ersetzen können
 ```
 
 Für die Zerlegeung werden zwei Implementierungen genutzt. Die erste ist der Java ImageIO Reader. Dieser führt bei einigen GIFs zu einer IndexOutOfBounce Exception. In der zweiten Implementation wird daher die Klasse [GifDecoder](https://github.com/DhyanB/Open-Imaging) von Dhyan Blum für die Zerlegung benutzt.
@@ -795,7 +799,7 @@ Für die Zerlegeung werden zwei Implementierungen genutzt. Die erste ist der Jav
 ### JPEG
 Keine der genannten Ansätze kann für JPEG in der jetzigen Form umgesetzt werden. JPEG ist ein verlustbehaftetes Datenformat und daher können kleine Änderungen bei der encodierung verloren gehen.
 
-### GIF (update 11.12.2020)
+### GIF (Update 11.12.2020)
 Das größte Problem war einen alternativen Algorithmus zum encodieren zu finden, da man mithilfe von Bufferd Image die Farbwerte nicht direkt ändern konnte.
 Dafür wurde der **Color Couple Algorithmus** entwickelt, welcher dieses Problem umgeht.
 
