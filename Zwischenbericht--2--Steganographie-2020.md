@@ -770,6 +770,25 @@ Animierte GIFs können mit einem Zerlege Algorithmus in ihre einzelnen Frames au
 
 Bisherige Implementierungen haben es möglich gemacht, dass Gif nach der Zerlegung ohne größere Bildfehler wieder zusammen zu führen. In den einzelnen Gif Frames können auch Informationen versteckt und herausgelesen werden. Dafür wurde der **Color Couple Algorithmus** genutzt. Hierbei geht der Algorithmus die Farbtabelle durch und speichert die Farbpaare mit ähnlichen Farbwerten und anderer Parität. Mit diesen Farbwerten werden die Daten mit Pixelbit versteckt und können später wieder decodiert werden.
 
+```
+// Parameter
+int[] colorTabele; // Farbtabelle des Gifs als Integer Werte
+Map<Integer, List<Integer>> colorCouple;// Integer: Farbe für die ColorCouple gesucht wird List: Alle Farbwerte die den Key ersetzen können
+
+// Berechnung
+public Map<Integer, List<Integer>> getColorCouple(int[] colorTable) {
+  for(alle Werte in Farbtabelle) {
+    for(alle Werte in Farbtabelle) {
+      wenn(wert1 != wert2 && farbunterschied < 8 in jedem RGB Wert)
+        wenn(parität der Farben unterschiedlich) {
+          Farbe als zur ColorCouple Liste hinzufügen
+        }
+     }
+
+  }
+}
+```
+
 Für die Zerlegeung werden zwei Implementierungen genutzt. Die erste ist der Java ImageIO Reader. Dieser führt bei einigen GIFs zu einer IndexOutOfBounce Exception. In der zweiten Implementation wird daher die Klasse [GifDecoder](https://github.com/DhyanB/Open-Imaging) von Dhyan Blum für die Zerlegung benutzt.
 
 ## Probleme
