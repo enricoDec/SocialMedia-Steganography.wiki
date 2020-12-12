@@ -25,7 +25,7 @@
    2. [Instagramm API & Tumblr API](#instagram-mario-fenzl)
    3. [Twitter API](#twitter-api-omar-el-issa)
    4. [TikTok, YouTube, Dailymotion und Vimeo API](#TikTok-YouTube-Dailymotion-und-Vimeo-API-robert-dreyer)
-   5. [Persistenz für API Keywords und Zeitpunkt der letzten Suchanfrage](#persistenz-für-api Keywords-und-Zeitpunkt-der-letzten-Suchanfrage-robert-dreyer)
+   5. [Persistenz für API Keywords und Zeitpunkt der letzten Suchanfrage](#persistenz-für-api-Keywords-und-Zeitpunkt-der-letzten-Suchanfrage-robert-dreyer)
 2. Datenformate
    1. [PNG](#png-henk-joas-lubig)
    2. [JPEG und GIF](#jpeg-und-gif-selina-wernike)
