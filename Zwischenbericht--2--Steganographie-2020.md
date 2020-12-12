@@ -50,7 +50,7 @@ Dazu gehört das **Enkodieren**, mit welchem man ein Datenformat und eine zu ver
 
 ```java
 Steganography steg = new ImageSteg() //new VideoSteg, new AnimatedGIF, new MP3Steganography
-byte[] stenographicData = steg.encode(image, payload)
+byte[] steganographicData = steg.encode(media, payload) // media: image / mp3 / video
 byte[] hiddenMessage = steg.decode(steganographicData)
 ```
 
