@@ -38,7 +38,12 @@
    4. [Einbau in anderes Android Projekt](#einbau-in-anderes-android-projekt)
 ***
 # Nutzen
-## Implementierte Funktionen
+
+## Allgemein
+
+### Unterstützte Formate:
+
+#### Implementierte Funktionen
 Die steganographische Bearbeitung eines Datenformats wird über das Interface Steganography umgesetzt.
 Dazu gehört das **Enkodieren**, mit welchem man ein Datenformat und eine zu verschlüsselnde Paylaoad übergibt. Anschließend wird die Payload im Datenformat versteckt und die bearbeitete Datei wird zurückgegeben.
 Über das **Dekodieren** können die im Datenformat versteckten Informationen wieder herausgelesen werden. Der User erhält die versteckte Payload zurück.
@@ -49,7 +54,6 @@ byte[] stenographicData = steg.encode(image, payload)
 byte[] hiddenMessage = steg.decode(steganographicData)
 ```
 
-### Unterstützte Formate:
 Folgende Formate lassen sich steganographisch bearbeiten:
 
 **Bildformate:**
@@ -221,10 +225,10 @@ Mit Imgur unterstützt die gleichen Funktionen wie Reddit. Imgur lässt jedoch m
 
 Weitere Codebeispiele und Implementationsbeispiele sind unter Reddit und Imgur zu finden.
 
-### Twitter
+#### Twitter
 Die Twitter API unterstützt ebenfalls die Funktionen **hochladen**, **herunterladen**, **suchen** und **subscriben**. Dabei werden die Datenformate PNG und GIF unterstützt.
 
-### Tumblr
+#### Tumblr
 Für Tumbler sind bis jetzt die Funktionen zum **downloaden** und **suchen** der Bilder implementiert worden. Tumblr lässt PNG, GIF Dateien zu.
 
 ***
