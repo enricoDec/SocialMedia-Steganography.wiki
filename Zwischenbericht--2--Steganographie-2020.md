@@ -1051,7 +1051,7 @@ Da Jumblr nicht nur den Upload von Bild, Video und Audio Dateien ermöglicht son
 bspw. auch reinen text und die Suche nach Keywords auch Kommentare und Antworten enthält werden die zurückgegebenen Posts
 erst nach den richtigen Typen gefiltert und für die übrigen eine Short-URL zurückgegeben.
 #### Downloaden
-nächster Schritt
+Der Download wird im weiteren Verlauf implementiert.
 
 
 
