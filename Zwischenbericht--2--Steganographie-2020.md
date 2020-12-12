@@ -614,7 +614,7 @@ Zum Beispiel innerhalb eines MP4 Container dürfen unteranderem diese Video Form
 
 Die meisten Video Formate legen irgendwelche Methoden fest um Video zu komprimieren, da ohne Komprimierung dieses sehr schnell zu sehr große Daten führen würde. Die meisten Codec sind Verlustbehaftet und einer der meist benutze davon ist der H.264 Codec.
 
-Wegen die schon im Zwischenbericht 1 erwähnten Gründen habe ich mich aber entschieden diese Route nicht mehr zu folgen.
+Wegen die [hier](#mp4-h264-verlustbehaftete-video-formate) erwähnten Gründen habe ich mich aber entschieden diese Route nicht mehr zu folgen.
 
 ### AVI (CorePNG) - Verlustfreie Video Formate
 
