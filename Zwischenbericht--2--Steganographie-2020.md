@@ -44,7 +44,7 @@ Dazu gehört das **Enkodieren**, mit welchem man ein Datenformat und eine zu ver
 Über das **Dekodieren** können die im Datenformat versteckten Informationen wieder herausgelesen werden. Der User erhält die versteckte Payload zurück.
 
 ```java
-Steganography steg = new ImageSteg() //new VideoSteg, new AnimatedGIF, new MP3Stegonography
+Steganography steg = new ImageSteg() //new VideoSteg, new AnimatedGIF, new MP3Steganography
 byte[] stenographicData = steg.encode(image, payload)
 byte[] hiddenMessage = steg.decode(steganographicData)
 ```
