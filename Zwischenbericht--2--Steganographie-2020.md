@@ -6,7 +6,7 @@
 * Enrico de Chadarevian
 * Robert Dreyer
 * Omar El-Issa
-* Mario FenzlF
+* Mario Fenzl
 * Henk-Joas Lubig
 * Richard Rudek
 * Mario Teklic
@@ -19,17 +19,17 @@
 1. [Nutzen](#nutzen)
    1. [Implementierte Funktionen](#implementierte-funktionen)
    2. [Nicht umsetzbare Funktionen](#nicht-umsetzbare-funktionen)
-2. [Social Media API](#social-media-api-s)
-   1. [Reddit API & Imgur API](#imgur-mario-teklic)
-   2. [Instagramm API & Tumblr API](#instagram-mario-fenzl)
-   3. [Twitter API](#twitter-api-omar-el-issa)
-   5. [Persistenz für API Keywords und Zeitpunkt der letzten Suchanfrage](#persistenz-für-api-Keywords-und-Zeitpunkt-der-letzten-Suchanfrage-robert-dreyer)
 2. [Datenformate](#datenformate)
    1. [PNG](#png-henk-joas-lubig)
    2. [JPEG und GIF](#jpeg-und-gif-selina-wernike)
    3. [MP3](#mp3-richard-rudek)
-   4. [Video](#video-enrico-gamil-toros-de-chadarevian)
-3. [Android Archive](#android-archive-mario-teklic)
+   4. [Video](#video-enrico-gamil-toros-de-chadarevian)[Social Media API](#social-media-api-s)
+3. [Social Media API's](#social-media-api-s) 
+   1. [Reddit API & Imgur API](#imgur-mario-teklic)
+   2. [Instagramm API & Tumblr API](#instagram-mario-fenzl)
+   3. [Twitter API](#twitter-api-omar-el-issa)
+   5. [Persistenz für API Keywords und Zeitpunkt der letzten Suchanfrage](#persistenz-für-api-Keywords-und-Zeitpunkt-der-letzten-Suchanfrage-robert-dreyer)
+4. [Android Archive](#android-archive-mario-teklic)
    1. [Aufbau](#aufbau)
    2. [Umgesetzt](#umgesetzt)
    3. [Einbau in anderes Android Projekt](#einbau-in-anderes-android-projekt)
@@ -266,371 +266,6 @@ Dailymotion bietet zwar den Upload der Files in den unterschiedlichsten Formaten
 Vimeo ist zwar für eine sehr hohe Qualität der Videos bekannt, eine Verwendung von Vimeo ist jedoch für dieses Projekt ebenfalls ist nicht möglich.
 Auch hier liegt es an der Internen Konvertierung/Rekodierung der Formate zu .mp4 und den damit verbunden Datenverlust.
 
-***
-
-# Social Media API' s
-## Imgur (Mario Teklic)
-
-## Allgemein
-
-Imgur ist ein Filehostingdienst sowie "eine kommentargetriebene Soziale Gemeinschaft".
-Nutzer können Bilder unter Angabe von Hashtags und Beschreibungen hochladen und der Öffentlichkeit zur Verfügung stellen.
-Der Upload geht auch anonym. Nachteil ist dann aber, dass man das Bild nicht publizieren kann und es somit durch die Suche nicht auffindbar ist.
-Der Dienst bietet eine API an.
-https://api.imgur.com/
-Es ist nötig, eine App auf Imgur zu erstellen, um requests auf die API zu machen.
-Die API ist gut dokumentiert und bietet sehr viele Endpunkte, welche für unsere Zwecke ausreichend sind.
-
-## Funktionen
-### Anmelden
-Anmeldung funktioniert über OAuth2. Wurde in der Android App implementiert. Mehr dazu unter Android App Unterpunkt.
-
-```java
-//Setup
-SocialMedia socialMedia = new Imgur();
-socialMedia.setToken(new Token("e1e5f0ff327cb45aa5440f456297317cbcb77859", 100));
-```
-Der Accesstoken wird im Imgurobjekt gesetzt, welche das öffentliche posten ermöglicht.
-
-### Posten
-Posten in Imgur ist auch für anonyme Benutzer möglich, welches sich die SocialMedia Implementation von Reddit zu nutze macht. (Siehe Reddit)
-
-Möchte man öffentlich posten, benötigt man einen validen Accesstoken.
-Zunächst lädt man ein Bild hoch:
-```java
-public boolean postToSocialNetwork(byte[] media, String keyword);
-```
-
-Anschließend wird nach erfolgreichem hochladen das Bild öffentlich gemacht:
-```java
-private boolean shareWithCommunity(ImgurPostResponse postResponse, String keyword);
-```
-Die ImgurPostResponse wird durch den post-request in der Methode postToSocialNetwork() generiert und an die Methode
-shareWithCommunity() weitergeleitet.
-
-### Suchen
-Auf Imgur ist das Suchen auch ohne Accesstoken möglich.
-Es wird bei jeder Suche pro Keyword der Timestamp des letzten gefundenen Posts gespeichert.
-Bei der nächsten Suche werden die Suchtreffer dann zunächst sortiert und alte Elemente anhand der Timestamps eliminiert.
-
-```java
-    @Override
-    public List<byte[]> getRecentMediaForKeyword(String keyword) {
-        return Optional.ofNullable(this.imgurSubscriptionDeamon.getRecentMediaForSubscribedKeywords(keyword))
-                .orElseGet(Collections::emptyList)
-                .stream()
-                .map(entry -> BlobConverterImpl.downloadToByte(entry.getUrl()))
-                .collect(Collectors.toList());
-    }
-```
-
-Werden (neue) Einträge gefunden, werden diese direkt heruntergeladen und als byte[]-Liste zurückgegeben.
-Falls keine gefunden werden, wird eine leere Liste zurückgegeben.
-
-### Downloaden
-Da vor dem downloaden sortiert und eliminiert wird, werden nur Daten heruntergeladen, welche Potenzial haben, neue verborgene Daten zu besitzen.
-
-### Subscriben 
-
-Imgur besitzt einen `ImgurSubscriptionDeamon`, welcher im wenn gewünscht, selbst definierten Intervall, im Hintergrund und in einem eigenen Thread, nach neuen Posts sucht. 
-Der Deamon geht dabei jedes mit 
-
-```java
-@Override
-public boolean subscribeToKeyword(String keyword);
-```
-persistierten Keywords in Imgur durch, lädt gefundene neue Posts herunter und kann diese als byte[]-Liste weiter zum dekodieren zurückgeben. 
-
-Das Suchintervall lässt sich mit folgender Methode einstellen:
-
-```java
-public void listen(Integer interval);
-```
-Der Parameter `interval` ist hier in Minuten anzugeben.
-
-
-## Weiteres Vorgehen
-
-Es muss im Interface eine Methode zum einstellen des Suchintervalls geben, oder man einigt sich alle 5 Minuten zu prüfen.
-Dadurch dass bei Reddit nicht direkt alles runtergeladen werden muss, sondern vorab geprüft werden kann, welche Bilder runtergeladen werden müssen,
-wäre es völlig in Ordnung alle 5-10 Minuten zu prüfen.
-
-Testing beenden.
-
-***
-
-## Reddit (Mario Teklic)
-
-### Allgemein
-Reddit ist ein Social Media Netzwerk, auf dem registrierte Nutzer Posts erstellen können.
-Hier können dann Bilder und Links geteilt werden. Dies geschieht immer in einem "Subreddit".
-Ein Subreddit repräsentiert praktisch eine Art Thema, zu dem sich Benutzer die etwas dazu beitragen wollen/können
-Sachen posten können. 
-Einen Subreddit können nur Accounts erstellen, welche älter als 30 Tage sind und welche ein bestimmtes Karma besitzen.
-Karma kann gesammelt werden, indem Posts positiv bewertet werden. Posts können auch negativ bewertet werden.
-Unter anderem ist bei einem Subreddit einstellbar, ob Nutzer z.B. Bilder posten können oder nur der Subredditeigentümer.
-Subreddits werden unter dem Punkt Reddit, auch als Keywords oder Hashtags bezeichnet.
-Reddit bietet eine API an, welche an einigen Stellen nicht allzu gut dokumentiert wurde und auch nicht immer 100% up-to-date ist.
-[https://www.reddit.com/dev/api/](https://www.reddit.com/dev/api/)
-Es ist nötig eine App auf Reddit zu erstellen, um requests auf die API zu machen.
-
-
-### Funktionen
-#### Anmelden
-Anmeldung mit OAuth2 ist möglich und wurde in der Android App/in dem AAR realisiert.
-Siehe mehr zur Android App unter dem Unterpunkt Android App.
-
-#### Posten
-Posten ist möglich, wenn man einen validen OAuth2 Token besitzt und dem Social Media Objekt hinzugefügt hat.
-
-```java
-//Setup
-SocialMedia socialMedia = new Reddit();
-socialMedia.setToken(new Token("8d62001c17c74e223cda94f9f86d00bca60f5009", 100));
-````
-Der erste Parameter ist ein OAuth2 Accesstoken, der zweite soll die Zeit darstellen, wie lange der Token noch valide ist.
-Er kann ignoriert werden, da der Token automatisch nach 60 Minuten von der Android App refreshed wird.
-
-Intern, benutzt das Redditobjekt, Imgur als Uploadservice.
-Anschließend wird das Bild bei Reddit in einem Post verlinkt und erscheint dort als Bild, welches runterladbar ist.
-
-Nachdem man das Setup ausgeführt hat (den Token zum SocialMedia Objekt hinzugefügt hat), kann man nun folgendermaßen Bilder posten:
-
-```java
-        //Carrier, Payload
-        byte[] byts = BlobConverterImpl.downloadToByte("https://compress-or-die.com/public/understanding-png/assets/lena-dirty-transparency-corrected-cv.png");
-        String payload = "This is a secret message which was built by ProjectStudiumSteganography";
-
-        //Encode and Post
-        sms.encodeAndPost(socialMedia, byts, payload.getBytes());
-```
-
-Zur Methode `encodeAndPost` wird es einen eigenen GitHub Artikel geben, sobald dort alle Funktionalitäten geklärt und implementiert wurden.
-
-Der Loggerouput sieht während des Vorgangs folgendermaßen aus:
-
-```
-Dez. 08, 2020 11:56:01 VORM. apis.reddit.RedditUtil isImageUploadAllowed
-INFO: Response Code: 200. No error.
-Dez. 08, 2020 11:56:03 VORM. apis.imgur.Imgur uploadPicture
-INFO: Successfull uploaded anonymously.
-URL: https://i.imgur.com/AKrioOX.png
-Dez. 08, 2020 11:56:04 VORM. apis.reddit.Reddit postToSocialNetwork
-INFO: Response code: 200
-Dez. 08, 2020 11:56:04 VORM. apis.reddit.Reddit postToSocialNetwork
-INFO: Uploaded: https://www.reddit.com/r/test/comments/k928l6/hello_world/
-```
-
-Zunächst wird geprüft, ob beim ausgewählten Hashtag/Subreddit ein Upload vom Nutzer möglich ist.
-Danach wird ein Bild bei Imgur anonym hochgeladen und schließlich bei Reddit gepostet.
-
-#### Suchen
-Gesucht werden kann anonym in jeglichen Subreddits. Hierfür ist kein Token notwendig.
-Bei jeder Suche wird (pro Keyword/Hashtag/Subreddit) der Timestamp des letzten gefundenen Posts gespeichert.
-Anhand dieses Timestamps, wird bei der nächsten Suchen geprüft, ob neue Posts vorhanden sind oder nicht.
-
-#### Downloaden
-Downloaden ist ebenfalls auch für Nutzer ohne Token möglich.
-Es werden nur Medien heruntergeladen, welche nach sortieren und eliminieren während der Suche (siehe Vorgang während einer Suche), übrig bleiben.
-
-```java
-socialMedia.getRecentMediaForKeyword(keyword);
-```
-Über diesen Aufruf wird nach neuen Posts zu einem Keyword in Reddit gesucht.
-Anschließend wird dekodiert und je nachdem wie das Ergebnis ausfällt, die verborgene Nachricht ausgegeben
-```java
-Dez. 08, 2020 3:05:39 NACHM. socialmediasteganography.SocialMediaSteganographyImpl searchForHiddenMessages
-INFO: Decoded successfully.
-Hidden message was: This is a secret message which was built by ProjectStudiumSteganography
-```
-
-#### Subscriben
-Zum Subscriben besitzt das Redditobjekt ein `RedditSubscriptionDeamon`, welcher stets im Hintergrund und in einem eigenen Thread läuft. Somit wird nichts blockiert.
-Er wird mit einem `ScheduledExecutorService`, alle 5 Minuten (falls nicht anders eingestellt) ausgeführt und prüft dann in Reddit, ob es irgendwelche neuen Posts zu den gespeicherten Keywords gibt.
-
-Zum hinzufügen eines Keywords und starten des Suchintervalls, muss folgendes aufgerufen werden:
-
-```java
-@Override
-public boolean subscribeToKeyword(String keyword);
-```
-
-Zum einstellen des Suchintervalls kann folgende Methode aufgerufen werden:
-
-```java
-public void listen(Integer interval);
-```
-
-Das Interval ist hier in Minuten anzugeben.
-
-### Probleme
-
-Der Upload Vorgang war nicht ersichtlich durch die Dokumentation. Es gibt wohl Wege, direkt auf Reddit hochzuladen.
-Diese sind aber nicht dokumentiert und somit wohl eventuell auch nicht vorgesehen.
-Alternativ durch Imgurupload sehr gut handhabbar.
-
-
-### Weiteres Vorgehen
-Es muss im Interface noch eine Methode zum einstellen des Suchintervalls geben, oder man einigt sich alle 5 Minuten zu prüfen.
-Dadurch dass bei Reddit nicht direkt alles runtergeladen werden muss, sondern vorab geprüft werden kann, welche Bilder runtergeladen werden müssen,
-wäre es völlig in Ordnung alle 5-10 Minuten zu prüfen.
-
-Testing beenden.
-
-***
-
-## Instagram (Mario Fenzl)
-### Allgemein
-
-  Instagram ist eine von Facebook betriebene Platform auf der Privatpersonen so wie 
-  Unternehmen Bilder und Kurze Videoclips teilen können.
-  
-  Instagram bietet 2  verschiedene APIs an
-  - ##### Instagram Graph API (Die für unser Projekt relevantere):
-    
-    Speziell für Business und Creator Konten um Einblicke in ihre eigenen Interaktionen zu bekommen.
-    Wird unter anderem verwendet zum Abrufen und Verwalten öffentlicher Fotos und Videos, Abrufen von Bassidaten anderer
-    Businesskonten und vor allem der Suche nach Medien mit bestimmten Hashtags.
-  - ##### Instagram Basic Display API (irrelevant für dieses Projekt):
-    
-    Die Basic Display API dient normalen Nutzerkonten zum Abrufen von Profilen und deren Beiträgen.
-    
-### Funktionen
-#### Anmelden
-Die Anmeldung bei Instagram erfolgt über OAuth2
-#### Posten
-Das Posten von Beiträgen auf Instagram ist nur über die offizielle App möglich.
-
-#### Suchen
-Zur Suche nach Beiträgen mit Hashtags müsste die Anwendung einen Review-Prozess durch Facebook durchlaufen
-und unter Umständen darüber Verträge mit Facebook geschlossen werde
-
-### Probleme
-Aufgrund der Tatsachen dass das Posten von Medien nur über die offizielle App möglich ist und zum Suchen 
-von Beiträgen mit bestimmten Hashtags extra Verträge mit Facebook geschlossen werden müssten wurde die 
-Verwendung von Instagram für dieses Projekt verworfen.
-
-***
-
-## Tumblr (Mario Fenzl)
-### Allgemein
-Informationen zur API:
-Tumblr ist eine Platform für Blogs mit der Möglichkeit verschiedene Dateiformate zu posten.
-
-Die Base URL für alle anfragen lauet https://api.tumblr.com. Um die API zu verwenden muss auf der Tumblr Homepage eine 
-Anwendung registriert werden um den consumer_key und das consumer_secret zu erhalten welche für die Anmeldung und 
-Authorisierung benötigt werden. Zusätzlich muss eine Callback-Url angegeben werden zu der der User nach erfolgter Anmeldung
-umgeleitet wird. Um Anfragen an die API zu stellen bietet Tumblr verschiedene SDKs, unter anderem auch eine 
-für Java namesn "Jumblr"
-### Funktionen
-#### Anmelden
-Tumblr verwendet zur Anmeldung den OAuth-1 Standard. Für die Umsetzung des OAuth1 Authorization Flow wird die 
-Bibliothek Scribejava(https://github.com/scribejava/scribejava) verwendet. 
-
-Im ersten Schritt erhält man nach Angabe des Consumer-Key und -Secret einen unauthorisierten Request Token aus dem nun eine URL zur Authorisierung generiert wird
-Unter der erhaltenen URL muss der User sich nun mit seinen Daten anmelden und die Anwendung authorisieren.
-Der User wird nun zur angegebenen Callback URL weitergeleitet. An die Callback URL angehängt befindet sich der 
-oAuth-verifier der zusammen mit dem Request Token nun gegen den endgültigen Acces Token getauscht werden kann.
-#### Posten
-Zum Posten wird das von Tumblr zur Verfügung gestellte Jumblr SDK verwendet. Unter Verwendung von Jumblr können ganz
-einfach Posts erstellt und bei Tumblr geuploaded werden.
-#### Suchen
-Zur Suche wird ebenfalls Jumblr verwendet. Tumblr erlaubt nur die Rückgabe der letzten 20 Posts mit einem bestimmten Keword.
-Da Jumblr nicht nur den Upload von Bild, Video und Audio Dateien ermöglicht sondern
-bspw. auch reinen text und die Suche nach Keywords auch Kommentare und Antworten enthält werden die zurückgegebenen Posts
-erst nach den richtigen Typen gefiltert und für die übrigen eine Short-URL zurückgegeben.
-#### Downloaden
-nächster Schritt
-
-
-
-### Weiteres Vorgehen
-Als nächstes kümmere ich mich um den Download der Bilder und eine sinnvolle Strategie zum regelmäßigen suchen nach Keywords
-um trotz der maximal 20 Posts trotzdem alle relevanten zu erhalten (Stichwort möglichst seltene Keywords).
-
-Testen abschließen
-
-***
-
-## Twitter API (Omar El-Issa)
-### Allgemein
-Informationen zur API:
-Twitter ist eine Plattform die es einem erlaubt kurze Beiträge (Tweets) zu senden und zu empfangen. Die Tweets können bis zu 140
-Zeilen lang sein und können außerdem Links zu relevanten Webseiten und Ressourcen beinhalten. Man kann anderen Users folgen, private Messages schreiben und dessen öffentlichen Posts betrachten.
-Twitter bietet die die Twitter Developer Api an https://developer.twitter.com/en/docs/twitter-api. Sie ist sehr gut dokumentiert und die einzelnen nutzbaren Features sind ausführlich kommentiert.
-Um die Twitter APi zu benutzen ist ein Developer Account nötig. Pro Benutzer muss eine Applikation erstellt werden. 
-
-### Funktionen
-### Anmelden
-Das Anmelden funktioniert mit dem OAuth 1.0
-```java
-twitter.setOAuthConsumer("Consumer Key", "Consumer Key Secret");
-```
-
-```java
-br = new BufferedReader(new InputStreamReader(System.in));
-        while (null == accessToken) {
-            System.out.println("Open the following URL and grant access to your account:");
-            System.out.println(requestToken.getAuthorizationURL());
-            System.out.print("Enter the PIN(if available) and hit enter after you granted access.[PIN]:");
-            String pin = br.readLine();
-```
-Mit einem direkten Link kann dann der Accesstoken angefordert werden. 
-### Posten
-Posten funktioniert nach erfolgreicher Authentifizierung. 
-```java
-OAuthAuthorization auth = new OAuthAuthorization(conf);`
-                ImageUpload upload = new ImageUploadFactory(conf).getInstance(auth);
-
-                String url;
-                if (ImagePath.length()>0) {
-                    url = upload.upload(new File(ImagePath), Message);
-                } else {
-                    url = upload.upload(Message,null);
-                }
-```
-In diesem Beispiel wird ein Bild gepostet welches sich in einem lokalen Ordners befindet.
-### Suchen
-Das suchen nach bestimmten Tweets oder Hashtags ist auch möglich, jedoch begrenzt. Es können maximal 300 Tweets oder Retweets in der Zeit von 3 Stunden gesendet werden. 
-Tweets die älter als 9 Tage sind können nicht gesucht werden. Die Suchanfrage sollte auf 10 Schlüsselwörter limitiert sein.
-
-```java
-try {
-            Query query = new Query("#goStegaSaiyajin");
-            QueryResult result;
-            result = twitter.search(query);
-            List<Status> tweets = result.getTweets();
-            for (Status tweet : tweets) {
-                System.out.println("@" + tweet.getUser().getScreenName() + " - " + tweet.getText());
-            }
-```
-Für das Suchen wird auch hier eine Authentifizierung benötigt. Danach gibt man in der Query den Hashtag bzw ein Wort oder eine ganze Wortguppe an, welches dann gesucht wird. 
-### Downloaden
-Funktioniert bis jetzt soweit, dass der Pfad des Formats manuell eingegeben werden muss um in zu downloaden.
-
-```java 
-HttpsURLConnection conn = (HttpsURLConnection) url.openConnection();
-            InputStream is = conn.getInputStream();
-            buf = new byte[conn.getContentLength()];
-            while ((byteRead = is.read(buf)) != -1) {
-                outStream.write(buf, 0, byteRead);
-            }
-```
-
-### Weiteres Vorgehen
-
-Das ausführliche Testen der einzelnen Datentypen, sowie das direkte Downloaden einer Datei über Twitter.
-
-### Persistenz für API Keywords und Zeitpunkt der letzten Suchanfrage (Robert Dreyer)
-Da nach einem Schließen der Anwendung die nicht konstanten Variablen der Klassen verloren gehen, müssen die Keywords auf denen ein Social Media subscribed wird persistiert werden.
-Um zu vermeiden das bereits heruntergeladene Bilder/Videos etc. mehrfach heruntergeladen werden, wird zu jeder Abfrage an die jeweilige API auch der Zeitpunkt der letzten Suchanfrage gespeichert.
-Das Format ist hierbei JSON.
-Da es nicht möglich ist aus der Library heraus auf den Internen Speicher eines Android Gerätes zuzugreifen, muss der Nutzer der Library ein Interface JSONPersistentHelper Implementieren, welches Android spezifische Funktionen für den Zugriff realisiert. Eine funktionierende Beispiel Implementation dieses Interfaces ist bereits vorhanden(schreiben eines Strings im JSON Format in eine .json Datei / lesen und Rückgabe dieser .json Datei in einem String im JSON Format). Das Interface funktioniert als Schnittstelle zwischen dem Android Gerät und der JSONPersistentManager Klasse. Die implementierende Klasse muss Zugriff auf den Context der Activity haben.
-
-Der JSONPersistentManager ist der Controller und ermöglicht das lesen und schreiben der persistierten bzw. zu persistieren Daten für die Library Internen Klassen.
-
-Der JSONPersistentManager muss zum Start der Anwendung ein JSONPersistentHelper via Setter übergeben bekommen!
- 
 ***
 
 # Datenformate
@@ -1074,7 +709,370 @@ Ich würde in den kommenden Tagen:
  * ein besseres Verteilung Algorithmus implementieren der nicht sequentiell das Payload schreibt sondern semi-Random.
 * ein Logger implementieren zum debuggen
 * ein Progress Listener zum abfragen des Status des de- und enkodieren
+***
+# Social Media API' s
+## Imgur (Mario Teklic)
 
+## Allgemein
+
+Imgur ist ein Filehostingdienst sowie "eine kommentargetriebene Soziale Gemeinschaft".
+Nutzer können Bilder unter Angabe von Hashtags und Beschreibungen hochladen und der Öffentlichkeit zur Verfügung stellen.
+Der Upload geht auch anonym. Nachteil ist dann aber, dass man das Bild nicht publizieren kann und es somit durch die Suche nicht auffindbar ist.
+Der Dienst bietet eine API an.
+https://api.imgur.com/
+Es ist nötig, eine App auf Imgur zu erstellen, um requests auf die API zu machen.
+Die API ist gut dokumentiert und bietet sehr viele Endpunkte, welche für unsere Zwecke ausreichend sind.
+
+## Funktionen
+### Anmelden
+Anmeldung funktioniert über OAuth2. Wurde in der Android App implementiert. Mehr dazu unter Android App Unterpunkt.
+
+```java
+//Setup
+SocialMedia socialMedia = new Imgur();
+socialMedia.setToken(new Token("e1e5f0ff327cb45aa5440f456297317cbcb77859", 100));
+```
+Der Accesstoken wird im Imgurobjekt gesetzt, welche das öffentliche posten ermöglicht.
+
+### Posten
+Posten in Imgur ist auch für anonyme Benutzer möglich, welches sich die SocialMedia Implementation von Reddit zu nutze macht. (Siehe Reddit)
+
+Möchte man öffentlich posten, benötigt man einen validen Accesstoken.
+Zunächst lädt man ein Bild hoch:
+```java
+public boolean postToSocialNetwork(byte[] media, String keyword);
+```
+
+Anschließend wird nach erfolgreichem hochladen das Bild öffentlich gemacht:
+```java
+private boolean shareWithCommunity(ImgurPostResponse postResponse, String keyword);
+```
+Die ImgurPostResponse wird durch den post-request in der Methode postToSocialNetwork() generiert und an die Methode
+shareWithCommunity() weitergeleitet.
+
+### Suchen
+Auf Imgur ist das Suchen auch ohne Accesstoken möglich.
+Es wird bei jeder Suche pro Keyword der Timestamp des letzten gefundenen Posts gespeichert.
+Bei der nächsten Suche werden die Suchtreffer dann zunächst sortiert und alte Elemente anhand der Timestamps eliminiert.
+
+```java
+    @Override
+    public List<byte[]> getRecentMediaForKeyword(String keyword) {
+        return Optional.ofNullable(this.imgurSubscriptionDeamon.getRecentMediaForSubscribedKeywords(keyword))
+                .orElseGet(Collections::emptyList)
+                .stream()
+                .map(entry -> BlobConverterImpl.downloadToByte(entry.getUrl()))
+                .collect(Collectors.toList());
+    }
+```
+
+Werden (neue) Einträge gefunden, werden diese direkt heruntergeladen und als byte[]-Liste zurückgegeben.
+Falls keine gefunden werden, wird eine leere Liste zurückgegeben.
+
+### Downloaden
+Da vor dem downloaden sortiert und eliminiert wird, werden nur Daten heruntergeladen, welche Potenzial haben, neue verborgene Daten zu besitzen.
+
+### Subscriben 
+
+Imgur besitzt einen `ImgurSubscriptionDeamon`, welcher im wenn gewünscht, selbst definierten Intervall, im Hintergrund und in einem eigenen Thread, nach neuen Posts sucht. 
+Der Deamon geht dabei jedes mit 
+
+```java
+@Override
+public boolean subscribeToKeyword(String keyword);
+```
+persistierten Keywords in Imgur durch, lädt gefundene neue Posts herunter und kann diese als byte[]-Liste weiter zum dekodieren zurückgeben. 
+
+Das Suchintervall lässt sich mit folgender Methode einstellen:
+
+```java
+public void listen(Integer interval);
+```
+Der Parameter `interval` ist hier in Minuten anzugeben.
+
+
+## Weiteres Vorgehen
+
+Es muss im Interface eine Methode zum einstellen des Suchintervalls geben, oder man einigt sich alle 5 Minuten zu prüfen.
+Dadurch dass bei Reddit nicht direkt alles runtergeladen werden muss, sondern vorab geprüft werden kann, welche Bilder runtergeladen werden müssen,
+wäre es völlig in Ordnung alle 5-10 Minuten zu prüfen.
+
+Testing beenden.
+
+***
+
+## Reddit (Mario Teklic)
+
+### Allgemein
+Reddit ist ein Social Media Netzwerk, auf dem registrierte Nutzer Posts erstellen können.
+Hier können dann Bilder und Links geteilt werden. Dies geschieht immer in einem "Subreddit".
+Ein Subreddit repräsentiert praktisch eine Art Thema, zu dem sich Benutzer die etwas dazu beitragen wollen/können
+Sachen posten können. 
+Einen Subreddit können nur Accounts erstellen, welche älter als 30 Tage sind und welche ein bestimmtes Karma besitzen.
+Karma kann gesammelt werden, indem Posts positiv bewertet werden. Posts können auch negativ bewertet werden.
+Unter anderem ist bei einem Subreddit einstellbar, ob Nutzer z.B. Bilder posten können oder nur der Subredditeigentümer.
+Subreddits werden unter dem Punkt Reddit, auch als Keywords oder Hashtags bezeichnet.
+Reddit bietet eine API an, welche an einigen Stellen nicht allzu gut dokumentiert wurde und auch nicht immer 100% up-to-date ist.
+[https://www.reddit.com/dev/api/](https://www.reddit.com/dev/api/)
+Es ist nötig eine App auf Reddit zu erstellen, um requests auf die API zu machen.
+
+
+### Funktionen
+#### Anmelden
+Anmeldung mit OAuth2 ist möglich und wurde in der Android App/in dem AAR realisiert.
+Siehe mehr zur Android App unter dem Unterpunkt Android App.
+
+#### Posten
+Posten ist möglich, wenn man einen validen OAuth2 Token besitzt und dem Social Media Objekt hinzugefügt hat.
+
+```java
+//Setup
+SocialMedia socialMedia = new Reddit();
+socialMedia.setToken(new Token("8d62001c17c74e223cda94f9f86d00bca60f5009", 100));
+````
+Der erste Parameter ist ein OAuth2 Accesstoken, der zweite soll die Zeit darstellen, wie lange der Token noch valide ist.
+Er kann ignoriert werden, da der Token automatisch nach 60 Minuten von der Android App refreshed wird.
+
+Intern, benutzt das Redditobjekt, Imgur als Uploadservice.
+Anschließend wird das Bild bei Reddit in einem Post verlinkt und erscheint dort als Bild, welches runterladbar ist.
+
+Nachdem man das Setup ausgeführt hat (den Token zum SocialMedia Objekt hinzugefügt hat), kann man nun folgendermaßen Bilder posten:
+
+```java
+        //Carrier, Payload
+        byte[] byts = BlobConverterImpl.downloadToByte("https://compress-or-die.com/public/understanding-png/assets/lena-dirty-transparency-corrected-cv.png");
+        String payload = "This is a secret message which was built by ProjectStudiumSteganography";
+
+        //Encode and Post
+        sms.encodeAndPost(socialMedia, byts, payload.getBytes());
+```
+
+Zur Methode `encodeAndPost` wird es einen eigenen GitHub Artikel geben, sobald dort alle Funktionalitäten geklärt und implementiert wurden.
+
+Der Loggerouput sieht während des Vorgangs folgendermaßen aus:
+
+```
+Dez. 08, 2020 11:56:01 VORM. apis.reddit.RedditUtil isImageUploadAllowed
+INFO: Response Code: 200. No error.
+Dez. 08, 2020 11:56:03 VORM. apis.imgur.Imgur uploadPicture
+INFO: Successfull uploaded anonymously.
+URL: https://i.imgur.com/AKrioOX.png
+Dez. 08, 2020 11:56:04 VORM. apis.reddit.Reddit postToSocialNetwork
+INFO: Response code: 200
+Dez. 08, 2020 11:56:04 VORM. apis.reddit.Reddit postToSocialNetwork
+INFO: Uploaded: https://www.reddit.com/r/test/comments/k928l6/hello_world/
+```
+
+Zunächst wird geprüft, ob beim ausgewählten Hashtag/Subreddit ein Upload vom Nutzer möglich ist.
+Danach wird ein Bild bei Imgur anonym hochgeladen und schließlich bei Reddit gepostet.
+
+#### Suchen
+Gesucht werden kann anonym in jeglichen Subreddits. Hierfür ist kein Token notwendig.
+Bei jeder Suche wird (pro Keyword/Hashtag/Subreddit) der Timestamp des letzten gefundenen Posts gespeichert.
+Anhand dieses Timestamps, wird bei der nächsten Suchen geprüft, ob neue Posts vorhanden sind oder nicht.
+
+#### Downloaden
+Downloaden ist ebenfalls auch für Nutzer ohne Token möglich.
+Es werden nur Medien heruntergeladen, welche nach sortieren und eliminieren während der Suche (siehe Vorgang während einer Suche), übrig bleiben.
+
+```java
+socialMedia.getRecentMediaForKeyword(keyword);
+```
+Über diesen Aufruf wird nach neuen Posts zu einem Keyword in Reddit gesucht.
+Anschließend wird dekodiert und je nachdem wie das Ergebnis ausfällt, die verborgene Nachricht ausgegeben
+```java
+Dez. 08, 2020 3:05:39 NACHM. socialmediasteganography.SocialMediaSteganographyImpl searchForHiddenMessages
+INFO: Decoded successfully.
+Hidden message was: This is a secret message which was built by ProjectStudiumSteganography
+```
+
+#### Subscriben
+Zum Subscriben besitzt das Redditobjekt ein `RedditSubscriptionDeamon`, welcher stets im Hintergrund und in einem eigenen Thread läuft. Somit wird nichts blockiert.
+Er wird mit einem `ScheduledExecutorService`, alle 5 Minuten (falls nicht anders eingestellt) ausgeführt und prüft dann in Reddit, ob es irgendwelche neuen Posts zu den gespeicherten Keywords gibt.
+
+Zum hinzufügen eines Keywords und starten des Suchintervalls, muss folgendes aufgerufen werden:
+
+```java
+@Override
+public boolean subscribeToKeyword(String keyword);
+```
+
+Zum einstellen des Suchintervalls kann folgende Methode aufgerufen werden:
+
+```java
+public void listen(Integer interval);
+```
+
+Das Interval ist hier in Minuten anzugeben.
+
+### Probleme
+
+Der Upload Vorgang war nicht ersichtlich durch die Dokumentation. Es gibt wohl Wege, direkt auf Reddit hochzuladen.
+Diese sind aber nicht dokumentiert und somit wohl eventuell auch nicht vorgesehen.
+Alternativ durch Imgurupload sehr gut handhabbar.
+
+
+### Weiteres Vorgehen
+Es muss im Interface noch eine Methode zum einstellen des Suchintervalls geben, oder man einigt sich alle 5 Minuten zu prüfen.
+Dadurch dass bei Reddit nicht direkt alles runtergeladen werden muss, sondern vorab geprüft werden kann, welche Bilder runtergeladen werden müssen,
+wäre es völlig in Ordnung alle 5-10 Minuten zu prüfen.
+
+Testing beenden.
+
+***
+
+## Instagram (Mario Fenzl)
+### Allgemein
+
+  Instagram ist eine von Facebook betriebene Platform auf der Privatpersonen so wie 
+  Unternehmen Bilder und Kurze Videoclips teilen können.
+  
+  Instagram bietet 2  verschiedene APIs an
+  - ##### Instagram Graph API (Die für unser Projekt relevantere):
+    
+    Speziell für Business und Creator Konten um Einblicke in ihre eigenen Interaktionen zu bekommen.
+    Wird unter anderem verwendet zum Abrufen und Verwalten öffentlicher Fotos und Videos, Abrufen von Bassidaten anderer
+    Businesskonten und vor allem der Suche nach Medien mit bestimmten Hashtags.
+  - ##### Instagram Basic Display API (irrelevant für dieses Projekt):
+    
+    Die Basic Display API dient normalen Nutzerkonten zum Abrufen von Profilen und deren Beiträgen.
+    
+### Funktionen
+#### Anmelden
+Die Anmeldung bei Instagram erfolgt über OAuth2
+#### Posten
+Das Posten von Beiträgen auf Instagram ist nur über die offizielle App möglich.
+
+#### Suchen
+Zur Suche nach Beiträgen mit Hashtags müsste die Anwendung einen Review-Prozess durch Facebook durchlaufen
+und unter Umständen darüber Verträge mit Facebook geschlossen werde
+
+### Probleme
+Aufgrund der Tatsachen dass das Posten von Medien nur über die offizielle App möglich ist und zum Suchen 
+von Beiträgen mit bestimmten Hashtags extra Verträge mit Facebook geschlossen werden müssten wurde die 
+Verwendung von Instagram für dieses Projekt verworfen.
+
+***
+
+## Tumblr (Mario Fenzl)
+### Allgemein
+Informationen zur API:
+Tumblr ist eine Platform für Blogs mit der Möglichkeit verschiedene Dateiformate zu posten.
+
+Die Base URL für alle anfragen lauet https://api.tumblr.com. Um die API zu verwenden muss auf der Tumblr Homepage eine 
+Anwendung registriert werden um den consumer_key und das consumer_secret zu erhalten welche für die Anmeldung und 
+Authorisierung benötigt werden. Zusätzlich muss eine Callback-Url angegeben werden zu der der User nach erfolgter Anmeldung
+umgeleitet wird. Um Anfragen an die API zu stellen bietet Tumblr verschiedene SDKs, unter anderem auch eine 
+für Java namesn "Jumblr"
+### Funktionen
+#### Anmelden
+Tumblr verwendet zur Anmeldung den OAuth-1 Standard. Für die Umsetzung des OAuth1 Authorization Flow wird die 
+Bibliothek Scribejava(https://github.com/scribejava/scribejava) verwendet. 
+
+Im ersten Schritt erhält man nach Angabe des Consumer-Key und -Secret einen unauthorisierten Request Token aus dem nun eine URL zur Authorisierung generiert wird
+Unter der erhaltenen URL muss der User sich nun mit seinen Daten anmelden und die Anwendung authorisieren.
+Der User wird nun zur angegebenen Callback URL weitergeleitet. An die Callback URL angehängt befindet sich der 
+oAuth-verifier der zusammen mit dem Request Token nun gegen den endgültigen Acces Token getauscht werden kann.
+#### Posten
+Zum Posten wird das von Tumblr zur Verfügung gestellte Jumblr SDK verwendet. Unter Verwendung von Jumblr können ganz
+einfach Posts erstellt und bei Tumblr geuploaded werden.
+#### Suchen
+Zur Suche wird ebenfalls Jumblr verwendet. Tumblr erlaubt nur die Rückgabe der letzten 20 Posts mit einem bestimmten Keword.
+Da Jumblr nicht nur den Upload von Bild, Video und Audio Dateien ermöglicht sondern
+bspw. auch reinen text und die Suche nach Keywords auch Kommentare und Antworten enthält werden die zurückgegebenen Posts
+erst nach den richtigen Typen gefiltert und für die übrigen eine Short-URL zurückgegeben.
+#### Downloaden
+nächster Schritt
+
+
+
+### Weiteres Vorgehen
+Als nächstes kümmere ich mich um den Download der Bilder und eine sinnvolle Strategie zum regelmäßigen suchen nach Keywords
+um trotz der maximal 20 Posts trotzdem alle relevanten zu erhalten (Stichwort möglichst seltene Keywords).
+
+Testen abschließen
+
+***
+
+## Twitter API (Omar El-Issa)
+### Allgemein
+Informationen zur API:
+Twitter ist eine Plattform die es einem erlaubt kurze Beiträge (Tweets) zu senden und zu empfangen. Die Tweets können bis zu 140
+Zeilen lang sein und können außerdem Links zu relevanten Webseiten und Ressourcen beinhalten. Man kann anderen Users folgen, private Messages schreiben und dessen öffentlichen Posts betrachten.
+Twitter bietet die die Twitter Developer Api an https://developer.twitter.com/en/docs/twitter-api. Sie ist sehr gut dokumentiert und die einzelnen nutzbaren Features sind ausführlich kommentiert.
+Um die Twitter APi zu benutzen ist ein Developer Account nötig. Pro Benutzer muss eine Applikation erstellt werden. 
+
+### Funktionen
+### Anmelden
+Das Anmelden funktioniert mit dem OAuth 1.0
+```java
+twitter.setOAuthConsumer("Consumer Key", "Consumer Key Secret");
+```
+
+```java
+br = new BufferedReader(new InputStreamReader(System.in));
+        while (null == accessToken) {
+            System.out.println("Open the following URL and grant access to your account:");
+            System.out.println(requestToken.getAuthorizationURL());
+            System.out.print("Enter the PIN(if available) and hit enter after you granted access.[PIN]:");
+            String pin = br.readLine();
+```
+Mit einem direkten Link kann dann der Accesstoken angefordert werden. 
+### Posten
+Posten funktioniert nach erfolgreicher Authentifizierung. 
+```java
+OAuthAuthorization auth = new OAuthAuthorization(conf);`
+                ImageUpload upload = new ImageUploadFactory(conf).getInstance(auth);
+
+                String url;
+                if (ImagePath.length()>0) {
+                    url = upload.upload(new File(ImagePath), Message);
+                } else {
+                    url = upload.upload(Message,null);
+                }
+```
+In diesem Beispiel wird ein Bild gepostet welches sich in einem lokalen Ordners befindet.
+### Suchen
+Das suchen nach bestimmten Tweets oder Hashtags ist auch möglich, jedoch begrenzt. Es können maximal 300 Tweets oder Retweets in der Zeit von 3 Stunden gesendet werden. 
+Tweets die älter als 9 Tage sind können nicht gesucht werden. Die Suchanfrage sollte auf 10 Schlüsselwörter limitiert sein.
+
+```java
+try {
+            Query query = new Query("#goStegaSaiyajin");
+            QueryResult result;
+            result = twitter.search(query);
+            List<Status> tweets = result.getTweets();
+            for (Status tweet : tweets) {
+                System.out.println("@" + tweet.getUser().getScreenName() + " - " + tweet.getText());
+            }
+```
+Für das Suchen wird auch hier eine Authentifizierung benötigt. Danach gibt man in der Query den Hashtag bzw ein Wort oder eine ganze Wortguppe an, welches dann gesucht wird. 
+### Downloaden
+Funktioniert bis jetzt soweit, dass der Pfad des Formats manuell eingegeben werden muss um in zu downloaden.
+
+```java 
+HttpsURLConnection conn = (HttpsURLConnection) url.openConnection();
+            InputStream is = conn.getInputStream();
+            buf = new byte[conn.getContentLength()];
+            while ((byteRead = is.read(buf)) != -1) {
+                outStream.write(buf, 0, byteRead);
+            }
+```
+
+### Weiteres Vorgehen
+
+Das ausführliche Testen der einzelnen Datentypen, sowie das direkte Downloaden einer Datei über Twitter.
+
+## Persistenz für API Keywords und Zeitpunkt der letzten Suchanfrage (Robert Dreyer)
+Da nach einem Schließen der Anwendung die nicht konstanten Variablen der Klassen verloren gehen, müssen die Keywords auf denen ein Social Media subscribed wird persistiert werden.
+Um zu vermeiden das bereits heruntergeladene Bilder/Videos etc. mehrfach heruntergeladen werden, wird zu jeder Abfrage an die jeweilige API auch der Zeitpunkt der letzten Suchanfrage gespeichert.
+Das Format ist hierbei JSON.
+Da es nicht möglich ist aus der Library heraus auf den Internen Speicher eines Android Gerätes zuzugreifen, muss der Nutzer der Library ein Interface JSONPersistentHelper Implementieren, welches Android spezifische Funktionen für den Zugriff realisiert. Eine funktionierende Beispiel Implementation dieses Interfaces ist bereits vorhanden(schreiben eines Strings im JSON Format in eine .json Datei / lesen und Rückgabe dieser .json Datei in einem String im JSON Format). Das Interface funktioniert als Schnittstelle zwischen dem Android Gerät und der JSONPersistentManager Klasse. Die implementierende Klasse muss Zugriff auf den Context der Activity haben.
+
+Der JSONPersistentManager ist der Controller und ermöglicht das lesen und schreiben der persistierten bzw. zu persistieren Daten für die Library Internen Klassen.
+
+Der JSONPersistentManager muss zum Start der Anwendung ein JSONPersistentHelper via Setter übergeben bekommen!
+ 
 ***
 
 # Android Archive (Mario Teklic)
