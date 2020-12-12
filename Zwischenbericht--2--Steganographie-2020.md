@@ -799,6 +799,18 @@ wäre es völlig in Ordnung alle 5-10 Minuten zu prüfen.
 
 Testing beenden.
 
+## Update 12.12.2020
+
+Neue Methoden:
+`public abstract void unsubscribe();`
+
+`public abstract String getApiName();`
+
+`public abstract List<String> getAllSubscribedKeywords();`
+
+Außerdem:
+- Testing beendet.
+
 ***
 
 ## Reddit (Mario Teklic)
@@ -918,6 +930,15 @@ Dadurch dass bei Reddit nicht direkt alles runtergeladen werden muss, sondern vo
 wäre es völlig in Ordnung alle 5-10 Minuten zu prüfen.
 
 Testing beenden.
+
+
+Neue Methoden:
+`public abstract void unsubscribe();`
+
+`public abstract String getApiName();`
+
+`public abstract List<String> getAllSubscribedKeywords();`
+
 
 ***
 
