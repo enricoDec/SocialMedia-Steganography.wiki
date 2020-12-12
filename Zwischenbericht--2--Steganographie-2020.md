@@ -25,7 +25,7 @@
    2. [Instagramm API & Tumblr API](#instagram-mario-fenzl)
    3. [Twitter API](#twitter-api-omar-el-issa)
    4. [TikTok, YouTube, Dailymotion und Vimeo API](#TikTok-YouTube-Dailymotion-und-Vimeo-API-robert-dreyer)
-   5. Persistenz für API Keywords und Zeitpunkt der letzten Suchanfrage
+   5. [Persistenz für API Keywords und Zeitpunkt der letzten Suchanfrage](#persistenz-für-api Keywords-und-Zeitpunkt-der-letzten-Suchanfrage-robert-dreyer)
 2. Datenformate
    1. [PNG](#png-henk-joas-lubig)
    2. [JPEG und GIF](#jpeg-und-gif-selina-wernike)
@@ -668,7 +668,15 @@ Dailymotion bietet zwar den Upload der Files in den unterschiedlichsten Formaten
 Vimeo ist zwar für eine sehr hohe Qualität der Videos bekannt, eine Verwendung von Vimeo ist jedoch für dieses Projekt ebenfalls ist nicht möglich.
 Auch hier liegt es an der Internen Konvertierung/Rekodierung der Formate zu .mp4 und den damit verbunden Datenverlust.
 
+### Persistenz für API Keywords und Zeitpunkt der letzten Suchanfrage (Robert Dreyer)
+Da nach einem Schließen der Anwendung die nicht konstanten Variablen der Klassen verloren gehen, müssen die Keywords auf denen ein Social Media subscribed wird persistiert werden.
+Um zu vermeiden das bereits heruntergeladene Bilder/Videos etc. mehrfach heruntergeladen werden, wird zu jeder Abfrage an die jeweilige API auch der Zeitpunkt der letzten Suchanfrage gespeichert.
+Das Format ist hierbei JSON.
+Da es nicht möglich ist aus der Library heraus auf den Internen Speicher eines Android Gerätes zuzugreifen, muss der Nutzer der Library ein Interface JSONPersistentHelper Implementieren, welches Android spezifische Funktionen für den Zugriff realisiert. Eine funktionierende Beispiel Implementation dieses Interfaces ist bereits vorhanden(schreiben eines Strings im JSON Format in eine .json Datei / lesen und Rückgabe dieser .json Datei in einem String im JSON Format). Das Interface funktioniert als Schnittstelle zwischen dem Android Gerät und der JSONPersistentManager Klasse. Die implementierende Klasse muss Zugriff auf den Context der Activity haben.
 
+Der JSONPersistentManager ist der Controller und ermöglicht das lesen und schreiben der persistierten bzw. zu persistieren Daten für die Library Internen Klassen.
+
+Der JSONPersistentManager muss zum Start der Anwendung ein JSONPersistentHelper via Setter übergeben bekommen!
  
 
 # Datenformate
