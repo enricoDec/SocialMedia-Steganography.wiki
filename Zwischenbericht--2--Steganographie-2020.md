@@ -40,20 +40,20 @@
 # Nutzen
 ## Implementierte Funktionen
 Die steganographische Bearbeitung eines Datenformats wird über das Interface Steganography umgesetzt.
-Dazu gehört das **encodieren**, mit welchem man eine Bild und eine zu verschlüsselnde Paylaoad übergibt. Anschließend wird die Payload im Bild versteckt und das bearbeitete Bild wird zurückgegeben.
-Über das **Decodieren** können die im Bild versteckten Informationen wieder herausgelesen werden. Der User erhält die versteckte Payload zurück.
+Dazu gehört das **Enkodieren**, mit welchem man ein Datenformat und eine zu verschlüsselnde Paylaoad übergibt. Anschließend wird die Payload im Datenformat versteckt und die bearbeitete Datei wird zurückgegeben.
+Über das **Dekodieren** können die im Datenformat versteckten Informationen wieder herausgelesen werden. Der User erhält die versteckte Payload zurück.
 
 ```java
-Steganography steg = new ImageSteg()
-steg.encode(image, payload)
-steg.decode(steganographicData)
+Steganography steg = new ImageSteg() //new VideoSteg, new AnimatedGIF, new MP3Stegonography
+byte[] stenographicData = steg.encode(image, payload)
+byte[] hiddenMessage = steg.decode(steganographicData)
 ```
 
 ### Unterstützte Formate:
 Folgende Formate lassen sich steganographisch bearbeiten:
 
 **Bildformate:**
-* PNG und weitere verlustfreie (24 und 32 Bit Farbtiefe)
+* PNG (24 und 32 Bit Farbtiefe)
 * GIF (8 Bit Farbtiefe - Farbtabelle)
 ```java
 // Variables
