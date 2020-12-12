@@ -250,30 +250,6 @@ Zweite Variante ein schon existierendes Tool zu benutzten. Ich konnte aber nicht
 Eigentlich nur eine "pure" Java library, [**Jcodec**](https://github.com/jcodec/jcodec) (sehr schlecht dokumentiert). Mögliche gründen der sehr wenige native Java librarys sind wahrscheinlich, dass Videoverarbeitung sehr platformabhängig ist und platformabhängigkeit in Java macht wenig sinn. Ein weiterer Grund ist, um Video zu en- und dekodieren muss man viel mit Arbeitsspeicher arbeiten und am besten direkt „Hardware acceleration“ benutzen, was ja in Java kaum direkt machbar ist.
 Aus diese Gründen würde diese Variante verworfen.
 
-## TikTok YouTube Dailymotion und Vimeo API (Robert Dreyer)
-### TikTok
-Eine der ersten Ideen war die Verwendung von TikTok. TikTok ist ein soziales Netzwerk mit welchem mam kurze Videoclips hochladen und somit veröffentlichen kann. Das Netzwerk wird hauptsächlich für Musikvideos verwendet.
-Bereits in einem führen Stadium wurde TikTok verworfen, da das Unternehmen keine aussreichende API anbietet mit der man die gewünschten Funktionen umsetzen kann.
-
-
-### YOUTUBE-API 
-Eine Verwendung von Youtube ist für dieses Projekt ist nicht möglich.
-Das liegt daran das es in Java nicht möglich ist Videos im .mp4 Container steganographisch zu kodieren.
-Youtube bietet zwar den Upload der Files in den unterschiedlichsten Formaten an, diese werden jedoch Intern wieder zu .mp4 konvertiert/rekodiert.
-Des weiteren ist es nur von Google geprüften APIs möglich die Upload Funktion zu verwenden.
-
-
-### Dailymotion
-Eine Verwendung von Dailymotion ist für dieses Projekt ebenfalls ist nicht möglich.
-Das liegt daran das es in Java nicht möglich ist Videos im .mp4 Container steganographisch zu kodieren.
-Dailymotion bietet zwar den Upload der Files in den unterschiedlichsten Formaten an, diese werden jedoch Intern wieder zu .mp4 konvertiert/rekodiert.
-
-### Vimeo
-
-Vimeo ist zwar für eine sehr hohe Qualität der Videos bekannt, eine Verwendung von Vimeo ist jedoch für dieses Projekt ebenfalls ist nicht möglich.
-Auch hier liegt es an der Internen Konvertierung/Rekodierung der Formate zu .mp4 und den damit verbunden Datenverlust.
-
- 
 # Social Media API' s
 ## Imgur (Mario Teklic)
 
@@ -664,6 +640,30 @@ HttpsURLConnection conn = (HttpsURLConnection) url.openConnection();
             }
 ```
 ### Probleme
+
+## TikTok YouTube Dailymotion und Vimeo API (Robert Dreyer)
+### TikTok
+Eine der ersten Ideen war die Verwendung von TikTok. TikTok ist ein soziales Netzwerk mit welchem mam kurze Videoclips hochladen und somit veröffentlichen kann. Das Netzwerk wird hauptsächlich für Musikvideos verwendet.
+Bereits in einem führen Stadium wurde TikTok verworfen, da das Unternehmen keine aussreichende API anbietet mit der man die gewünschten Funktionen umsetzen kann.
+
+
+### YOUTUBE-API 
+Eine Verwendung von Youtube ist für dieses Projekt ist nicht möglich.
+Das liegt daran das es in Java nicht möglich ist Videos im .mp4 Container steganographisch zu kodieren.
+Youtube bietet zwar den Upload der Files in den unterschiedlichsten Formaten an, diese werden jedoch Intern wieder zu .mp4 konvertiert/rekodiert.
+Des weiteren ist es nur von Google geprüften APIs möglich die Upload Funktion zu verwenden.
+
+
+### Dailymotion
+Eine Verwendung von Dailymotion ist für dieses Projekt ebenfalls ist nicht möglich.
+Das liegt daran das es in Java nicht möglich ist Videos im .mp4 Container steganographisch zu kodieren.
+Dailymotion bietet zwar den Upload der Files in den unterschiedlichsten Formaten an, diese werden jedoch Intern wieder zu .mp4 konvertiert/rekodiert.
+
+### Vimeo
+
+Vimeo ist zwar für eine sehr hohe Qualität der Videos bekannt, eine Verwendung von Vimeo ist jedoch für dieses Projekt ebenfalls ist nicht möglich.
+Auch hier liegt es an der Internen Konvertierung/Rekodierung der Formate zu .mp4 und den damit verbunden Datenverlust.
+
 
 ### Weiteres Vorgehen
 * Was muss noch getan werden zur Vervollständigung?
