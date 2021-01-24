@@ -19,10 +19,33 @@
 
 # Allgemein
 ## Einleitung
-// Kurze Infos zu Steganographie und was Ziel der Bibliothek ist)
+Diese Bibliothek bietet dem Nutzer die Möglichkeit verschiedene Datenformate steganographisch zu bearbeiten und auf verschiedenen Social Media Seiten hochzuladen und herunterzuladen.
+### Steganographie
+Steganographie beschreibt den Vorgang, Daten in einer Datei (Bild, Video, Text etc.) zu verstecken ohne das die Datei auffällig verändert wird. Diese Bibliothek bietet die Möglichkeit des Encodieres von Bytes in eine Datei und das Decodieren dieser Datei um die versteckten Bytes wieder auszulesen.
+### Social Media Dienste
+Um diese steganographisch bearbeiteten Dateien zugänglich zu machen bietet es sich an diese über soziale Netzwerke zu teilen. Die Bibliothek integriert die Möglichkeit die steganographisch bearbeiteten Bilder unter einem bestimmten Kennwort hochzuladen und über eben dieses Kennwort die Daten auch wieder herunterzuladen. 
 ## Umfang
-// Eingehen auf Features ohne Code oder erklärung
+### Datenformate
+Die Bibliothek unterstützt die steganographische Bearbeitung von (encodieren und dekodieren):
+* PNG
+* BMP
+* GIF
+* AVI
+* MP3
+Zusätzlich lassen sich Einstellungen zur Verschlüsselung angeben. Es ist möglich bei der Encodierung einem **seed** festzulegen, um eine stärkere Verschlüsselung zu ermöglichen. Dieser muss dann auch bei der Decodierung angegeben werden.
+
+### APIs
+Über verschiedene APIs kommuniziert die Bibliothek mit sozialen Netzwerken. Diese Bibliothek unterstüzt:
+* Reddit (Nur PNG (GIF))
+* Imgur (Nur PNG, GIF)
+* Tumbler (Nur PNG)
+Es möglich sich das erzuegte Steganographische Bild zu speichern und seperat hochzuladen, jedoch gibt es keine garantie, dass das Bild wieder entschlüsselt werden kann. Dies unterscheidet sich von Social Media zu Social Media sehr stark. In der Sektion [Erwiterung](#erweiterung) werden einige Netzwerke gennant für die keine Umsetzung möglich war.
 # Installation
+1. Clonen des Github repositorys
+2. Repository als Maven Projekt öffnen
+3. mvn dependencys installieren
+4. mvn clean package durchführen
+5. die erzuegte jar in das Projekt einbinden
 # Nutzung
 ## Main
 // Beschreibung Nutzung des Hauptinterface
@@ -30,7 +53,24 @@
 ### ImageSteg 
 //PNG, BMP Steganographie
 ### Animated GIF 
-// AnimatedGIF
+Animierte GIF lassen sich über die Klasse **AnimatedGIF** steganographisch bearbeiten.
+```java
+//Variables
+byte[] payload = "HelloWorld".toBytes() // Message to hide
+byte[] animatedGif = Files.readAllBytes(file.toPath()); //Load gif from file
+//Encode 
+AnimatedGif gifUtil = new AnimatedGif();
+byte[] hiddenAnimatedGIF = steganography.encode(animatedGif, payload);
+// use of a seed
+int seed = 123456789;
+byte[] seededAnimatedGIF = steganography.encode(animatedGif, payload, 123456789)
+
+// Decode
+byte[] payload = steganographie.decode(hiddenAnimatedGif);
+// decoding with a seed
+int seed = 123456789; // has to be the same as encoding
+byte[] seededAnimatedGIF = steganography.decode(hiddenAnimatedGif, 123456789)
+ ```
 ### MP3 
 // MP3Steganography
 ### AVI 
@@ -45,3 +85,6 @@
 # Erweiterung
 // Hier soll gezeigt werden wie die Bibliothek erweitert werden kann und / oder
 was nicht zmgesetzt werden konnte MP4, YouTube, JPEG etc.
+
+## JPEG
+Eine steganographische Bearbeitung von JPEGs ist möglich, wurde aber im Rahmen des Projektes nicht umgesetzt. JPEG ist ein verlustbehaftetes Datenformat, wodurch beim encodieren des Bildes Daten verloren gehen können. Daher eignete sich das Datenformat nicht für eine byteorientierte Veränderung des decodierten Bildes.
