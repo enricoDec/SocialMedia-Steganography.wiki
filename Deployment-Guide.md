@@ -2,6 +2,7 @@
 1. [Allgemein](#allgemein)
    1. [Einleitung](#einleitung)
    2. [Umfang](#umfang)
+2. [Depedencys](#dependancys)
 2. [Installation](#installation)
 3. [Nutzung](#nutzung) //Hier könnten Informationen zu nicht umsetzbaren Funktionen sein
    1. [Main](#main)
@@ -40,6 +41,7 @@ Zusätzlich lassen sich Einstellungen zur Verschlüsselung angeben. Es ist mögl
 * Imgur (Nur PNG, GIF)
 * Tumbler (Nur PNG)
 Es möglich sich das erzuegte Steganographische Bild zu speichern und seperat hochzuladen, jedoch gibt es keine garantie, dass das Bild wieder entschlüsselt werden kann. Dies unterscheidet sich von Social Media zu Social Media sehr stark. In der Sektion [Erwiterung](#erweiterung) werden einige Netzwerke gennant für die keine Umsetzung möglich war.
+# Dependancys
 # Installation
 1. Clonen des Github repositorys
 2. Repository als Maven Projekt öffnen
