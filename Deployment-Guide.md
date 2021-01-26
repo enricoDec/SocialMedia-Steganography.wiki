@@ -148,8 +148,15 @@ secretOutput.close();
 ### Twitter
 // hier könnte noch was zu Youtube, Instagramm, etc. hinkommen
 # Erweiterung
+// Erläuterung der Schnittstellen
 // Hier soll gezeigt werden wie die Bibliothek erweitert werden kann und / oder
 was nicht zmgesetzt werden konnte MP4, YouTube, JPEG etc.
-
+## Datenformate
+Für das hinzufügen von weiteren Datenformaten (z.B. JPEG) steht das Interface `Steganographie` zur verfügung. für dieses müssen die folgenden Methoden implementiert werden:
+```java
+   byte[] encode(byte[] carrier, byte[] payload, long seed)
+   byte[] decode(byte[] steganographicData, long seed)
+   boolean isSteganographicData(byte[] data, long seed)
+```
 ## JPEG
 Eine steganographische Bearbeitung von JPEGs ist möglich, wurde aber im Rahmen des Projektes nicht umgesetzt. JPEG ist ein verlustbehaftetes Datenformat, wodurch beim encodieren des Bildes Daten verloren gehen können. Daher eignete sich das Datenformat nicht für eine byteorientierte Veränderung des decodierten Bildes.
