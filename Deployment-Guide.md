@@ -75,9 +75,7 @@ byte[] seededAnimatedGIF = steganography.decode(hiddenAnimatedGif, 123456789)
  ```
 ### MP3 
 // MP3Steganography
-### AVI 
-* AVI(CorePNG)
-
+### AVI (CorePNG)
 **Config**
 ```java
 //CONFIG
