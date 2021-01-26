@@ -19,31 +19,40 @@
 4. [Erweiterung](#erweiterung) //oder hier
 
 # Allgemein
+
 ## Einleitung
 Diese Bibliothek bietet dem Nutzer die Möglichkeit verschiedene Datenformate steganographisch zu bearbeiten und auf verschiedenen Social Media Seiten hochzuladen und herunterzuladen.
+
 ### Steganographie
-Steganographie beschreibt den Vorgang, Daten in einer Datei (Bild, Video, Text etc.) zu verstecken ohne das die Datei auffällig verändert wird. Diese Bibliothek bietet die Möglichkeit des Encodieres von Bytes in eine Datei und das Decodieren dieser Datei um die versteckten Bytes wieder auszulesen.
+Steganographie beschreibt den Vorgang, Daten in einer Datei (Bild, Video, Text etc.) zu verstecken ohne das die Datei auffällig verändert wird. Diese Bibliothek bietet die Möglichkeit des Enkodierens von Bytes in eine Datei und das Dekodieren dieser Datei um die versteckten Bytes wieder auszulesen.
+
 ### Social Media Dienste
-Um diese steganographisch bearbeiteten Dateien zugänglich zu machen bietet es sich an diese über soziale Netzwerke zu teilen. Die Bibliothek integriert die Möglichkeit die steganographisch bearbeiteten Bilder unter einem bestimmten Kennwort hochzuladen und über eben dieses Kennwort die Daten auch wieder herunterzuladen. 
+Um diese steganographisch bearbeiteten Dateien zugänglich zu machen, bietet es sich an, diese über soziale Netzwerke zu teilen. Die Bibliothek integriert die Möglichkeit, die steganographisch bearbeiteten Bilder unter einem bestimmten Kennwort hochzuladen und über eben dieses Kennwort die Daten auch wieder herunterzuladen. 
+
 ## Umfang
+
 ### Datenformate
-Die Bibliothek unterstützt die steganographische Bearbeitung von (encodieren und dekodieren):
+Die Bibliothek unterstützt die steganographische Bearbeitung von (Enkodieren und Dekodieren):
 * PNG
 * BMP
 * GIF
 * AVI
 * MP3
-Zusätzlich lassen sich Einstellungen zur Verschlüsselung angeben. Es ist möglich bei der Encodierung einem **seed** festzulegen, um eine stärkere Verschlüsselung zu ermöglichen. Dieser muss dann auch bei der Decodierung angegeben werden.
+
+Zusätzlich lassen sich Einstellungen zur Verschlüsselung angeben. Es ist möglich, bei der Enkodierung einen **seed** festzulegen, um eine stärkere Verschlüsselung zu ermöglichen. Dieser muss dann auch bei der Dekodierung angegeben werden.
 
 ### APIs
 Über verschiedene APIs kommuniziert die Bibliothek mit sozialen Netzwerken. Diese Bibliothek unterstüzt:
 * Reddit (Nur PNG (GIF))
 * Imgur (Nur PNG, GIF)
 * Tumbler (Nur PNG)
-Es möglich sich das erzuegte Steganographische Bild zu speichern und seperat hochzuladen, jedoch gibt es keine garantie, dass das Bild wieder entschlüsselt werden kann. Dies unterscheidet sich von Social Media zu Social Media sehr stark. In der Sektion [Erwiterung](#erweiterung) werden einige Netzwerke gennant für die keine Umsetzung möglich war.
-# Dependancys
+
+Es ist möglich, sich das erzuegte steganographische Bild zu speichern und seperat hochzuladen, jedoch gibt es keine Garantie, dass das Bild wieder entschlüsselt werden kann. Dies unterscheidet sich von Social Media zu Social Media sehr stark. In der Sektion [Erweiterung](#erweiterung) werden einige Netzwerke genannt, für die keine Umsetzung möglich war.
+
+# Dependencies
+
 # Installation
-1. Clonen des Github repositorys
+1. Klonen des Github repositorys
 2. Repository als Maven Projekt öffnen
 3. mvn dependencys installieren
 4. mvn clean package durchführen
@@ -60,18 +69,22 @@ Animierte GIF lassen sich über die Klasse **AnimatedGIF** steganographisch bear
 //Variables
 byte[] payload = "HelloWorld".toBytes() // Message to hide
 byte[] animatedGif = Files.readAllBytes(file.toPath()); //Load gif from file
+
 //Encode 
 AnimatedGif gifUtil = new AnimatedGif();
 byte[] hiddenAnimatedGIF = steganography.encode(animatedGif, payload);
+
 // use of a seed
 int seed = 123456789;
-byte[] seededAnimatedGIF = steganography.encode(animatedGif, payload, 123456789)
+byte[] seededAnimatedGIF = steganography.encode(animatedGif, payload, seed)
+
+-----------------------------------
 
 // Decode
 byte[] payload = steganographie.decode(hiddenAnimatedGif);
 // decoding with a seed
 int seed = 123456789; // has to be the same as encoding
-byte[] seededAnimatedGIF = steganography.decode(hiddenAnimatedGif, 123456789)
+byte[] seededAnimatedGIF = steganography.decode(hiddenAnimatedGif, seed)
  ```
 ### MP3 
 // MP3Steganography
