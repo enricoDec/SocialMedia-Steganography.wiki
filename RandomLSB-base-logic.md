@@ -1,7 +1,7 @@
-Every pixel in a (digital) picture can be defined by the values of its color channels. In this example, three color channels (RGB) are sufficient. With a color depth of 24  Bit, every color channel is represented by one byte. Neither of these boundaries are necessary for the base logic of PixelBit, but they make it easier to explain it.
+Every pixel in a (digital) picture can be defined by the values of its color channels. In this example, three color channels (RGB) are sufficient. With a color depth of 24 Bit, every color channel is represented by one byte. Neither of these boundaries are necessary for the base logic of RandomLSB, but they make it easier to explain it.
 
 ## 1 Pixel == 1 Bit
-PixelBit interprets every Pixel as 1 Bit of information. The bit-value of a pixel can be determined with the following formula:
+RandomLSB interprets every Pixel as 1 Bit of information. The bit-value of a pixel can be determined with the following formula:
 
 ```
 R = red channel
@@ -58,8 +58,9 @@ If compared with the original, the encoded picture will have computer-detectable
 This means, that if the positions of important pixels are determined by some mask, a decoder without that mask would only extract about half of the hidden information. They would also not know the correct order of their extraction.
 
 #### By color palette
-An (original) RGB-image containing only 1 color (with no nuances) has a color palette of 1. After encoding information in it by randomly picking color channels and subtraction / addition (see above), the color palette could consist of 7 colors (worst case). As the picture still looks like it only has one color, the large color palette could raise suspicion in an observant viewer.
+An (original) RGB-image containing only 1 color (with no nuances) has a color palette of 1. After encoding information in it by randomly picking color channels and subtraction / addition (see above), the color palette could consist of 7 colors (worst case, but very likely). As the picture still looks like it only has one color, the large color palette could raise suspicion in an observant viewer.
 
 If the image has a medium to large range of colors with shading (as in nuances), like most photographs do, the higher amount of colors should not be noticed. Additionally, some of the "new" colors may already exist, leaving the palette unchanged.
 
-#### Stochastics / Steganalysis [Work in progress]
+#### By storage size
+The algorithm increases the storage size of the picture by a noticable margin. This increase is smaller in photographs than in digitally produced pictures (again because of shading and nuances), but still considerable. Encoding 10 Bytes (causing about ~40 changed Pixels) in an image with a storage size of 1.279.547 Bytes can lead to the result image being 1.328.113 Bytes in storage size, meaning an increase of 48.566 Bytes or 3,8%.
