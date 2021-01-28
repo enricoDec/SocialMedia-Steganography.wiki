@@ -57,6 +57,14 @@ Es ist möglich, sich das erzuegte steganographische Bild zu speichern und seper
 3. mvn dependencys installieren
 4. mvn clean package durchführen
 5. die erzuegte jar in das Projekt einbinden
+   1. Terminal: `install:install-file -Dfile=<path-to-jar> -DgroupId=htw.ai.projektstudium -DartifactId=steganography -Dversion=0.0.1-SNAPSHOT -Dpackaging=jar -DgeneratePom=true `
+   2. In die POM: 
+      ```xml
+        <dependency>
+            <groupId>htw.ai.projektstudium</groupId>
+            <artifactId>steganography</artifactId>
+            <version>0.0.1-SNAPSHOT</version>
+        </dependency>
 # Nutzung
 ## Main
 // Beschreibung Nutzung des Hauptinterface
