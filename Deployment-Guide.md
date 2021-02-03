@@ -45,7 +45,7 @@ Zusätzlich lassen sich Einstellungen zur Verschlüsselung angeben. Es ist mögl
 Über verschiedene APIs kommuniziert die Bibliothek mit sozialen Netzwerken. Diese Bibliothek unterstüzt:
 * Reddit (Nur PNG (GIF))
 * Imgur (Nur PNG, GIF)
-* Tumbler (Nur PNG)
+* Tumbler (PNG, MP3)
 
 Es ist möglich, sich das erzuegte steganographische Bild zu speichern und seperat hochzuladen, jedoch gibt es keine Garantie, dass das Bild wieder entschlüsselt werden kann. Dies unterscheidet sich von Social Media zu Social Media sehr stark. In der Sektion [Erweiterung](#erweiterung) werden einige Netzwerke genannt, für die keine Umsetzung möglich war.
 
