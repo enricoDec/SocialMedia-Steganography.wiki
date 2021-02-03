@@ -2,7 +2,7 @@
 1. [Allgemein](#allgemein)
    1. [Einleitung](#einleitung)
    2. [Umfang](#umfang)
-2. [Depedencys](#dependancys)
+2. [Depedencys](#dependencies)
 2. [Installation](#installation)
 3. [Nutzung](#nutzung) //Hier könnten Informationen zu nicht umsetzbaren Funktionen sein
    1. [Main](#main)
@@ -10,7 +10,7 @@
       1. [ImageSteg](#imagesteg)
       2. [Animated GIF](#animated-gif)
       3. [MP3](#mp3)
-      4. [AVI](#avi)
+      4. [AVI](#avi-corepng)
    3. [Api's](#apis)
       1. [Imgur](#imgur)
       2. [Reddit](#reddit)
@@ -50,6 +50,11 @@ Zusätzlich lassen sich Einstellungen zur Verschlüsselung angeben. Es ist mögl
 Es ist möglich, sich das erzuegte steganographische Bild zu speichern und seperat hochzuladen, jedoch gibt es keine Garantie, dass das Bild wieder entschlüsselt werden kann. Dies unterscheidet sich von Social Media zu Social Media sehr stark. In der Sektion [Erweiterung](#erweiterung) werden einige Netzwerke genannt, für die keine Umsetzung möglich war.
 
 # Dependencies
+[FFmpeg](https://ffmpeg.org/) und FFprobe werden im Hintergrund benutzt um Videos zu dekodieren und enkodieren. Eine vor-kompiliere Version der zwei Programme ist im Projekt vorgegeben (für Windows und Linux). 
+Falls eine andere Distribution oder eine neue Version von FFmpeg oder FFprobe benutzt sein soll, kann dieses wie folgt gemacht werden:
+
+1. FFmpeg oder FFprobe (oder beide) in einem Ordner kopieren
+2. Path zum neuen Order [hier](https://enricodec.github.io/ProjektStudiumSteganography/steganography/video/VideoSteg.html#setFfmpegBin(java.io.File)) setzen.
 
 # Installation
 1. Klonen des Github repositorys
