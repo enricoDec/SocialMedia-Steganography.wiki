@@ -17,3 +17,5 @@
 
 # Subklassen von SocialMedia
 - [Tumblr]()
+# Erweiterung
+- [Erwiterung](https://github.com/enricoDec/ProjektStudiumSteganography/wiki/Erweiterung)
