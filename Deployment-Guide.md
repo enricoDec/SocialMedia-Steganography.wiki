@@ -24,6 +24,7 @@ Falls eine andere Distribution oder eine neue Version von FFmpeg oder FFprobe be
 2. Path zum neuen Order [hier](https://enricodec.github.io/ProjektStudiumSteganography/steganography/video/VideoSteg.html#setFfmpegBin(java.io.File)) setzen.
 
 # Installation
+## Repository
 1. Klonen des Github repositorys
 2. Repository als Maven Projekt öffnen
 3. mvn dependencys installieren
@@ -38,6 +39,7 @@ Falls eine andere Distribution oder eine neue Version von FFmpeg oder FFprobe be
             <version>0.0.1-SNAPSHOT</version>
         </dependency>
 
+## ZIP-Ordner
 1. Herunterladen des Release ZIP-Ordners
 2. ZIP-Ordner entpacken
 3. JAR file in Projekt einbauen z.B. mit Maven
