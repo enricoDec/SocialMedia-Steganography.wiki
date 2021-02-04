@@ -3,7 +3,7 @@
 
 # Hauptklassen / -interfaces
 - [SocialMediaSteganography]()
-  - [SocialMediaSteganographyImpl]()
+  - [SocialMediaSteganographyImpl](https://github.com/enricoDec/ProjektStudiumSteganography/wiki/Usage-Guide)
 - [Steganography]()
 - [SocialMedia]()
 
