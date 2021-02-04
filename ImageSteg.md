@@ -12,7 +12,7 @@ GIF                 |8 Bit (indexed) | ColorCouples
 Andere Formate werden nicht unterstützt. BMP mit transparenten Pixeln werden nicht unterstützt (siehe [Erklärungen LINK](#erklaerungen)).
 
 ## Verwendete Algorithmen
-Die verwendeten Algorithmen wurden im Rahmen dieses Projektes entwickelt. Ihre Funktionsweise wird hier [(RandomLSB)](https://github.com/enricoDec/ProjektStudiumSteganography/wiki/RandomLSB-base-logic) und hier [(ColorCouples)](Link zu ColorCouples) erklärt. Ihre Implementation kann hier [(BuffImgEncoder)](BuffImgEncoder) eingesehen werden.
+Die verwendeten Algorithmen wurden im Rahmen dieses Projektes entwickelt. Ihre Funktionsweise wird hier [(RandomLSB)](https://github.com/enricoDec/ProjektStudiumSteganography/wiki/RandomLSB-base-logic) und hier [(ColorCouples)](https://github.com/enricoDec/ProjektStudiumSteganography/wiki/Animated-GIF#color-couple-algorithmus) erklärt. Ihre Implementation kann hier [(BuffImgEncoder)](BuffImgEncoder) eingesehen werden.
 
 ## Verwendung des Seeds
 Die Methoden `decode(...)` und `encode(...)` können jeweils mit oder ohne Übergabe eines Seeds verwendet werden. Der Seed beeinflusst die pseudorandomisierte Auswahl der für die Verschlüsselung verwendeten Pixel(siehe [Erklärungen LINK](#erklaerungen)). Sein Wert (oder seine Nicht-Verwendung) muss also bei En- und Dekodierung übereinstimmen und kann daher als eine Art Passwort gesehen werden. Wird kein Seed explizit angegeben, verwendet ImageSteg stattdessen einen (festen) Standard-Seed.
