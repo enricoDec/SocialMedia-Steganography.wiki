@@ -3,19 +3,15 @@
 
 # Deployment
 - [Deployment Guide](https://github.com/enricoDec/ProjektStudiumSteganography/wiki/Deployment-Guide)
-# Hauptklassen / -interfaces
-- [SocialMediaSteganography]()
-  - [SocialMediaSteganographyImpl](https://github.com/enricoDec/ProjektStudiumSteganography/wiki/Usage-Guide)
-- [Steganography]()
-- [SocialMedia]()
-
-# Implementationen von Steganography
+# Usage Guide
+  - [Hauptinterface](https://github.com/enricoDec/ProjektStudiumSteganography/wiki/Usage-Guide)
+## Usage Guide Steganography
 - [ImageSteg](https://github.com/enricoDec/ProjektStudiumSteganography/wiki/ImageSteg) zur Verschlüsselung in Bildern
 - [AnimatedGif](https://github.com/enricoDec/ProjektStudiumSteganography/wiki/Animated-GIF) zur Verschlüsselung in animierten GIFs
 - [VideoSteg]() zur Verschlüsselung in Videos
 - [MP3Steganography](https://github.com/enricoDec/ProjektStudiumSteganography/wiki/MP3Steganography) zur Verschlüsselung in MP3s
 
-# Subklassen von SocialMedia
+## Usage Guide SocialMedia
 - [Tumblr]()
 # Erweiterung
 - [AVI](https://github.com/enricoDec/ProjektStudiumSteganography/wiki/Erweiterung)
