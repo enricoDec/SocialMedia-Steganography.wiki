@@ -1,22 +1,8 @@
 (Alles was mit "//" steht sind Kommentare
 1. [Allgemein](#allgemein)
-   1. [Einleitung](#einleitung)
-   2. [Umfang](#umfang)
 2. [Depedencys](#dependencies)
 2. [Installation](#installation)
-3. [Nutzung](#nutzung) //Hier könnten Informationen zu nicht umsetzbaren Funktionen sein
-   1. [Main](#main)
-   2. [Datenformate](#datenformate)
-      1. [ImageSteg](#imagesteg)
-      2. [Animated GIF](#animated-gif)
-      3. [MP3](#mp3)
-      4. [AVI](#avi-corepng)
-   3. [Api's](#apis)
-      1. [Imgur](#imgur)
-      2. [Reddit](#reddit)
-      3. [Tumblr](#tumblr)
-      4. [Twitter](#twitter)
-4. [Erweiterung](#erweiterung) //oder hier
+
 
 # Allgemein
 
@@ -29,25 +15,6 @@ Steganographie beschreibt den Vorgang, Daten in einer Datei (Bild, Video, Text e
 ### Social Media Dienste
 Um diese steganographisch bearbeiteten Dateien zugänglich zu machen, bietet es sich an, diese über soziale Netzwerke zu teilen. Die Bibliothek integriert die Möglichkeit, die steganographisch bearbeiteten Bilder unter einem bestimmten Kennwort hochzuladen und über eben dieses Kennwort die Daten auch wieder herunterzuladen. 
 
-## Umfang
-
-### Datenformate
-Die Bibliothek unterstützt die steganographische Bearbeitung von (Enkodieren und Dekodieren):
-* PNG
-* BMP
-* GIF
-* AVI
-* MP3
-
-Zusätzlich lassen sich Einstellungen zur Verschlüsselung angeben. Es ist möglich, bei der Enkodierung einen **seed** festzulegen, um eine stärkere Verschlüsselung zu ermöglichen. Dieser muss dann auch bei der Dekodierung angegeben werden.
-
-### APIs
-Über verschiedene APIs kommuniziert die Bibliothek mit sozialen Netzwerken. Diese Bibliothek unterstüzt:
-* Reddit (Nur PNG (GIF))
-* Imgur (Nur PNG, GIF)
-* Tumbler (PNG, MP3)
-
-Es ist möglich, sich das erzuegte steganographische Bild zu speichern und seperat hochzuladen, jedoch gibt es keine Garantie, dass das Bild wieder entschlüsselt werden kann. Dies unterscheidet sich von Social Media zu Social Media sehr stark. In der Sektion [Erweiterung](#erweiterung) werden einige Netzwerke genannt, für die keine Umsetzung möglich war.
 
 # Dependencies
 [FFmpeg](https://ffmpeg.org/) und FFprobe werden im Hintergrund benutzt um Videos zu dekodieren und enkodieren. Eine vor-kompiliere Version der zwei Programme ist im Projekt vorgegeben (für Windows und Linux). 
@@ -70,37 +37,11 @@ Falls eine andere Distribution oder eine neue Version von FFmpeg oder FFprobe be
             <artifactId>steganography</artifactId>
             <version>0.0.1-SNAPSHOT</version>
         </dependency>
-# Nutzung
-## Main
-// Beschreibung Nutzung des Hauptinterface
-## Datenformate
-### ImageSteg 
-//PNG, BMP Steganographie
-### Animated GIF 
-Animierte GIF lassen sich über die Klasse **AnimatedGIF** steganographisch bearbeiten.
-```java
-//Variables
-byte[] payload = "HelloWorld".toBytes() // Message to hide
-byte[] animatedGif = Files.readAllBytes(file.toPath()); //Load gif from file
 
-//Encode 
-AnimatedGif gifUtil = new AnimatedGif();
-byte[] hiddenAnimatedGIF = steganography.encode(animatedGif, payload);
+1. Herunterladen des Release ZIP-Ordners
+2. ZIP-Ordner entpacken
+3. JAR file in Projekt einbauen z.B. mit Maven
 
-// use of a seed
-int seed = 123456789;
-byte[] seededAnimatedGIF = steganography.encode(animatedGif, payload, seed)
-
------------------------------------
-
-// Decode
-byte[] payload = steganographie.decode(hiddenAnimatedGif);
-// decoding with a seed
-int seed = 123456789; // has to be the same as encoding
-byte[] seededAnimatedGIF = steganography.decode(hiddenAnimatedGif, seed)
- ```
-### MP3 
-// MP3Steganography
 ### AVI (CorePNG)
 **Config**
 ```java
@@ -153,23 +94,3 @@ FileOutputStream secretOutput = new FileOutputStream(new File("SAVE_LOCATION/PAY
 secretOutput.write(secret);
 secretOutput.close();
 ```
-// hier könnten noch Infos zu JPEG, TIFF, MP4 hinkommen
-## APIs
-### Imgur
-### Reddit
-### Tumblr
-### Twitter
-// hier könnte noch was zu Youtube, Instagramm, etc. hinkommen
-# Erweiterung
-// Erläuterung der Schnittstellen
-// Hier soll gezeigt werden wie die Bibliothek erweitert werden kann und / oder
-was nicht zmgesetzt werden konnte MP4, YouTube, JPEG etc.
-## Datenformate
-Für das hinzufügen von weiteren Datenformaten (z.B. JPEG) steht das Interface `Steganographie` zur verfügung. für dieses müssen die folgenden Methoden implementiert werden:
-```java
-   byte[] encode(byte[] carrier, byte[] payload, long seed)
-   byte[] decode(byte[] steganographicData, long seed)
-   boolean isSteganographicData(byte[] data, long seed)
-```
-## JPEG
-Eine steganographische Bearbeitung von JPEGs ist möglich, wurde aber im Rahmen des Projektes nicht umgesetzt. JPEG ist ein verlustbehaftetes Datenformat, wodurch beim encodieren des Bildes Daten verloren gehen können. Daher eignete sich das Datenformat nicht für eine byteorientierte Veränderung des decodierten Bildes.
