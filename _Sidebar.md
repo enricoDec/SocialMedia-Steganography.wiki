@@ -18,4 +18,10 @@
 # Subklassen von SocialMedia
 - [Tumblr]()
 # Erweiterung
-- [Erwiterung](https://github.com/enricoDec/ProjektStudiumSteganography/wiki/Erweiterung)
+- [AVI](https://github.com/enricoDec/ProjektStudiumSteganography/wiki/Erweiterung)
+- [TikTok]()
+- [Twitter]()
+- [Instagram]()
+- [YouTube/Dailymotion]()
+- [MP4]()
+- [JPEG]()
