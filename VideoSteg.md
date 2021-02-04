@@ -54,7 +54,10 @@ Als Erstes sollte man die hier erwähnte Einstellungen vornehmen, ist aber nicht
 ImageIO.setUseCache(false);
 videoSteg.setDebug(true);
 //Default is Single-threaded
-//When Encoding both DecodingThreads and EncodingThreads are used (Video is Decoded to Buffered Images to be than encoded with payload)
+//When Encoding both DecodingThreads and EncodingThreads are used 
+//
+***
+(Video is Decoded to Buffered Images to be than encoded with payload)
 videoSteg.setMaxDecodingThreads(MAX_NUMBER_OF_THREADS_TO_DECODE);
 videoSteg.setMaxEncodingThreads(MAX_NUMBER_OF_THREADS_TO_ENCODE);
 ```
