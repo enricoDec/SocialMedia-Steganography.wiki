@@ -1,0 +1,155 @@
+# Steganografie in MP3-Dateien
+
+## 1. Beschreibung des Algorithmus
+
+Um Nachrichten in MP3-Dateien zu verstecken steht die Klasse [MP3Steganography](https://enricodec.github.io/ProjektStudiumSteganography/steganography/audio/mp3/MP3Steganography.html) zur Verfügung.
+
+Instanziiert man die Klasse, so wird ein [AudioOverlay](https://enricodec.github.io/ProjektStudiumSteganography/steganography/audio/overlays/AudioOverlay.html) erstellt. Dieses sucht sich alle Datenbytes (also Bytes, die nur die Tonspur(en) enthalten) aus der MP3-Datei heraus und stellt diese zur Verfügung.
+Nun kann eine Nachricht in der Datei versteckt werden. Dazu wird die Nachricht in eine Bitdarstellung umgewandelt und jeweils das letzte Bit (least significant bit = **LSB**) eines Datenbytes durch ein Bit der Nachricht ausgetauscht, bis die Nachricht vollständig versteckt ist.
+
+Soll eine Nachricht aus einer MP3-Datei herausgelesen werden, so muss die [MP3Steganography](https://enricodec.github.io/ProjektStudiumSteganography/steganography/audio/mp3/MP3Steganography.html)-Klasse auf dem selben Weg (wie beim Verstecken) instanziiert werden. Das liegt daran, dass das gleiche [AudioOverlay](https://enricodec.github.io/ProjektStudiumSteganography/steganography/audio/overlays/AudioOverlay.html) verwendet werden muss. Verwendet man eine andere Art, werden die Datenbytes in einer anderen Reihenfolge zurückgegeben, weshalb die Nachricht dann nicht mehr auffindbar ist.
+Ist das Overlay erfolgreich erstellt, geht der Algorithmus beim Aufruf der Such-Methode die LSB's der MP3-Datei durch und speichert sich die Bits. Anschließend werden die gelesenen Bits in Bytes umgeformt und als Array zurückgegeben.
+
+## 2. Verwendung der Klasse *MP3Steganography*
+
+### 2.1. Konstruktor
+
+Der Konstruktor ermöglicht es, den zu nutzende Overlay festzulegen. Dazu dient die Enumeration [MP3Overlays](https://enricodec.github.io/ProjektStudiumSteganography/steganography/audio/overlays/MP3Overlays.html):
+- *MP3Overlays.SEQUENCE_OVERLAY*:
+	- Gibt die Datenbytes in der gleichen Reihenfolge zurück, wie sie auch in der MP3-Datei stehen.
+	- Wird beim Verstecken oder Suchen ein Seed angegeben, wird dieser ignoriert.
+- *MP3Overlays.SHUFFLE_OVERLAY*:
+	- Gibt die Datenbytes in einer zufälligen aber dennoch deterministischen Reihenfolge zurück.
+	- Die Reihenfolge hängt davon ab, welcher Seed bei Verstecken bzw. Suchen übergeben wird.
+
+So kann die Klasse bespielsweise instanziiert werden:
+
+```java
+Steganography steg = new MP3Steganography(MP3Overlays.SHUFFLE_OVERLAY);
+```
+
+Übergibt man kein Overlay, so wird der Standardwert *MP3Overlays.SEQUENCE_OVERLAY* genutzt.
+
+### 2.2. Methoden
+
+Bei jeder Methode kann zusätzlich ein **Seed** (ein long) als zusätzlicher Parameter angegeben werden. Dieser beeinflusst, wie genau die Nachricht in die MP3-Datei geschrieben bzw. wie aus der Datei gelesen wird. Um eine Nachricht erfolgreich auszulesen muss also das gleiche Overlay und der gleiche Seed genutzt werden (siehe [Beispiele](#Beispielcode-zur-Verwendung-von-MP3Steganography)). Wird den Methoden kein Seed übergeben, nutzt die Klasse einen Standardseed.
+
+#### 2.2.1. Verstecken
+
+Zum Verstecken von Nachrichten wird die Methode [encode()](https://enricodec.github.io/ProjektStudiumSteganography/steganography/audio/mp3/MP3Steganography.html#encode(byte%5B%5D,byte%5B%5D)) genutzt.
+
+```java
+Steganography steg = new MP3Steganography(); // Hier wird das Standardoverlay genutzt
+
+byte[] mp3WithMessage = steg.encode(carrier, payload /*, optionalSeed */);
+```
+
+Hier wird das Byte-Array, das die Nachricht enthält (*payload*), in dem Byte-Array, welches die MP3-Datei enthält (*carrier*), versteckt. Wie genau die Nachricht versteckt wird, ist zum einen abhängig vom Overlay, dass dem Konstruktor übergeben wurde und zum anderen, welcher Seed verwendet wird.
+Anschließend wird die MP3-Datei mit der versteckten Nachricht als Bytearray zurückgegeben.
+
+### 2.2.2. Suchen
+
+Beim Suchen von Nachrichten in MP3-Dateien wird [decode()](https://enricodec.github.io/ProjektStudiumSteganography/steganography/audio/mp3/MP3Steganography.html#decode(byte[])) genutzt.
+
+```java
+Steganography steg = new MP3Steganography(MP3Overlays.SEQUENCE_OVERLAY);
+
+byte[] message = steg.decode(mp3WithMessage, /* optionalSeed */);
+```
+
+Die Methode nimmt ein Byte-Array entgegen, welches eine MP3-Datei mit einer versteckten Nachricht enthält und probiert die Nachricht herauszulesen. Wie genau die Nachricht gelesen wird, ist wieder vom Overlay und vom Seed abhängig. Damit die Nachricht erfolgreich gelesen werden kann, müssen das gleiche Overlay und der gleiche Seed verwendet werden.
+
+### 2.2.3. Überprüfung auf versteckte Nachrichten
+
+Weiterhin stellt sie Klasse eine Methode zum Überprüfen auf versteckte Nachrichten zur Verfügung: [isSteganographicData()](https://enricodec.github.io/ProjektStudiumSteganography/steganography/audio/mp3/MP3Steganography.html#isSteganographicData(byte%5B%5D)). 
+
+```java
+Steganography steg = new MP3Steganography(MP3Overlays.SHUFFLE_OVERLAY);
+
+boolean hasMessage = steg.isSteganographicData(mp3WithMessage /*, optionalSeed */);
+```
+
+Bei dieser Methode wird nicht die Nachricht zurückgegeben, sondern ein Boolean. Dieser ist auf wahr gesetzt, wenn das Byte-Array eine MP3-Datei mit versteckter Nachricht enthält (*mp3WithMessage*). Auch bei dieser Methode muss das entsprechende Overlay und der entsprechende Seed genutzt werden, andernfalls wird die Nachricht nicht erkannt und *false* zurückgegeben.
+
+Die Methode `isSteganographicData` bietet im Vergleich zur Methode `decode()` nur ein geringes Ressourcenersparnis, da trotzdem zuerst alle Datenbytes im Byte-Array gesucht werden müssen, bevor getestet werden kann, ob eine Nachricht versteckt ist.
+Wenn also nur wenige MP3-Dateien überprüft werden sollen, ist es performanter, direkt die Methode `decode()` zu nutzen und die entsprechenden Exceptions abzufangen. Erst, wenn viele Dateien ohne Nachricht überprüft werden, lohnt es sich die Methode `isSteganographicData()` zu nutzen.
+
+## 3. Beispielcode zur Verwendung von *MP3Steganography*
+
+### 3.1. Nutzung der Standardwerte
+
+```java
+// Variablen
+byte[] mp3Bytes = Files.readAllBytes(new File("path/to/file.mp3").toPath());
+byte[] messageBytes = "SecretMessage".getBytes(StandardCharsets.UTF_8);
+
+// Erstellung des Objekts durch den Standardkonstruktor
+Steganography mp3Steg = new MP3Steganography();  // im weiteren Verlauf wird das SEQUENCE_OVERLAY genutzt
+
+// Verstecken der Nachricht
+byte[] carrierWithPayload = mp3Steg.encode(mp3Bytes, messageBytes);  // es wird der Standardseed genutzt
+
+// Lesen der Nachricht
+byte[] messageFromCarrier = mp3Steg.decode(carrierWithPayload);  // es wird der Standardseed genutzt
+
+String message = new String(messageFromCarrier, StandardCharsets.UTF_8);  // enthält die ursprüngliche Nachricht "SecretMessage"
+```
+
+### 3.2. Beispiel mit benutzerdefiniertem Overlay und Seed
+
+```java
+// Variablen
+byte[] carrier = Files.readAllBytes(new File("path/to/file.mp3").toPath());
+byte[] payload = "SecretMessage".getBytes(StandardCharsets.UTF_8);
+long seed = 1234L;
+
+// Erstellung des Objekts mit einem Shuffle-Overlay
+Steganography steg = new MP3Steganography(MP3Overlays.SHUFFLE_OVERLAY);
+
+// Verstecken der Nachricht mit benutzerdefiniertem Seed
+byte[] carrierWithPayload = steg.encode(carrier, payload, seed);
+
+// Lesen der Nachricht mit dem Seed
+byte[] messageFromCarrier = steg.decode(carrierWithPayload, seed);
+
+String message = new String(messageFromCarrier, StandardCharsets.UTF_8);  // enthält die ursprüngliche Nachricht "SecretMessage"
+```
+
+### 3.3. Beispiel mit Speicherung und Prüfung auf enthaltene Nachricht
+
+**Sender versteckt eine Nachricht in einer MP3-Datei:**
+```java
+// Variablen
+byte[] carrier = Files.readAllBytes(new File("path/to/file.mp3").toPath());
+byte[] payload = "SecretMessage".getBytes(StandardCharsets.UTF_8);
+long seed = 987654L;
+
+// Erstellung des Objekts mit einem Shuffle-Overlay
+Steganography steg = new MP3Steganography(MP3Overlays.SHUFFLE_OVERLAY);
+
+// Verstecken der Nachricht mit benutzerdefiniertem Seed
+byte[] carrierWithPayload = steg.encode(carrier, payload, seed);
+
+// Speichern der modifizierten MP3-Datei
+Files.write(new File("path/to/fileWithMessage.mp3").toPath(), carrierWithPayload);
+```
+
+Nun kann die erstellte Datei dem Empfänger (einschließlich des Seeds und der Information über das genutzte Overlay) übermittelt werden.
+
+**Empfänger möchte die Nachricht lesen:**
+```java
+// Variablen
+byte[] carrierWithPossibleMessage = Files.readAllBytes(new File("path/to/fileWithMessage.mp3").toPath());
+long seedFromSender = 987654L;
+
+// Erstellung des Objekts mit dem gleichen Overlay
+Steganography mp3Steg = new MP3Steganography(MP3Overlays.SHUFFLE_OVERLAY);
+
+// Lesen der Nachricht, sofern in der Datei eine Nachricht enthalten ist
+if (mp3Steg.isSteganographicData(carrierWithPossibleMessage, seedFromSender)) {
+	byte[] messageFromCarrier = mp3Steg.decode(carrierWithPossibleMessage, seedFromSender);
+
+	// Umwandeln des byte[] in einen String
+	String message = new String(messageFromCarrier, StandardCharsets.UTF_8);  // enthält die ursprüngliche Nachricht "SecretMessage"
+}
+```
