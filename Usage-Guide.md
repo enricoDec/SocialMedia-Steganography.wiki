@@ -19,8 +19,10 @@ Zusätzlich lassen sich Einstellungen zur Verschlüsselung angeben. Es ist mögl
 Es ist möglich, sich das erzuegte steganographische Bild zu speichern und seperat hochzuladen, jedoch gibt es keine Garantie, dass das Bild wieder entschlüsselt werden kann. Dies unterscheidet sich von Social Media zu Social Media sehr stark. In der Sektion [Erweiterung](#erweiterung) werden einige Netzwerke genannt, für die keine Umsetzung möglich war.
 
 ## Nutzung
-Das Interface SocialMediaSteganographie stellt einen einfachen Schnittpunkt mit dem Nutzer dar. Für genauere Einstellungen und erläuterungen zu den Unterklassen können die entsprechenden Wiki Seiten aufgerufen werden.
+Das Interface SocialMediaSteganographie stellt einen einfachen Schnittpunkt mit dem Nutzer dar. Für genauere Einstellungen und Erläuterungen zu den Unterklassen können die entsprechenden Wiki Seiten aufgerufen werden.
 
+### Enkodieren und hochladen
+Ein File kann direkt über das Interface enkodiert und auf einen Social Media hochgeladen werden. Alternativ lassen sich diese Schritte auch einzeln aufrufen.
 ```java
     SocialMediaSteganography exampleSteganography; // Main Interface implementation
     String loadFilePath = "example/picture.png"; // Path to File that should be altert
@@ -41,7 +43,9 @@ Das Interface SocialMediaSteganographie stellt einen einfachen Schnittpunkt mit 
     Long seed = 475635375L; // the same seed needs to be used for encoding and decoding
     steganography.setSeed(seed);
     steganography.encodeAndPost(apiNames,keyword,testBytes,payload,mediaType);
-
+```
+### Speichern der Enkodierten Mediums in Datei
+```java
     // Download the encoded Media Type to a given Path
     String savePath = "example/save.png";
     steganography.saveEncodePicture(loadFilePath,mediaType,payload,savePath);
@@ -51,7 +55,9 @@ Das Interface SocialMediaSteganographie stellt einen einfachen Schnittpunkt mit 
     // get the encoded Media Type as a byte[]
     byte[] steganographicCarrier = steganography.encodeCarrier(testBytes,payload,mediaType);
 ```
-Für das Herunterladen von Bildern kann man einen SocialMedia service "abonnieren". Die Methode gibt die entsprechende Social Media Klasse zurück. Für genauere Informationen siehe das Javadoc oder die Ausführungen im Wiki.
+### Herunterladen und Abonnieren
+Für das Herunterladen von Bildern kann man einen SocialMedia service "abonnieren". Die Methode gibt die entsprechende Social Media Klasse zurück.
+Für die unterstützte Implementation von Tumlr ist dies im Moment nicht möglich. Alternativ kann auch direkt heruntergeladen werden. Anschließend wird das heruntergeladen Medium dekodiert. Für genauere Informationen siehe das [Javadoc]() oder die Ausführungen im Wiki.
 ```java
         /* If you want to download Dtata from social Media you can subscribe to a
            Social Media and get the respective Class */
