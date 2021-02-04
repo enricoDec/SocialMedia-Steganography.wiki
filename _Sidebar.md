@@ -1,6 +1,8 @@
 # ReadMe
 - [ReadMe]()
 
+# Deployment
+- [Deployment Guide](https://github.com/enricoDec/ProjektStudiumSteganography/wiki/Deployment-Guide)
 # Hauptklassen / -interfaces
 - [SocialMediaSteganography]()
   - [SocialMediaSteganographyImpl](https://github.com/enricoDec/ProjektStudiumSteganography/wiki/Usage-Guide)
