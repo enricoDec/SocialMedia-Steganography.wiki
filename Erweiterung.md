@@ -8,3 +8,4 @@ Es wurde aber entkoppelt implementiert, damit man in der Zukunft selbst ein Enco
 Dafür muss man die zwei Interfaces [IDecoder](https://enricodec.github.io/ProjektStudiumSteganography/steganography/video/encoders/IDecoder.html) und [IEncoder](https://enricodec.github.io/ProjektStudiumSteganography/steganography/video/encoders/IEncoder.html) implementieren und die Klasse [VideoSteg](https://enricodec.github.io/ProjektStudiumSteganography/steganography/video/VideoSteg.html) anpassen.
 
 ## Twitter
+Für die Twitter API wurde die Bibliothek Twitter4J benutzt. Das Authentifizieren wurde mit OAuth ermöglicht. Dadurch konnten Bildformate wie JPEG auf Twitter gepostet werden, jedoch war JPEG für das steganographische Verschlüsseln nicht kompatibel. Andere Formate wie PNG wurden von Twitter so stark komprimiert, dass die RGB-Werte der Bilder sich verändert haben und das Bild nicht mehr zu erkennen war. Der Grund für die starke Komprimierung war nicht auffindbar. 
