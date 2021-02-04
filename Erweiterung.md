@@ -7,4 +7,4 @@ Ffmpeg ist eine Konsolenanwendung die intern benuzt wird, dieses wird durch ein 
 Es wurde aber entkoppelt implementiert, damit man in der Zukunft selbst ein enkoder und decoder implementieren kann.
 Dafür muss man die zwei Interfaces [IDecoder](https://enricodec.github.io/ProjektStudiumSteganography/steganography/video/encoders/IDecoder.html) und [IEncoder](https://enricodec.github.io/ProjektStudiumSteganography/steganography/video/encoders/IEncoder.html) implementieren und die classe [VideoSteg](https://enricodec.github.io/ProjektStudiumSteganography/steganography/video/VideoSteg.html) anpassen.
 
-##Twitter
+## Twitter
