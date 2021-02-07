@@ -106,7 +106,7 @@ Daraus entstehen zwei Vorteile:
 # Erweiterungen
 
 ### Ausschluss von Pixeln in (großen) Farbflächen
-Eine mögliche Erweiterung dieses Moduls wäre der Ausschluss von Pixeln (größerer) gleichfarbiger Flächen. Hierfür müsste ein [Overlay](https://enricodec.github.io/ProjektStudiumSteganography/steganography/image/overlays/package-summary.html) erschaffen werden, dass solche Flächen erkennt und Pixel daraus nicht anbietet. Der jeweilige [Algorithmus](#Verwendete_Algorithmen) kann dabei unverändert bleiben.
+Eine mögliche Erweiterung dieses Moduls wäre der Ausschluss von Pixeln (größerer) gleichfarbiger Flächen. Hierfür müsste ein [Overlay](https://enricodec.github.io/ProjektStudiumSteganography/steganography/image/overlays/package-summary.html) erschaffen werden, dass solche Flächen erkennt und Pixel daraus nicht anbietet. Der jeweilige [Algorithmus](#Verwendete-Algorithmen) kann dabei unverändert bleiben.
 
 Nachteile:
 - Da weniger Pixel genutzt werden, sinkt die Kapazität des Bildes
