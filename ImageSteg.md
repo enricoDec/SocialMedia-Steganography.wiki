@@ -12,17 +12,22 @@ GIF                 |8 Bit (indexed) | ColorCouples
 Andere Formate werden nicht unterstützt. BMP mit transparenten Pixeln werden nicht unterstützt (siehe [Erklärungen](#Erklärungen)).
 
 ## Verwendete Algorithmen
-Die verwendeten Algorithmen wurden im Rahmen dieses Projektes entwickelt. Ihre Funktionsweise wird hier [(RandomLSB)](https://github.com/enricoDec/ProjektStudiumSteganography/wiki/RandomLSB-base-logic) und hier [(ColorCouples)](https://github.com/enricoDec/ProjektStudiumSteganography/wiki/Animated-GIF#color-couple-algorithmus) erklärt. Ihre Implementation kann hier [(BuffImgEncoder)](https://enricodec.github.io/ProjektStudiumSteganography/steganography/image/encoders/BuffImgEncoder.html) eingesehen werden.
+Die verwendeten Algorithmen wurden im Rahmen dieses Projektes entwickelt. Die Erklärungen zu ihrer Funktionsweise und die Implementationen finden sich unter den folgenden Links:
+
+Funktionsweise                                                                                   | Implementation
+-------------------------------------------------------------------------------------------------|----------------
+[RandomLSB](https://github.com/enricoDec/ProjektStudiumSteganography/wiki/RandomLSB-base-logic)|[PixelBit](https://enricodec.github.io/ProjektStudiumSteganography/steganography/image/encoders/PixelBit.html)
+[ColorCouples](https://github.com/enricoDec/ProjektStudiumSteganography/wiki/Animated-GIF#color-couple-algorithmus)|[PixelIndex](https://enricodec.github.io/ProjektStudiumSteganography/steganography/image/encoders/PixelIndex.html)
 
 ## Verwendung des Seeds
-Die Methoden `decode(...)` und `encode(...)` können jeweils mit oder ohne Übergabe eines Seeds verwendet werden. Der Seed beeinflusst die pseudorandomisierte Auswahl der für die Verschlüsselung verwendeten Pixel(siehe [Erklärungen](#Erklärungen)). Sein Wert (oder seine Nicht-Verwendung) muss also bei En- und Dekodierung übereinstimmen und kann daher als eine Art Passwort gesehen werden. Wird kein Seed explizit angegeben, verwendet ImageSteg stattdessen einen (festen) Standard-Seed.
+Die Methoden `decode(...)` und `encode(...)` können jeweils mit oder ohne Übergabe eines Seeds verwendet werden. Der Seed beeinflusst die pseudorandomisierte Auswahl der für die Verschlüsselung verwendeten Pixel (siehe [Erklärungen](#Erklärungen)). Sein Wert (oder seine Nicht-Verwendung) muss also bei En- und Dekodierung übereinstimmen und kann daher als eine Art Passwort gesehen werden. Wird kein Seed explizit angegeben, verwendet ImageSteg stattdessen einen (festen) Standard-Seed.
 
 ## Konstruktor
 Bei Erstellung eines Objektes der Klasse ImageSteg können dem Konstruktor zwei Optionen (Boolean) übergeben werden, deren Bedeutung nachfolgend erklärt wird. Die Nutzung des default-Konstruktors `ImageSteg()` entspricht `ImageSteg(useDefaultHeader = true, useTransparent = false)`.
 
 ### boolean useDefaultHeader
 >**kurz:**
->- 	`true`: der versteckten Nachricht wird ein (nicht zusätzlich verschlüsselter) Header hinzugefügt, die Methoden `decode(...)` und isSteganographicData(...)` können bei der Entschlüsselung verwendet werden
+>- 	`true`: der versteckten Nachricht wird ein (nicht zusätzlich verschlüsselter) Header hinzugefügt, die Methoden `decode(...)` und `isSteganographicData(...)` können bei der Entschlüsselung verwendet werden
 >- 	`false`: die Nachricht wird unverändert verschlüsselt, bei der Dekodierung muss `decodeRaw(...)` verwendet werden. `isSteganographicData(...)` gibt immer `false` zurück.
 
 Die versteckte Nachricht kann zusätzlich mit einem Header versehen werden, der die Identifikation dieses Projekts und die Länge der versteckten Nachricht beinhaltet. Um die Methoden `decode(...)` und `isSteganographicData(...)` bei der Dekodierung nutzen zu können, muss diese Option auf `true` gesetzt werden.
@@ -37,15 +42,13 @@ Um dies zu vermeiden, kann auf den Header verzichtet werden. Zur Dekodierung mus
 >- `true`: vollständig transparente Pixel werden zur Verschlüsselung benutzt
 >- `false`: vollständig transparente Pixel werden **nicht** zur Verschlüsselung benutzt
 
-Die o.g. Formate können vollständig durchsichtige (transparente) Pixel enthalten. Sollten auch in diesen Informationen verschlüsselt werden, wird die Kapazität des Bildes zur Aufnahme von Informationen zwar erhöht, die Verschlüsselung an sich ist dadurch jedoch auffälliger. Diese Option betrifft nur PNG. Bei einem GIF wird sie ignoriert, da sich nachfolgende Frames in animierten GIFs auf die Transparenz ihrer Vorgänger verlassen. BMP mit transparenten Pixeln werden nicht unterstützt(siehe [Erklärungen](#Erklärungen)).
+Die o.g. Formate können vollständig durchsichtige (transparente) Pixel enthalten. Sollten auch in diesen Informationen verschlüsselt werden, wird die Kapazität des Bildes zur Aufnahme von Informationen zwar erhöht, die Verschlüsselung an sich ist dadurch jedoch auffälliger. Diese Option betrifft nur PNG. Bei einem GIF wird sie ignoriert, da sich nachfolgende Frames in animierten GIFs auf die Transparenz ihrer Vorgänger verlassen. BMP mit transparenten Pixeln werden nicht unterstützt (siehe [Erklärungen](#Erklärungen)).
 
-Diese Option verändert die Auswahl der durch den Seed bestimmten Pixel. Ihr Wert muss bei En- und Dekodierung also überein stimmen. Die Verwendung teilweise transparenter Pixel wird nicht beeinflusst.
+Diese Option verändert die Auswahl der durch den Seed bestimmten Pixel. Ihr Wert muss bei En- und Dekodierung also übereinstimmen. Die Verwendung teilweise transparenter Pixel wird nicht beeinflusst.
 
 ## Code-Beispiele ImageSteg
+### Nutzung des Default Konstruktors (mit Default Header, ohne Nutzung vollständig transparenter Pixel)
 ```java
-// Default Constructor
-/////////////////////////////////////////////////////
-
 // Variables
 // -------------------------------------------------
 byte[] message2Hide = "Hello World".getBytes();
@@ -63,11 +66,8 @@ byte[] steganographicImage = steganography.encode(imageFileAsByteArray, message2
 byte[] hiddenMessage = steganography.decode(steganographicImage);
 // or byte[] hiddenMessage = steganography.decode(steganographicImage, seed); // if a custom seed was used
  ```
- 
+### Nutzung ohne Default Header (aber mit transparenten Pixeln)
  ```java
-// No Header; Use transparent pixels
-/////////////////////////////////////////////////////
-
 // Variables
 // -------------------------------------------------
 byte[] message2Hide = "Hello World".getBytes();
@@ -106,7 +106,13 @@ Daraus entstehen zwei Vorteile:
 # Erweiterungen
 
 ### Ausschluss von Pixeln in (großen) Farbflächen
-- Nur am Rand von (großen) Flächen
-	- Weniger Kapazität, aber schwerer auffindbar
-	- Prozess der Flächenidentifikation aufwändig
-	- Die Option würde das Interface oder der Konstruktor verkomplizieren
+Eine mögliche Erweiterung dieses Moduls wäre der Ausschluss von Pixeln (größerer) gleichfarbiger Flächen. Hierfür müsste ein [Overlay](https://enricodec.github.io/ProjektStudiumSteganography/steganography/image/overlays/package-summary.html) erschaffen werden, dass solche Flächen erkennt und Pixel daraus nicht anbietet. Der jeweilige [Algorithmus](#Verwendete_Algorithmen) kann dabei unverändert bleiben.
+
+Nachteile:
+- Da weniger Pixel genutzt werden, sinkt die Kapazität des Bildes
+- Der Prozess der Flächenidentifikation ist relativ aufwändig
+- Die zusätzliche Option würde das Interface oder den Konstruktor verkomplizieren
+
+Vorteil:
+Die steganographrische Bearbeitung wäre deutlich unauffälliger. Ohne diese Erweiterung können bestimmte steganalytische Verfahren dafür sorgen, dass einzelne Pixel erkannt werden können, die eine leicht andere Farbe haben als ihre direkten Nachbarn. Dadurch ist man zwar noch weit von der Entschlüsselung der versteckten Nachricht entfernt, ihre Anwesenheit würde jedoch bestätigt.
+Sollten solche Farbunterschiede jedoch nur in Randbereichen von Flächen auftreten, in denen ein gewisser Farbverlauf ohnehin zu erwarten ist, wird es bedeutend schwerer, dies zu ermitteln.
