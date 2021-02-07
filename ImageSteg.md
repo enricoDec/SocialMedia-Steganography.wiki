@@ -1,4 +1,4 @@
-[Diese Klasse](LINK JavaDoc ImageSteg) (nebst Unterklassen) dient zur steganographischen Verschlüsselung von Nachrichten in verlustfreien Bildformaten (PNG, BMP, GIF). Nachrichten werden bei der Enkodierung als Bytearray überreicht und bei der Dekodierung als solches zurückgegeben, ihr Inhalt spielt keine Rolle.
+[Diese Klasse](https://enricodec.github.io/ProjektStudiumSteganography/steganography/image/ImageSteg.html) (nebst Unterklassen) dient zur steganographischen Verschlüsselung von Nachrichten in verlustfreien Bildformaten (PNG, BMP, GIF). Nachrichten werden bei der Enkodierung als Bytearray überreicht und bei der Dekodierung als solches zurückgegeben, ihr Inhalt spielt keine Rolle.
 
 ## Unterstützte Formate
 Die Klasse erkennt das Format des überreichten Bildes und gibt das Bild nach erfolgter Bearbeitung im selben Format als Bytearray zurück. Je nach Format wird aus zwei unterschiedlichen Algorithmen zur Verschlüsselung gewählt:
@@ -9,21 +9,21 @@ PNG                 |24 - 32 Bit     | RandomLSB
 BMP (intransparent) |24 - 32 Bit     | RandomLSB
 GIF                 |8 Bit (indexed) | ColorCouples
 
-Andere Formate werden nicht unterstützt. BMP mit transparenten Pixeln werden nicht unterstützt (siehe [Erklärungen LINK](#erklaerungen)).
+Andere Formate werden nicht unterstützt. BMP mit transparenten Pixeln werden nicht unterstützt (siehe [Erklärungen LINK](#Erklärungen)).
 
 ## Verwendete Algorithmen
-Die verwendeten Algorithmen wurden im Rahmen dieses Projektes entwickelt. Ihre Funktionsweise wird hier [(RandomLSB)](https://github.com/enricoDec/ProjektStudiumSteganography/wiki/RandomLSB-base-logic) und hier [(ColorCouples)](https://github.com/enricoDec/ProjektStudiumSteganography/wiki/Animated-GIF#color-couple-algorithmus) erklärt. Ihre Implementation kann hier [(BuffImgEncoder)](BuffImgEncoder) eingesehen werden.
+Die verwendeten Algorithmen wurden im Rahmen dieses Projektes entwickelt. Ihre Funktionsweise wird hier [(RandomLSB)](https://github.com/enricoDec/ProjektStudiumSteganography/wiki/RandomLSB-base-logic) und hier [(ColorCouples)](https://github.com/enricoDec/ProjektStudiumSteganography/wiki/Animated-GIF#color-couple-algorithmus) erklärt. Ihre Implementation kann hier [(BuffImgEncoder)](https://enricodec.github.io/ProjektStudiumSteganography/steganography/image/encoders/BuffImgEncoder.html) eingesehen werden.
 
 ## Verwendung des Seeds
-Die Methoden `decode(...)` und `encode(...)` können jeweils mit oder ohne Übergabe eines Seeds verwendet werden. Der Seed beeinflusst die pseudorandomisierte Auswahl der für die Verschlüsselung verwendeten Pixel(siehe [Erklärungen LINK](#erklaerungen)). Sein Wert (oder seine Nicht-Verwendung) muss also bei En- und Dekodierung übereinstimmen und kann daher als eine Art Passwort gesehen werden. Wird kein Seed explizit angegeben, verwendet ImageSteg stattdessen einen (festen) Standard-Seed.
+Die Methoden `decode(...)` und `encode(...)` können jeweils mit oder ohne Übergabe eines Seeds verwendet werden. Der Seed beeinflusst die pseudorandomisierte Auswahl der für die Verschlüsselung verwendeten Pixel(siehe [Erklärungen LINK](#Erklärungen)). Sein Wert (oder seine Nicht-Verwendung) muss also bei En- und Dekodierung übereinstimmen und kann daher als eine Art Passwort gesehen werden. Wird kein Seed explizit angegeben, verwendet ImageSteg stattdessen einen (festen) Standard-Seed.
 
 ## Konstruktor
 Bei Erstellung eines Objektes der Klasse ImageSteg können dem Konstruktor zwei Optionen (Boolean) übergeben werden, deren Bedeutung nachfolgend erklärt wird. Die Nutzung des default-Konstruktors `ImageSteg()` entspricht `ImageSteg(useDefaultHeader = true, useTransparent = false)`.
 
 ### boolean useDefaultHeader
 >**kurz:**
->- 	`true`: der versteckten Nachricht wird ein (nicht zusätzlich verschlüsselter) Header 			hinzugefügt, die Methoden `decode(...)` und `isSteganographicData(...)` können bei der 			Entschlüsselung verwendet werden
->- 	`false`: die Nachricht wird unverändert verschlüsselt, bei der Dekodierung muss 				`decodeRaw(...)` verwendet werden. `isSteganographicData(...)` gibt immer `false` zurück.
+>- 	`true`: der versteckten Nachricht wird ein (nicht zusätzlich verschlüsselter) Header hinzugefügt, die Methoden `decode(...)` und isSteganographicData(...)` können bei der Entschlüsselung verwendet werden
+>- 	`false`: die Nachricht wird unverändert verschlüsselt, bei der Dekodierung muss `decodeRaw(...)` verwendet werden. `isSteganographicData(...)` gibt immer `false` zurück.
 
 Die versteckte Nachricht kann zusätzlich mit einem Header versehen werden, der die Identifikation dieses Projekts und die Länge der versteckten Nachricht beinhaltet. Um die Methoden `decode(...)` und `isSteganographicData(...)` bei der Dekodierung nutzen zu können, muss diese Option auf `true` gesetzt werden.
 
@@ -34,10 +34,10 @@ Um dies zu vermeiden, kann auf den Header verzichtet werden. Zur Dekodierung mus
 ### boolean useTransparent:
 >**kurz:**
 >- betrifft nur PNG
->- 	`true`: vollständig transparente Pixel werden zur Verschlüsselung benutzt
->- 	`false`: vollständig transparente Pixel werden **nicht** zur Verschlüsselung benutzt
+>- `true`: vollständig transparente Pixel werden zur Verschlüsselung benutzt
+>- `false`: vollständig transparente Pixel werden **nicht** zur Verschlüsselung benutzt
 
-Die o.g. Formate können vollständig durchsichtige (transparente) Pixel enthalten. Sollten auch in diesen Informationen verschlüsselt werden, wird die Kapazität des Bildes zur Aufnahme von Informationen zwar erhöht, die Verschlüsselung an sich ist dadurch jedoch auffälliger. Diese Option betrifft nur PNG. Bei einem GIF wird sie ignoriert, da sich nachfolgende Frames in animierten GIFs auf die Transparenz ihrer Vorgänger verlassen. BMP mit transparenten Pixeln werden nicht unterstützt(siehe [Erklärungen LINK](#erklaerungen)).
+Die o.g. Formate können vollständig durchsichtige (transparente) Pixel enthalten. Sollten auch in diesen Informationen verschlüsselt werden, wird die Kapazität des Bildes zur Aufnahme von Informationen zwar erhöht, die Verschlüsselung an sich ist dadurch jedoch auffälliger. Diese Option betrifft nur PNG. Bei einem GIF wird sie ignoriert, da sich nachfolgende Frames in animierten GIFs auf die Transparenz ihrer Vorgänger verlassen. BMP mit transparenten Pixeln werden nicht unterstützt(siehe [Erklärungen LINK](#Erklärungen)).
 
 Diese Option verändert die Auswahl der durch den Seed bestimmten Pixel. Ihr Wert muss bei En- und Dekodierung also überein stimmen. Die Verwendung teilweise transparenter Pixel wird nicht beeinflusst.
 
@@ -95,13 +95,13 @@ In diesem Projekt wird die native Java-Klasse "java.awt.image.BufferedImage" (Bu
 Während nativ vorhandene Reader ein BMP mit transparenten Pixeln zwar einlesen können, existiert kein nativer Writer, der aus einem BufferedImage ein BMP mit transparenten Pixeln schreiben könnte. Daher werden diese nicht unterstützt.
 
 ### Auswahl der Pixel
-Die Auswahl der Pixel geschieht separat von ihrer Enkodierung über sog. [Overlays](Link PixelCoordinateOverlay). Diese lösen die Pixel aus ihren x-y-Koordinaten und repräsentieren sie als sequenzielle Folge, ähnlich einem Iterator. Diese Struktur ermöglicht die unkomplizierte [Erweiterung](#erweiterung) oder Veränderung der Pixelreihenfolge und -auswahl, ohne dass der enkodierende Algorithmus verändert werden muss.
+Die Auswahl der Pixel geschieht separat von ihrer Enkodierung über sog. [Overlays](https://enricodec.github.io/ProjektStudiumSteganography/steganography/image/overlays/package-summary.html). Diese lösen die Pixel aus ihren x-y-Koordinaten und repräsentieren sie als sequenzielle Folge, ähnlich einem Iterator. Diese Struktur ermöglicht die unkomplizierte [Erweiterung](#Erweiterungen) oder Veränderung der Pixelreihenfolge und -auswahl, ohne dass der enkodierende Algorithmus verändert werden muss.
 
 Da eine Verschlüsselung in Pixeln mit sequenzieller Reihenfolge (z.B. zeilenweise von oben nach unten) das Auffinden einer versteckten Nachricht relativ einfach machen würde, werden die Pixel unter Verwendung eines Seeds pseudorandomisiert ausgewählt. Dies sorgt für eine recht gleichmäßige Verteilung veränderter Pixel im Bild.
 
 Daraus entstehen zwei Vorteile:
-- 	Da ein Pixel jeweils nur ein Bit repräsentiert und Inhalt sowie Format der Nachricht 			unbekannt sind, ist es beinahe unmöglich, die korrekte Reihenfolge ohne Kenntnis des Seeds 		zu bestimmen
-- 	Statt an einer bestimmten Stelle im Bild viele Pixelveränderungen vorzunehmen, werden diese 	über das gesamte Bild verteilt. Dadurch wird es deutlich schwieriger, überhaupt zu erkennen, 	 dass in dem vorliegenden Bild eine Nachricht versteckt ist
+- 	Da ein Pixel jeweils nur ein Bit repräsentiert und Inhalt sowie Format der Nachricht unbekannt sind, ist es beinahe unmöglich, die korrekte Reihenfolge ohne Kenntnis des Seeds zu bestimmen
+- 	Statt an einer bestimmten Stelle im Bild viele Pixelveränderungen vorzunehmen, werden diese über das gesamte Bild verteilt. Dadurch wird es deutlich schwieriger, überhaupt zu erkennen, dass in dem vorliegenden Bild eine Nachricht versteckt ist
 
 # Erweiterungen
 
