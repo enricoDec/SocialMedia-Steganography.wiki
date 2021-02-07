@@ -9,13 +9,13 @@ PNG                 |24 - 32 Bit     | RandomLSB
 BMP (intransparent) |24 - 32 Bit     | RandomLSB
 GIF                 |8 Bit (indexed) | ColorCouples
 
-Andere Formate werden nicht unterstützt. BMP mit transparenten Pixeln werden nicht unterstützt (siehe [Erklärungen LINK](#Erklärungen)).
+Andere Formate werden nicht unterstützt. BMP mit transparenten Pixeln werden nicht unterstützt (siehe [Erklärungen](#Erklärungen)).
 
 ## Verwendete Algorithmen
 Die verwendeten Algorithmen wurden im Rahmen dieses Projektes entwickelt. Ihre Funktionsweise wird hier [(RandomLSB)](https://github.com/enricoDec/ProjektStudiumSteganography/wiki/RandomLSB-base-logic) und hier [(ColorCouples)](https://github.com/enricoDec/ProjektStudiumSteganography/wiki/Animated-GIF#color-couple-algorithmus) erklärt. Ihre Implementation kann hier [(BuffImgEncoder)](https://enricodec.github.io/ProjektStudiumSteganography/steganography/image/encoders/BuffImgEncoder.html) eingesehen werden.
 
 ## Verwendung des Seeds
-Die Methoden `decode(...)` und `encode(...)` können jeweils mit oder ohne Übergabe eines Seeds verwendet werden. Der Seed beeinflusst die pseudorandomisierte Auswahl der für die Verschlüsselung verwendeten Pixel(siehe [Erklärungen LINK](#Erklärungen)). Sein Wert (oder seine Nicht-Verwendung) muss also bei En- und Dekodierung übereinstimmen und kann daher als eine Art Passwort gesehen werden. Wird kein Seed explizit angegeben, verwendet ImageSteg stattdessen einen (festen) Standard-Seed.
+Die Methoden `decode(...)` und `encode(...)` können jeweils mit oder ohne Übergabe eines Seeds verwendet werden. Der Seed beeinflusst die pseudorandomisierte Auswahl der für die Verschlüsselung verwendeten Pixel(siehe [Erklärungen](#Erklärungen)). Sein Wert (oder seine Nicht-Verwendung) muss also bei En- und Dekodierung übereinstimmen und kann daher als eine Art Passwort gesehen werden. Wird kein Seed explizit angegeben, verwendet ImageSteg stattdessen einen (festen) Standard-Seed.
 
 ## Konstruktor
 Bei Erstellung eines Objektes der Klasse ImageSteg können dem Konstruktor zwei Optionen (Boolean) übergeben werden, deren Bedeutung nachfolgend erklärt wird. Die Nutzung des default-Konstruktors `ImageSteg()` entspricht `ImageSteg(useDefaultHeader = true, useTransparent = false)`.
@@ -37,7 +37,7 @@ Um dies zu vermeiden, kann auf den Header verzichtet werden. Zur Dekodierung mus
 >- `true`: vollständig transparente Pixel werden zur Verschlüsselung benutzt
 >- `false`: vollständig transparente Pixel werden **nicht** zur Verschlüsselung benutzt
 
-Die o.g. Formate können vollständig durchsichtige (transparente) Pixel enthalten. Sollten auch in diesen Informationen verschlüsselt werden, wird die Kapazität des Bildes zur Aufnahme von Informationen zwar erhöht, die Verschlüsselung an sich ist dadurch jedoch auffälliger. Diese Option betrifft nur PNG. Bei einem GIF wird sie ignoriert, da sich nachfolgende Frames in animierten GIFs auf die Transparenz ihrer Vorgänger verlassen. BMP mit transparenten Pixeln werden nicht unterstützt(siehe [Erklärungen LINK](#Erklärungen)).
+Die o.g. Formate können vollständig durchsichtige (transparente) Pixel enthalten. Sollten auch in diesen Informationen verschlüsselt werden, wird die Kapazität des Bildes zur Aufnahme von Informationen zwar erhöht, die Verschlüsselung an sich ist dadurch jedoch auffälliger. Diese Option betrifft nur PNG. Bei einem GIF wird sie ignoriert, da sich nachfolgende Frames in animierten GIFs auf die Transparenz ihrer Vorgänger verlassen. BMP mit transparenten Pixeln werden nicht unterstützt(siehe [Erklärungen](#Erklärungen)).
 
 Diese Option verändert die Auswahl der durch den Seed bestimmten Pixel. Ihr Wert muss bei En- und Dekodierung also überein stimmen. Die Verwendung teilweise transparenter Pixel wird nicht beeinflusst.
 
