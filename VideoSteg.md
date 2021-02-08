@@ -1,16 +1,24 @@
 # Steganografie in Video-Dateien
 
 ## Beschreibung des Algorithmus
-Damit man Nachrichten in einer Video Datei verstecken kann, steht die Klasse [VideoSteg](https://enricodec.github.io/ProjektStudiumSteganography/steganography/video/VideoSteg.html) zur Verfügung.
+Damit man Nachrichten in einer Video-Datei verstecken kann, steht die Klasse [VideoSteg](https://enricodec.github.io/ProjektStudiumSteganography/steganography/video/VideoSteg.html) zur Verfügung.
 
-Els erstes wird beim de- und enkodieren ein objekt der Klasse [Video](https://enricodec.github.io/ProjektStudiumSteganography/steganography/video/Video.html) instanziert. Diese Klasse liest durch ffprobe alle notwendige informationen aus dem byte array des Video und speichert diese als attribute des Objekt Video. 
+Eine weitere wichtige Klasse ist die Klasse [Video](https://enricodec.github.io/ProjektStudiumSteganography/steganography/video/Video.html). 
+Diese Klasse liest mittels ffprobe alle notwendige Informationen aus dem byte array des zu enkodierendem oder dekodierendem Video und speichert diese als Attribute des Video Objekt. Diese Informationen werden später benutzt, um ein steganographisches Video zu erzeugen oder zu dekodieren.
 
-**Enkodieren**   
-Mittels FFmpeg wird das Video zu unterschiedliche Streams dekodiert, alle Streams außer Video und Audio streams werden ignoriert. Audio Stream wird als temporäre Datei gespeichert.
+### Enkodieren 
+Übersicht der Enkodierung:  
+![UML für Enkodierung](https://www.mediafire.com/convkey/4053/9wf0jucjly5libuzg.jpg?size_id=5)
 
-Ein so genanntes Frame consumer liest aus dem Video Stream die einzelnen Frames aus (decoding) und konvertiert diese zu BufferedImage. Die einzelne Bilder werden dann durch den "Henk-Algorithmus" enkodiert. Die enkodierten Bilder und das originale Audio stream werden dann durch den Video Encoder wieder zu einem Video enkodiert. Zum Enkodieren wird immer das CorePNG codec benutzt, also das entstandene Steganographic Video wird immer AVI als format haben.
+1. Der Carrier und Payload wird als byte array ausgelesen.
+2. Ein Objekt der Klasse Video wird erstellt, dieses beinhaltet Informationen über dem Carrier.
+3. Der [Decoder](https://enricodec.github.io/ProjektStudiumSteganography/steganography/video/encoders/VideoDecoder.html) mittels FFmpeg dekodiert der Carrier zu unterschiedliche Streams, alle Streams außer Video und Audio Stream werden ignoriert. Audio Stream wird als temporäre Datei gespeichert.
+4. Ein Frame Consumer liest aus dem Video Stream die einzelne Frames aus und konvertiert diese zu einer Liste von BufferedImages.
+5. Die einzelnen Bilder werden von der Klasse VideoSteg steganographisch enkodiert durch der Nutzung der Klasse [ImageSteg](https://github.com/enricoDec/ProjektStudiumSteganography/wiki/ImageSteg).
+6. Alle steganographisch enkodierte Bilder und das originale Audio Stream werden von der Klasse [Encoder](https://enricodec.github.io/ProjektStudiumSteganography/steganography/video/encoders/VideoEncoder.html) zu einem Video enkodiert. Zum Enkodieren wird immer das CorePNG codec benutzt, also das entstandene Steganographic Video wird immer AVI als format haben.
 
-**Dekodieren**   
+Ein mehr DETALLIERTEs Sequence Diagramm kann [hier](https://www.mediafire.com/convkey/263a/0wvcx1fqog4dk65zg.jpg?size_id=c) gesehen werden.
+### Dekodieren
 Steganographisches Video wird ausgelesen und als byte[] interpretiert und wie bei der Enkodierung dekodiert. Die einzelnen Bilder werden dann durchs „Henk-Algorithmus“ dekodiert. Alle bytes die dekodierte werden, werden zusammen gefugt.
 
 ## Unterstützte Formate
