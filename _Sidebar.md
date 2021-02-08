@@ -1,5 +1,6 @@
 # ReadMe
 - [ReadMe]()
+- [Javadoc](https://enricodec.github.io/ProjektStudiumSteganography/)
 
 # Deployment
 - [Deployment Guide](https://github.com/enricoDec/ProjektStudiumSteganography/wiki/Deployment-Guide)
@@ -14,9 +15,9 @@
 ## SocialMedia
 - [Tumblr]()
 # Erweiterung
-- [AVI](https://github.com/enricoDec/ProjektStudiumSteganography/wiki/Erweiterung)
+- [AVI](https://github.com/enricoDec/ProjektStudiumSteganography/wiki/Erweiterung#avi-corepng)
 - [TikTok]()
-- [Twitter]()
+- [Twitter](https://github.com/enricoDec/ProjektStudiumSteganography/wiki/Erweiterung#twitter)
 - [Instagram]()
 - [YouTube/Dailymotion]()
 - [MP4]()
