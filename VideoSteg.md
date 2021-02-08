@@ -20,6 +20,9 @@ Diese Klasse liest mittels ffprobe alle notwendige Informationen aus dem byte ar
 Ein mehr detailliertes Sequence Diagramm kann [hier](https://www.mediafire.com/convkey/263a/0wvcx1fqog4dk65zg.jpg?size_id=c) gesehen werden.
 
 ### Dekodieren
+Übersicht der Dekodierung:  
+![UML für Dekodierung](https://www.mediafire.com/convkey/3e35/jlzlsqgk0vwli29zg.jpg?size_id=5)
+
 Steganographisches Video wird ausgelesen und als byte[] interpretiert und wie bei der Enkodierung dekodiert. Die einzelnen Bilder werden dann durchs „Henk-Algorithmus“ dekodiert. Alle bytes die dekodierte werden, werden zusammen gefugt.
 
 ## Unterstützte Formate
