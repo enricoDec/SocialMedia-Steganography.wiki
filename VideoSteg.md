@@ -17,7 +17,8 @@ Diese Klasse liest mittels ffprobe alle notwendige Informationen aus dem byte ar
 5. Die einzelnen Bilder werden von der Klasse VideoSteg steganographisch enkodiert durch der Nutzung der Klasse [ImageSteg](https://github.com/enricoDec/ProjektStudiumSteganography/wiki/ImageSteg).
 6. Alle steganographisch enkodierte Bilder und das originale Audio Stream werden von der Klasse [Encoder](https://enricodec.github.io/ProjektStudiumSteganography/steganography/video/encoders/VideoEncoder.html) zu einem Video enkodiert. Zum Enkodieren wird immer das CorePNG codec benutzt, also das entstandene Steganographic Video wird immer AVI als format haben.
 
-Ein mehr DETALLIERTEs Sequence Diagramm kann [hier](https://www.mediafire.com/convkey/263a/0wvcx1fqog4dk65zg.jpg?size_id=c) gesehen werden.
+Ein mehr detailliertes Sequence Diagramm kann [hier](https://www.mediafire.com/convkey/263a/0wvcx1fqog4dk65zg.jpg?size_id=c) gesehen werden.
+
 ### Dekodieren
 Steganographisches Video wird ausgelesen und als byte[] interpretiert und wie bei der Enkodierung dekodiert. Die einzelnen Bilder werden dann durchs „Henk-Algorithmus“ dekodiert. Alle bytes die dekodierte werden, werden zusammen gefugt.
 
