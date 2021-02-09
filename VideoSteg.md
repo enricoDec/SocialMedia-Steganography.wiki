@@ -12,7 +12,7 @@ Diese liest mittels ffprobe alle notwendige Informationen aus dem byte array des
 2. Ein Objekt der Klasse Video wird erstellt, dieses beinhaltet Informationen über dem Carrier.
 3. Der [Decoder](https://enricodec.github.io/ProjektStudiumSteganography/steganography/video/encoders/VideoDecoder.html) mittels FFmpeg dekodiert der Carrier zu unterschiedliche Streams, alle Streams außer Video und Audio Stream werden ignoriert. Audio Stream wird als temporäre Datei gespeichert.
 4. Ein Frame Consumer liest aus dem Video Stream die einzelne Frames aus und konvertiert diese zu einer Liste von BufferedImages.
-5. Die einzelnen Bilder werden von der Klasse VideoSteg steganographisch enkodiert durch der Nutzung der Klasse [ImageSteg](https://github.com/enricoDec/ProjektStudiumSteganography/wiki/ImageSteg) und der methode [encode](https://enricodec.github.io/ProjektStudiumSteganography/steganography/video/VideoSteg.html#encode(byte%5B%5D,byte%5B%5D,long)).
+5. Die einzelnen Bilder werden von der Klasse VideoSteg steganographisch enkodiert durch der Nutzung der Klasse [ImageSteg](https://github.com/enricoDec/ProjektStudiumSteganography/wiki/ImageSteg) und der Methode [encode](https://enricodec.github.io/ProjektStudiumSteganography/steganography/video/VideoSteg.html#encode(byte%5B%5D,byte%5B%5D,long)).
 6. Alle steganographisch enkodierte Bilder und das originale Audio Stream werden von der Klasse [Encoder](https://enricodec.github.io/ProjektStudiumSteganography/steganography/video/encoders/VideoEncoder.html) zu einem Video enkodiert. Zum Enkodieren wird immer das CorePNG codec benutzt, also das entstandene Steganographic Video wird immer AVI als Format haben.
 
 Ein mehr detailliertes Sequence Diagramm kann [hier](https://github.com/enricoDec/ProjektStudiumSteganography/wiki/VideoSteg#encode) gefunden werden.
@@ -65,8 +65,8 @@ fileOutputStream.close();
 2. Ein Objekt der Klasse Video wird erstellt, dieses beinhaltet Informationen über dem Video.
 3. Der [Decoder](https://enricodec.github.io/ProjektStudiumSteganography/steganography/video/encoders/VideoDecoder.html) mittels FFmpeg dekodiert der Carrier zu unterschiedliche Streams, alle Streams außer Video werden ignoriert.
 4. Ein Frame Consumer liest aus dem Video Stream die einzelne Frames aus und konvertiert diese zu einer Liste von BufferedImages.
-5. Die einzelnen Bilder werden von der Klasse VideoSteg steganographisch dekodiert durch der Nutzung der Klasse [ImageSteg](https://github.com/enricoDec/ProjektStudiumSteganography/wiki/ImageSteg) und der methode [decode](https://enricodec.github.io/ProjektStudiumSteganography/steganography/video/VideoSteg.html#decode(byte%5B%5D)).
-6. Alle einzelne bytes die dekodiert wurden, werden in der richtige reihenfolge zusammen gefügt und als rückgabe gegeben.
+5. Die einzelnen Bilder werden von der Klasse VideoSteg steganographisch dekodiert durch der Nutzung der Klasse [ImageSteg](https://github.com/enricoDec/ProjektStudiumSteganography/wiki/ImageSteg) und der Methode [decode](https://enricodec.github.io/ProjektStudiumSteganography/steganography/video/VideoSteg.html#decode(byte%5B%5D)).
+6. Alle einzelne bytes die dekodiert wurden, werden in der richtige Reihenfolge zusammen gefügt und als Rückgabe gegeben.
 
 Ein mehr detailliertes Sequence Diagramm kann [hier](https://github.com/enricoDec/ProjektStudiumSteganography/wiki/VideoSteg#decode) gefunden werden.
 
@@ -106,10 +106,17 @@ secretOutput.close();
 # Weitere wichtige Methoden
 
 ### isSteganographicData()
+Diese Methode kann benutzt werden um zu überprüfen, ob ein Video steganographisch enkodiert wurde. Diese Methode sollte aber nicht vor der Dekodierung aufgerufen werden da es redundant ist und nur zu einer längeren Laufzeit frühen würde. Es wird bei der Dekodierung eine Exception geworfen, falls keine Daten entschlüsselt wurden.
 
 ### getVideoCapacity()
-
+Diese Methode kann sehr hilfreich sein um zu wissen wie viele Bytes maximal in einem gegeben Video enkodiert werden können.
+ 
 ### setFfmpegBin()
+[FFmpeg](https://ffmpeg.org/) und FFprobe werden im Hintergrund benutzt um Videos zu dekodieren und enkodieren. Eine vor-kompiliere Version der zwei Programme ist im Projekt vorgegeben (für Windows und Linux). 
+Falls eine andere Distribution oder eine neue Version von FFmpeg oder FFprobe benutzt sein soll, kann dieses wie folgt gemacht werden:
+
+1. FFmpeg oder FFprobe (oder beide) in einem Ordner kopieren
+2. Path zum neuen Order durch Aufruf [dieser](https://enricodec.github.io/ProjektStudiumSteganography/steganography/video/VideoSteg.html#setFfmpegBin(java.io.File)) Methode setzen.
 
 # Unterstützte Formate
 | Format | Algorithmus                  | Ausgabe |
