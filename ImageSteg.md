@@ -103,6 +103,10 @@ Daraus entstehen zwei Vorteile:
 - 	Da ein Pixel jeweils nur ein Bit repräsentiert und Inhalt sowie Format der Nachricht unbekannt sind, ist es beinahe unmöglich, die korrekte Reihenfolge ohne Kenntnis des Seeds zu bestimmen
 - 	Statt an einer bestimmten Stelle im Bild viele Pixelveränderungen vorzunehmen, werden diese über das gesamte Bild verteilt. Dadurch wird es deutlich schwieriger, überhaupt zu erkennen, dass in dem vorliegenden Bild eine Nachricht versteckt ist
 
+### Vereinfachtes Sequenzdiagramm für die Methode ImageSteg.encode(byte[] image, byte[] payload)
+[[https://github.com/enricoDec/ProjektStudiumSteganography/tree/main/src/main/resources/sequenceDiagramImageSteg.png]]
+![Sequenz Diagramm für den Aufruf der Methode ImageSteg.encode(image, payload)](src/main/resources/sequenceDiagramImageSteg.png)
+
 # Erweiterungen
 
 ### Ausschluss von Pixeln in (großen) Farbflächen
