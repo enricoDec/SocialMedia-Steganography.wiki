@@ -104,8 +104,13 @@ Daraus entstehen zwei Vorteile:
 - 	Statt an einer bestimmten Stelle im Bild viele Pixelveränderungen vorzunehmen, werden diese über das gesamte Bild verteilt. Dadurch wird es deutlich schwieriger, überhaupt zu erkennen, dass in dem vorliegenden Bild eine Nachricht versteckt ist
 
 ### Vereinfachtes Sequenzdiagramm für die Methode ImageSteg.encode(byte[] image, byte[] payload)
-[[https://github.com/enricoDec/ProjektStudiumSteganography/tree/main/src/main/resources/sequenceDiagramImageSteg.png]]
-![Sequenz Diagramm für den Aufruf der Methode ImageSteg.encode(image, payload)](src/main/resources/sequenceDiagramImageSteg.png)
+![Sequenz Diagramm für den Aufruf der Methode ImageSteg.encode(image, payload)](https://user-images.githubusercontent.com/46007883/107373197-8ae1ac80-6ae6-11eb-85b5-76874fda98f1.png)
+
+Beteiligte Interfaces / Klassen:
+- [ImageSteg](https://enricodec.github.io/ProjektStudiumSteganography/steganography/image/ImageSteg.html)
+- [ImageStegIO](https://enricodec.github.io/ProjektStudiumSteganography/steganography/util/ImageStegIO.html)
+- [PixelCoordinateOverlay](https://enricodec.github.io/ProjektStudiumSteganography/steganography/image/overlays/PixelCoordinateOverlay.html)
+- [BuffImgEncoder](https://enricodec.github.io/ProjektStudiumSteganography/steganography/image/encoders/BuffImgEncoder.html)
 
 # Erweiterungen
 
