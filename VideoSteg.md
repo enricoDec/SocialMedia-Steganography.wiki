@@ -1,12 +1,10 @@
-# Steganografie in Video-Dateien
-
-## Beschreibung des Algorithmus
+# Beschreibung des Algorithmus
 Damit man Nachrichten in einer Video-Datei verstecken kann, steht die Klasse [VideoSteg](https://enricodec.github.io/ProjektStudiumSteganography/steganography/video/VideoSteg.html) zur Verfügung.
 
-Eine weitere wichtige Klasse ist die Klasse [Video](https://enricodec.github.io/ProjektStudiumSteganography/steganography/video/Video.html). 
-Diese Klasse liest mittels ffprobe alle notwendige Informationen aus dem byte array des zu enkodierendem oder dekodierendem Video und speichert diese als Attribute des Video Objekt. Diese Informationen werden später benutzt, um ein steganographisches Video zu erzeugen oder zu dekodieren.
+Eine weitere wichtige Klasse ist die [Video](https://enricodec.github.io/ProjektStudiumSteganography/steganography/video/Video.html) Klasse. 
+Diese liest mittels ffprobe alle notwendige Informationen aus dem byte array des zu enkodierendem oder dekodierendem Video und speichert diese als Attribute des Video Objekt. Diese Informationen werden später benutzt, um ein steganographisches Video zu erzeugen oder zu dekodieren.
 
-### Enkodieren 
+## Enkodieren 
 Übersicht der Enkodierung:  
 ![UML für Enkodierung](https://www.mediafire.com/convkey/4053/9wf0jucjly5libuzg.jpg?size_id=5)
 
@@ -15,17 +13,97 @@ Diese Klasse liest mittels ffprobe alle notwendige Informationen aus dem byte ar
 3. Der [Decoder](https://enricodec.github.io/ProjektStudiumSteganography/steganography/video/encoders/VideoDecoder.html) mittels FFmpeg dekodiert der Carrier zu unterschiedliche Streams, alle Streams außer Video und Audio Stream werden ignoriert. Audio Stream wird als temporäre Datei gespeichert.
 4. Ein Frame Consumer liest aus dem Video Stream die einzelne Frames aus und konvertiert diese zu einer Liste von BufferedImages.
 5. Die einzelnen Bilder werden von der Klasse VideoSteg steganographisch enkodiert durch der Nutzung der Klasse [ImageSteg](https://github.com/enricoDec/ProjektStudiumSteganography/wiki/ImageSteg).
-6. Alle steganographisch enkodierte Bilder und das originale Audio Stream werden von der Klasse [Encoder](https://enricodec.github.io/ProjektStudiumSteganography/steganography/video/encoders/VideoEncoder.html) zu einem Video enkodiert. Zum Enkodieren wird immer das CorePNG codec benutzt, also das entstandene Steganographic Video wird immer AVI als format haben.
+6. Alle steganographisch enkodierte Bilder und das originale Audio Stream werden von der Klasse [Encoder](https://enricodec.github.io/ProjektStudiumSteganography/steganography/video/encoders/VideoEncoder.html) zu einem Video enkodiert. Zum Enkodieren wird immer das CorePNG codec benutzt, also das entstandene Steganographic Video wird immer AVI als Format haben.
 
-Ein mehr detailliertes Sequence Diagramm kann [hier](https://www.mediafire.com/convkey/263a/0wvcx1fqog4dk65zg.jpg?size_id=c) gesehen werden.
+Ein mehr detailliertes Sequence Diagramm kann [hier](https://github.com/enricoDec/ProjektStudiumSteganography/wiki/VideoSteg/_edit#encode) gefunden werden.
 
-### Dekodieren
+### Code-Beispiel Enkodierung 
+Mochte man ein Video direkt enkodieren, ohne dieses auf eine Social Media zu posten, kann dieses wie folgt gemacht werden:
+
+**Config**
+
+Als Erstes sollte man die hier erwähnte Einstellungen vornehmen, ist aber nicht erforderlich.
+```java
+//CONFIG
+ImageIO.setUseCache(false);
+videoSteg.setDebug(true);
+videoSteg.setMaxDecodingThreads(MAX_NUMBER_OF_THREADS_TO_DECODE);
+videoSteg.setMaxEncodingThreads(MAX_NUMBER_OF_THREADS_TO_ENCODE);
+```
+**Encode**  
+- *Carrier* (Video)
+- *Payload* (Geheime Nachricht)
+- *Seed* (Password) [hier](https://github.com/enricoDec/ProjektStudiumSteganography/wiki/ImageSteg#verwendung-des-seeds) deutlicher erläutert.
+```java
+//CARRIER
+File carrier = new File("PATH_TO_CARRIER");
+//PAYLOAD
+File payload = new File("PATH_TO_PAYLOAD");
+
+VideoSteg videoSteg = new VideoSteg();
+// Add Config here
+
+//ENCODE
+byte[] stegVideo;
+//Option 1: With Default Seed
+stegVideo = videoSteg.encode(Files.readAllBytes(carrier.toPath()), Files.readAllBytes(payload.toPath()));
+//Option 2: With Custom Seed
+stegVideo = videoSteg.encode(Files.readAllBytes(carrier.toPath()), Files.readAllBytes(payload.toPath()), CUSTOM_SEED_L);
+
+//Save Result to File
+FileOutputStream fileOutputStream = new FileOutputStream(new File("PATH_TO_SAVE_LOCATION/Steg-Video.avi"));
+fileOutputStream.write(stegVideo);
+fileOutputStream.close();
+```
+## Weitere wichtige Methoden
+
+###  
+
+---
+
+## Dekodieren
 Übersicht der Dekodierung:  
 ![UML für Dekodierung](https://www.mediafire.com/convkey/3e35/jlzlsqgk0vwli29zg.jpg?size_id=5)
 
 Steganographisches Video wird ausgelesen und als byte[] interpretiert und wie bei der Enkodierung dekodiert. Die einzelnen Bilder werden dann durchs „Henk-Algorithmus“ dekodiert. Alle bytes die dekodierte werden, werden zusammen gefugt.
 
-## Unterstützte Formate
+Ein mehr detailliertes Sequence Diagramm kann [hier](https://github.com/enricoDec/ProjektStudiumSteganography/wiki/VideoSteg/_edit#decode) gefunden werden.
+
+## Code-Beispiel Dekodierung 
+Mochte man ein Video direkt dekodieren, ohne dieses auf eine Social Media zu posten, kann dieses wie folgt gemacht werden:
+
+**Config**
+
+Als Erstes sollte man die hier erwähnte Einstellungen vornehmen, ist aber nicht erforderlich.
+```java
+//CONFIG
+ImageIO.setUseCache(false);
+videoSteg.setDebug(true);
+videoSteg.setMaxDecodingThreads(MAX_NUMBER_OF_THREADS_TO_DECODE);
+```
+
+**Decode**
+- *stegVideo* (Enkodiertes Video)
+```java
+File stegVideo = new File("PATH_TO_SAVE_LOCATION/Steg-Video.avi");
+
+//DECODE
+byte[] secret;
+VideoSteg videoSteg = new VideoSteg();
+//Add Config here
+
+//Option 1: If Default Seed used to Encode
+secret = videoSteg.decode(Files.readAllBytes(stegVideo.toPath()));
+//Option 2: If Custom Seed used to Encode
+secret = videoSteg.decode(ByteArrayUtils.read(stegVideo), CUSTOM_SEED_L);
+
+//Save Output
+FileOutputStream secretOutput = new FileOutputStream(new File("SAVE_LOCATION/PAYLOAD.FORMAT"));
+secretOutput.write(secret);
+secretOutput.close();
+```
+
+# Unterstützte Formate
 | Format | Algorithmus                  | Ausgabe |
 |--------|------------------------------|---------|
 | AVI    | Henk-Algorithmus (RandomLSB) | AVI     |
@@ -35,9 +113,7 @@ Steganographisches Video wird ausgelesen und als byte[] interpretiert und wie be
 [Hier](https://ffmpeg.org/ffmpeg-codecs.html#Video-Decoders) sind alle unterstützte Formate aufgelistet.   
 **Resultat des enkodieren wird immer AVI sein.**
 
-## Verwendung der Klasse VideoSteg
-
-### Configuration
+# Configuration
 Da das de- und enkodieren von Videos eine sehr Resourcen auffendige aufgabe sein kann, wurde eine multi-Threaded variante von [encode](https://github.com/enricoDec/ProjektStudiumSteganography/blob/773c4f80cd30329b7d56ce75dacbca6c084fb3d6/src/main/java/steganography/video/VideoSteg.java#L139) und [decode](https://github.com/enricoDec/ProjektStudiumSteganography/blob/773c4f80cd30329b7d56ce75dacbca6c084fb3d6/src/main/java/steganography/video/VideoSteg.java#L247) implementiert. 
 Standardmäßig wird die Single-Threaded variante benutzt, man kann aber die multi-Threaded variante benuzten durch das setzen der nummer von Threads die beim enkodiren und dekodieren benutzt sein sollten.
 ```java
@@ -53,67 +129,8 @@ VideoSteg videoSteg = new VideoSteg();
 videoSteg.setDebug(true);
 ```
 
-## Code-Beispiele VideoSteg (Enkodieren und Dekodieren)
-
-Mochte man ein Video direkt enkodieren oder dekodieren ohne dieses auf eine Social Media zu posten, kann dieses wie folgt gemacht werden:
-
-**Config**
-
-Als Erstes sollte man die hier erwähnte Einstellungen vornehmen, ist aber nicht erforderlich.
-```java
-//CONFIG
-//Optional but suggested
-ImageIO.setUseCache(false);
-videoSteg.setDebug(true);
-//Default is Single-threaded
-//When Encoding both DecodingThreads and EncodingThreads are used 
-//
-***
-(Video is Decoded to Buffered Images to be than encoded with payload)
-videoSteg.setMaxDecodingThreads(MAX_NUMBER_OF_THREADS_TO_DECODE);
-videoSteg.setMaxEncodingThreads(MAX_NUMBER_OF_THREADS_TO_ENCODE);
-```
-**Encode**  
-- *Carrier* (Video)
-- *Payload* (Geheime Nachricht)
-```java
-//CARRIER
-File carrier = new File("PATH_TO_CARRIER");
-//PAYLOAD
-File payload = new File("PATH_TO_PAYLOAD");
-
-VideoSteg videoSteg = new VideoSteg();
-// Config hier einfügen 
-
-//ENCODE
-byte[] stegVideo;
-//Option 1: With Default Seed
-stegVideo = videoSteg.encode(Files.readAllBytes(carrier.toPath()), Files.readAllBytes(payload.toPath()));
-//Option 2: With Custom Seed
-stegVideo = videoSteg.encode(Files.readAllBytes(carrier.toPath()), Files.readAllBytes(payload.toPath()), CUSTOM_SEED_L);
-
-//Save Result to File
-FileOutputStream fileOutputStream = new FileOutputStream(new File("PATH_TO_SAVE_LOCATION/Steg-Video.avi"));
-fileOutputStream.write(stegVideo);
-fileOutputStream.close();
-```
-**Decode**
-- *stegVideo* (Enkodiertes Video)
-```java
-File stegVideo = new File("PATH_TO_SAVE_LOCATION/Steg-Video.avi");
-
-//DECODE
-byte[] secret;
-VideoSteg videoSteg = new VideoSteg();
-// Config hier einfügen 
-
-//Option 1: If Default Seed used to Encode
-secret = videoSteg.decode(Files.readAllBytes(stegVideo.toPath()));
-//Option 2: If Custom Seed used to Encode
-secret = videoSteg.decode(ByteArrayUtils.read(stegVideo), CUSTOM_SEED_L);
-
-//Save Output
-FileOutputStream secretOutput = new FileOutputStream(new File("SAVE_LOCATION/PAYLOAD.FORMAT"));
-secretOutput.write(secret);
-secretOutput.close();
-```
+# Sequence Diagramme
+## Encode()
+![Encode UML Diagramm](https://www.mediafire.com/convkey/263a/0wvcx1fqog4dk65zg.jpg?size_id=c)
+## Decode()
+![Decode UML Diagramm](https://www.mediafire.com/convkey/110c/tw3vw48f3jokuwtzg.jpg?size_id=b)
