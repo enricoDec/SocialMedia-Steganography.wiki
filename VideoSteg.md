@@ -12,10 +12,10 @@ Diese liest mittels ffprobe alle notwendige Informationen aus dem byte array des
 2. Ein Objekt der Klasse Video wird erstellt, dieses beinhaltet Informationen über dem Carrier.
 3. Der [Decoder](https://enricodec.github.io/ProjektStudiumSteganography/steganography/video/encoders/VideoDecoder.html) mittels FFmpeg dekodiert der Carrier zu unterschiedliche Streams, alle Streams außer Video und Audio Stream werden ignoriert. Audio Stream wird als temporäre Datei gespeichert.
 4. Ein Frame Consumer liest aus dem Video Stream die einzelne Frames aus und konvertiert diese zu einer Liste von BufferedImages.
-5. Die einzelnen Bilder werden von der Klasse VideoSteg steganographisch enkodiert durch der Nutzung der Klasse [ImageSteg](https://github.com/enricoDec/ProjektStudiumSteganography/wiki/ImageSteg).
+5. Die einzelnen Bilder werden von der Klasse VideoSteg steganographisch enkodiert durch der Nutzung der Klasse [ImageSteg](https://github.com/enricoDec/ProjektStudiumSteganography/wiki/ImageSteg) und der methode [encode](https://enricodec.github.io/ProjektStudiumSteganography/steganography/video/VideoSteg.html#encode(byte%5B%5D,byte%5B%5D,long)).
 6. Alle steganographisch enkodierte Bilder und das originale Audio Stream werden von der Klasse [Encoder](https://enricodec.github.io/ProjektStudiumSteganography/steganography/video/encoders/VideoEncoder.html) zu einem Video enkodiert. Zum Enkodieren wird immer das CorePNG codec benutzt, also das entstandene Steganographic Video wird immer AVI als Format haben.
 
-Ein mehr detailliertes Sequence Diagramm kann [hier](https://github.com/enricoDec/ProjektStudiumSteganography/wiki/VideoSteg/_edit#encode) gefunden werden.
+Ein mehr detailliertes Sequence Diagramm kann [hier](https://github.com/enricoDec/ProjektStudiumSteganography/wiki/VideoSteg#encode) gefunden werden.
 
 ### Code-Beispiel Enkodierung 
 Mochte man ein Video direkt enkodieren, ohne dieses auf eine Social Media zu posten, kann dieses wie folgt gemacht werden:
@@ -55,19 +55,20 @@ FileOutputStream fileOutputStream = new FileOutputStream(new File("PATH_TO_SAVE_
 fileOutputStream.write(stegVideo);
 fileOutputStream.close();
 ```
-## Weitere wichtige Methoden
-
-###  
-
 ---
 
 ## Dekodieren
 Übersicht der Dekodierung:  
-![UML für Dekodierung](https://www.mediafire.com/convkey/3e35/jlzlsqgk0vwli29zg.jpg?size_id=5)
+![UML für Dekodierung](https://www.mediafire.com/convkey/68de/eel05il6uylc6cozg.jpg?size_id=5)
 
-Steganographisches Video wird ausgelesen und als byte[] interpretiert und wie bei der Enkodierung dekodiert. Die einzelnen Bilder werden dann durchs „Henk-Algorithmus“ dekodiert. Alle bytes die dekodierte werden, werden zusammen gefugt.
+1. Der Steganographische Video wird als byte array ausgelesen.
+2. Ein Objekt der Klasse Video wird erstellt, dieses beinhaltet Informationen über dem Video.
+3. Der [Decoder](https://enricodec.github.io/ProjektStudiumSteganography/steganography/video/encoders/VideoDecoder.html) mittels FFmpeg dekodiert der Carrier zu unterschiedliche Streams, alle Streams außer Video werden ignoriert.
+4. Ein Frame Consumer liest aus dem Video Stream die einzelne Frames aus und konvertiert diese zu einer Liste von BufferedImages.
+5. Die einzelnen Bilder werden von der Klasse VideoSteg steganographisch dekodiert durch der Nutzung der Klasse [ImageSteg](https://github.com/enricoDec/ProjektStudiumSteganography/wiki/ImageSteg) und der methode [decode](https://enricodec.github.io/ProjektStudiumSteganography/steganography/video/VideoSteg.html#decode(byte%5B%5D)).
+6. Alle einzelne bytes die dekodiert wurden, werden in der richtige reihenfolge zusammen gefügt und als rückgabe gegeben.
 
-Ein mehr detailliertes Sequence Diagramm kann [hier](https://github.com/enricoDec/ProjektStudiumSteganography/wiki/VideoSteg/_edit#decode) gefunden werden.
+Ein mehr detailliertes Sequence Diagramm kann [hier](https://github.com/enricoDec/ProjektStudiumSteganography/wiki/VideoSteg#decode) gefunden werden.
 
 ## Code-Beispiel Dekodierung 
 Mochte man ein Video direkt dekodieren, ohne dieses auf eine Social Media zu posten, kann dieses wie folgt gemacht werden:
@@ -102,6 +103,13 @@ FileOutputStream secretOutput = new FileOutputStream(new File("SAVE_LOCATION/PAY
 secretOutput.write(secret);
 secretOutput.close();
 ```
+# Weitere wichtige Methoden
+
+### isSteganographicData()
+
+### getVideoCapacity()
+
+### setFfmpegBin()
 
 # Unterstützte Formate
 | Format | Algorithmus                  | Ausgabe |
