@@ -21,7 +21,7 @@ Um diese steganographisch bearbeiteten Dateien zugänglich zu machen, bietet es 
 Falls eine andere Distribution oder eine neue Version von FFmpeg oder FFprobe benutzt sein soll, kann dieses wie folgt gemacht werden:
 
 1. FFmpeg oder FFprobe (oder beide) in einem Ordner kopieren
-2. Path zum neuen Order [hier](https://enricodec.github.io/ProjektStudiumSteganography/steganography/video/VideoSteg.html#setFfmpegBin(java.io.File)) setzen.
+2. Path zum neuen Order durch aufruf [dieser](https://enricodec.github.io/ProjektStudiumSteganography/steganography/video/VideoSteg.html#setFfmpegBin(java.io.File)) methode setzen.
 
 # Installation
 ## Repository
