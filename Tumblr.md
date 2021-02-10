@@ -1,6 +1,6 @@
 ## Tumblr (Mario Fenzl)
 ### Allgemein
-Informationen zur API:
+
 Tumblr ist eine Platform für Blogs mit der Möglichkeit verschiedene Dateiformate zu posten.
 
 Um die API von Tumblr zu verwenden muss auf der Tumblr Homepage unter https://www.tumblr.com/oauth/apps eine 
@@ -8,7 +8,9 @@ Anwendung registriert werden um den consumer_key und das consumer_secret zu erha
 Authorisierung benötigt werden. Zusätzlich muss eine Callback-Url angegeben werden zu der der User nach erfolgter Anmeldung
 umgeleitet wird. Um Anfragen an die API zu stellen bietet Tumblr verschiedene SDKs, unter anderem auch eine 
 für Java namesn "Jumblr"
-### Funktionen
+
+Um den Consumer Key und das Consumer Secret in der Bibliothek verfügbar zu machen zu können wurde dafür jeweils eine statische Variable eingeführt.
+
 #### Anmelden
 Tumblr verwendet zur Anmeldung den OAuth-1 Standard. Für die Umsetzung des OAuth1 Authorization Flow wird die 
 Bibliothek Scribejava(https://github.com/scribejava/scribejava) verwendet. 
