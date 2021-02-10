@@ -9,7 +9,19 @@ Authorisierung benötigt werden. Zusätzlich muss eine Callback-Url angegeben we
 umgeleitet wird. Um Anfragen an die API zu stellen bietet Tumblr verschiedene SDKs, unter anderem auch eine 
 für Java namesn "Jumblr"
 
-Um den Consumer Key und das Consumer Secret in der Bibliothek verfügbar zu machen zu können wurde dafür jeweils eine statische Variable eingeführt.
+Um den Consumer Key und das Consumer Secret in der Bibliothek verfügbar machen zu können wurde dafür jeweils eine statische Variable eingeführt.
+
+```java
+    private static String consumerKey;
+    private static string consumerSecret
+```
+diese müssen vor Verwendung der Klasse folgendermaßen gesetzt werden und sind anschließend für alle erzeugten Objekte verfügbar:
+
+```java
+    Tumblr.setConsumerKey(consumerKey);
+    Tumblr.setConsumerSecret(consumerSecret);
+```
+
 
 #### Anmelden
 Tumblr verwendet zur Anmeldung den OAuth-1 Standard. Für die Umsetzung des OAuth1 Authorization Flow wird die 
