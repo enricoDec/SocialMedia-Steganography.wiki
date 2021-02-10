@@ -94,7 +94,7 @@ Das Abonnieren eines Keywords mit automatischer Suche und anschließendem Downlo
 Die Tumblr API unterstützt nur die Rückgabe der letzten 20 Vorkommnisse eines Keyword, darunter zählen jedoch auch reine Textbeiträge sowie Kommentare und die Antworten auf solche was dazu führt dass die Suche in sehr kleinen Intervallen stattfinden müsste um den sicheren Erhalt aller Ergebnisse gewährleisten zu können. In durchgeführten Tests war hier teilweise ein Zeitraum von 30 Sekunden schon zu viel und es gingen Beiträge "verloren". Kombiniert man dies mit dem von Tumblr gesetzten RateLimits von 3000 Aufrufen pro Tag und ConsumerKey ergibt sich ein maximales Intervall von ca. 28 Sekunden für die gesamte Anwendung. Da davon auszugehen ist dass eine solche Anwendung immer **mindestens** 2 Personen verwenden um miteinander zu "kommunizieren" ergibt sich ein maximales Intervall von 60 Sekunden und vergrößert sich mit jedem weitern Nutzer zunehmend wodurch ein sicherer Erhalt aller Beiträge nicht gewährleistet werden kann und die Funktion für die Anwendung damit praktisch nutzlos macht.  
    
 
-####Download
+#### Download
 Tumblr versucht, aus nachvollziehbaren Gründen, den Download von Dateien so schwer wie möglich zu machen.
 
 Da Tumblr die Bilddateien erst dynamisch lädt wenn diese benötigt werden ist ein automatisiertes Herunterladen der Bilder aus den HTML Dokumenten nicht möglich und müssen somit per Hand runtergeladen werden.
