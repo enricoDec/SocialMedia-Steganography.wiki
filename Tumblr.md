@@ -59,6 +59,29 @@ Ist der Login Vorgang abgeschlossen und der verifier aus der Callback URL bekann
 #### Posten
 Zum Posten wird das von Tumblr zur Verfügung gestellte Jumblr SDK verwendet. Unter Verwendung von Jumblr können ganz
 einfach Posts erstellt und bei Tumblr geuploaded werden.
+Beim Aufruf dieser Methoden wird zunächst überprüft ob ein Token vorhanden ist, ist dies nicht der Fall wird zuerst die oben beschriebene ``login()`` Methode aufgerufen
+ 
+Grundsätzlich werden die Datenformate PNG, GIF, MP3 und MP4 unterstützt wobei jedoch nur mit PNG und MP3 auch eine Steganographische Bearbeitung möglich ist.
+
+PNG posten (steganography möglich):
+```java
+    public void getAccessTokenAndSecret(String verifier) throws InterruptedException, ExecutionException, IOException{...}
+```
+
+MP3 posten (steganography möglich):
+```java
+    public void getAccessTokenAndSecret(String verifier) throws InterruptedException, ExecutionException, IOException{...}
+```
+
+PNG posten:
+```java
+    public void getAccessTokenAndSecret(String verifier) throws InterruptedException, ExecutionException, IOException{...}
+```
+
+PNG posten:
+```java
+    public void getAccessTokenAndSecret(String verifier) throws InterruptedException, ExecutionException, IOException{...}
+```
 #### Suchen
 Zur Suche wird ebenfalls Jumblr verwendet. Tumblr erlaubt nur die Rückgabe der letzten 20 Posts mit einem bestimmten Keword.
 Da Jumblr nicht nur den Upload von Bild, Video und Audio Dateien ermöglicht sondern
