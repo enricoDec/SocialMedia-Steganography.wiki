@@ -3,7 +3,7 @@
 Informationen zur API:
 Tumblr ist eine Platform für Blogs mit der Möglichkeit verschiedene Dateiformate zu posten.
 
-Die Base URL für alle anfragen lauet https://api.tumblr.com. Um die API zu verwenden muss auf der Tumblr Homepage eine 
+Um die API von Tumblr zu verwenden muss auf der Tumblr Homepage unter https://www.tumblr.com/oauth/apps eine 
 Anwendung registriert werden um den consumer_key und das consumer_secret zu erhalten welche für die Anmeldung und 
 Authorisierung benötigt werden. Zusätzlich muss eine Callback-Url angegeben werden zu der der User nach erfolgter Anmeldung
 umgeleitet wird. Um Anfragen an die API zu stellen bietet Tumblr verschiedene SDKs, unter anderem auch eine 
