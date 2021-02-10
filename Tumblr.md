@@ -89,17 +89,19 @@ Beim Aufruf dieser Methoden wird zunächst überprüft ob ein Token vorhanden is
 ```
 
 #### Suchen
-Zur Suche wird ebenfalls Jumblr verwendet. Tumblr erlaubt nur die Rückgabe der letzten 20 Posts mit einem bestimmten Keyword.
-Da Jumblr nicht nur den Upload von Bild, Video und Audio Dateien ermöglicht sondern
-bspw. auch reinen text und die Suche nach Keywords auch Kommentare und Antworten enthält werden die zurückgegebenen Posts
-erst nach den richtigen Typen gefiltert und für die übrigen eine Short-URL zurückgegeben.
-#### Downloaden
-Der Download wird im weiteren Verlauf implementiert.
+
+Das Abonnieren eines Keywords mit automatischer Suche und anschließendem Download der Beiträge kann leider mit Tumblr nicht sinnvoll umgesetzt werden. 
+Die Tumblr API unterstützt nur die Rückgabe der letzten 20 Vorkommnisse eines Keyword, darunter zählen jedoch auch reine Textbeiträge sowie Kommentare und die Antworten auf solche was dazu führt dass die Suche in sehr kleinen Intervallen stattfinden müsste um den sicheren Erhalt aller Ergebnisse gewährleisten zu können. In durchgeführten Tests war hier teilweise ein Zeitraum von 30 Sekunden schon zu viel und es gingen Beiträge "verloren". Kombiniert man dies mit dem von Tumblr gesetzten RateLimits von 3000 Aufrufen pro Tag und ConsumerKey ergibt sich ein maximales Intervall von ca. 28 Sekunden für die gesamte Anwendung. Da davon auszugehen ist dass eine solche Anwendung immer **mindestens** 2 Personen verwenden um miteinander zu "kommunizieren" ergibt sich ein maximales Intervall von 60 Sekunden und vergrößert sich mit jedem weitern Nutzer zunehmend wodurch ein sicherer Erhalt aller Beiträge nicht gewährleistet werden kann und die Funktion für die Anwendung damit praktisch nutzlos macht.  
+   
+
+####Download
+Tumblr versucht, aus nachvollziehbaren Gründen, den Download von Dateien so schwer wie möglich zu machen.
+
+Da Tumblr die Bilddateien erst dynamisch lädt wenn diese benötigt werden ist ein automatisiertes Herunterladen der Bilder aus den HTML Dokumenten nicht möglich und müssen somit per Hand runtergeladen werden.
+
+Gleiches gilt für Audiodateien wobei es hier sogar noch umständlicher ist diese auch nur manuell herunterzuladen. Dazu hier eine Anleitung wie es dennoch möglich ist https://www.wikihow.com/Download-Audio-from-Tumblr . 
+Die Anleitung ist jedoch mit Vorsicht zu genießen da Tumblr im Dateinamen teilweise darauf hinweist dass diese bitte nicht heruntergeladen werden soll da dies dazu führen könnte dass Tumblr seine Dienste garnicht mehr oder nur in begrenztem Umfang zur Verfügung stellen kann.
+Leider konnte ich einen solchen Fall zum anfertigen eines Beispiel Screenshots nicht mehr reproduzieren. 
 
 
 
-### Weiteres Vorgehen
-Als nächstes kümmere ich mich um den Download der Bilder und eine sinnvolle Strategie zum regelmäßigen suchen nach Keywords
-um trotz der maximal 20 Posts trotzdem alle relevanten zu erhalten (Stichwort möglichst seltene Keywords).
-
-Testen abschließen
