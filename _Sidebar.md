@@ -12,7 +12,7 @@
 - [MP3Steganography](https://github.com/enricoDec/ProjektStudiumSteganography/wiki/MP3Steganography) zur Verschlüsselung in MP3s
 
 ### SocialMedia
-- [Tumblr]()
+- [Tumblr](https://github.com/enricoDec/ProjektStudiumSteganography/wiki/Tumblr)
 # Erweiterung
 - [AVI](https://github.com/enricoDec/ProjektStudiumSteganography/wiki/Erweiterung#avi-corepng)
 - [TikTok]()
