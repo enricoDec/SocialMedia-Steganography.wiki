@@ -1,4 +1,4 @@
-## Tumblr (Mario Fenzl)
+## Tumblr
 ### Allgemein
 
 Tumblr ist eine Platform für Blogs mit der Möglichkeit verschiedene Dateiformate zu posten.
