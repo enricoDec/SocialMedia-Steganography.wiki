@@ -27,10 +27,35 @@ diese müssen vor Verwendung der Klasse folgendermaßen gesetzt werden und sind 
 Tumblr verwendet zur Anmeldung den OAuth-1 Standard. Für die Umsetzung des OAuth1 Authorization Flow wird die 
 Bibliothek Scribejava(https://github.com/scribejava/scribejava) verwendet. 
 
-Im ersten Schritt erhält man nach Angabe des Consumer-Key und -Secret einen unauthorisierten Request Token aus dem nun eine URL zur Authorisierung generiert wird
+Da zum login bei Tumblr über OAuth1 eine Interaktion durch den Nutzer nötig ist wurde hierfür eine Methode implementiert welche den Nutzer über Konsolen Ein- und Ausgabe durch den Login-Vorgang leitet.
+
+```java
+    public void login()throws InterruptedException, ExecutionException, IOException {...}
+```
+Zunächst wird der/die Nutzer/in gebeten den User-/Blognamen unter welchem gepostet werden soll anzugeben, dieser wird für alle folgenden Anfragen benötigt.
+
+Im nächsten Schritt erhält man anhand des Consumer-Key und -Secret einen unauthorisierten Request Token aus dem nun eine Authorization-URL zur Authorisierung generiert und in der Konsole ausgegeben wird.
 Unter der erhaltenen URL muss der User sich nun mit seinen Daten anmelden und die Anwendung authorisieren.
 Der User wird nun zur angegebenen Callback URL weitergeleitet. An die Callback URL angehängt befindet sich der 
-oAuth-verifier der zusammen mit dem Request Token nun gegen den endgültigen Acces Token getauscht werden kann.
+oAuth-verifier der nun kopiert und in der Konsole wieder eingefügt werden muss. Der Verifier und RequestToken werden anschließend gegen den endgültigen Access Token getauscht. Dieser besteht wiederum aus zwei Token, dem AccessToken und dem AccessTokenSecret, welche zeitlich unbegrenzt gültig sind, bis ein neues Paar erstellt wird, und für spätere Anfragen in der aktuellen Tumblr Instanz gespeichert werden. 
+
+Sollte dieser Vorgang über die Konsole nicht gewünscht/benötigt sein wurden ausserdem Methoden implementiert welche nur die einzelnen Schritte davon abbilden. 
+
+```java
+    public void setBlogname(String blogname){...}
+```
+zum setzen des Blogname.
+
+```java
+    public String  getAuthorizationURL() throws InterruptedException, ExecutionException, IOException {...}
+```
+Generiert anhand des ConsumerKey und ConsumerSecret einen RequestToken und darauf basierend die Authorization-URL welche anschließend für die manuelle Nutzerinteraktion verwendet werden kann. 
+
+Ist der Login Vorgang abgeschlossen und der verifier aus der Callback URL bekannt kann folgende Methode aufgerufen werden um den RequestToken und Verifier gegen den Accesstoken zu tauschen.
+
+```java
+    public void getAccessTokenAndSecret(String verifier) throws InterruptedException, ExecutionException, IOException{...}
+```
 #### Posten
 Zum Posten wird das von Tumblr zur Verfügung gestellte Jumblr SDK verwendet. Unter Verwendung von Jumblr können ganz
 einfach Posts erstellt und bei Tumblr geuploaded werden.
