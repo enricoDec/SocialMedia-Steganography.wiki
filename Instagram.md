@@ -1,4 +1,4 @@
-## Instagram (Mario Fenzl)
+## Instagram
 ### Allgemein
 
   Instagram ist eine von Facebook betriebene Platform auf der Privatpersonen so wie 
