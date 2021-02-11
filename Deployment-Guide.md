@@ -15,15 +15,15 @@ Um diese steganographisch bearbeiteten Dateien zugänglich zu machen, bietet es 
 Falls eine andere Distribution oder eine neue Version von FFmpeg oder FFprobe benutzt sein soll, kann dieses wie folgt gemacht werden:
 
 1. FFmpeg oder FFprobe (oder beide) in einem Ordner kopieren
-2. Path zum neuen Order durch aufruf [dieser](https://enricodec.github.io/ProjektStudiumSteganography/steganography/video/VideoSteg.html#setFfmpegBin(java.io.File)) methode setzen.
+2. Pfad zum neuen Order durch Aufruf [dieser](https://enricodec.github.io/ProjektStudiumSteganography/steganography/video/VideoSteg.html#setFfmpegBin(java.io.File)) Methode setzen.
 
 # Installation
 ## Repository
-1. Klonen des Github repositorys
-2. Repository als Maven Projekt öffnen
+1. Klonen des Github-Repositorys
+2. Repository als Maven-Projekt öffnen
 3. mvn dependencys installieren
 4. mvn clean package durchführen
-5. die erzuegte jar in das Projekt einbinden
+5. Die erzeugte jar in das Projekt einbinden
    1. Terminal: `install:install-file -Dfile=<path-to-jar> -DgroupId=htw.ai.projektstudium -DartifactId=steganography -Dversion=0.0.1-SNAPSHOT -Dpackaging=jar -DgeneratePom=true `
    2. In die POM: 
       ```xml
@@ -34,6 +34,6 @@ Falls eine andere Distribution oder eine neue Version von FFmpeg oder FFprobe be
         </dependency>
 
 ## ZIP-Ordner
-1. Herunterladen des Release ZIP-Ordners
+1. Herunterladen des Release-ZIP-Ordners
 2. ZIP-Ordner entpacken
-3. JAR file in Projekt einbauen z.B. mit Maven
+3. JAR-Datei in Projekt einbauen z.B. mit Maven
