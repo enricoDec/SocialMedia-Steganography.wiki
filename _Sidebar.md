@@ -17,5 +17,9 @@
 # Erweiterung
 - [AVI](https://github.com/enricoDec/ProjektStudiumSteganography/wiki/Erweiterung#avi-corepng)
 - [Twitter](https://github.com/enricoDec/ProjektStudiumSteganography/wiki/Erweiterung#twitter)
+- [TikTok](https://github.com/enricoDec/ProjektStudiumSteganography/wiki/Erweiterung#TikTok)
+- [YouTube](https://github.com/enricoDec/ProjektStudiumSteganography/wiki/Erweiterung#YouTube)
+- [Dailymotion](https://github.com/enricoDec/ProjektStudiumSteganography/wiki/Erweiterung#Dailymotion)
+- [Vimeo](https://github.com/enricoDec/ProjektStudiumSteganography/wiki/Erweiterung#Vimeo)
 - [Instagram](https://github.com/enricoDec/ProjektStudiumSteganography/wiki/Instagram)
 - [JPEG](https://github.com/enricoDec/ProjektStudiumSteganography/wiki/Erweiterung#jpeg)
