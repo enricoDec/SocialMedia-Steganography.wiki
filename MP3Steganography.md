@@ -37,7 +37,7 @@ Steganography steg = new MP3Steganography(MP3Overlays.SHUFFLE_OVERLAY);
 ### 2.2. Methoden
 
 - ***Pro Methodenaufruf ist ein neues Objekt der Klasse MP3Steganography zu erstellen!*** Ist dies nicht der Fall, kann es sein, dass die Randomisierung der Datenbytes nicht korrekt funktioniert und die Nachricht dementsprechend nicht mehr gelesen werden kann.
-- Bei jeder Methode kann zusätzlich ein **Seed** (ein long) als zusätzlicher Parameter angegeben werden. Dieser beeinflusst, wie genau die Nachricht in die MP3-Datei geschrieben bzw. wie aus der Datei gelesen wird. Um eine Nachricht erfolgreich auszulesen muss also das gleiche Overlay und der gleiche Seed genutzt werden (siehe [Beispiele](#Beispielcode-zur-Verwendung-von-MP3Steganography)). Wird den Methoden kein Seed übergeben, nutzt die Klasse einen Standardseed.
+- Bei jeder Methode kann zusätzlich ein **Seed** (ein long) als zusätzlicher Parameter angegeben werden. Dieser beeinflusst, wie genau die Nachricht in die MP3-Datei geschrieben bzw. wie aus der Datei gelesen wird. Um eine Nachricht erfolgreich auszulesen muss also das gleiche Overlay und der gleiche Seed genutzt werden (siehe [Beispiele](#3-beispielcode-zur-verwendung-von-mp3steganography)). Wird den Methoden kein Seed übergeben, nutzt die Klasse einen Standardseed.
 
 #### 2.2.1. Verstecken
 
@@ -94,6 +94,9 @@ Steganography mp3Steg = new MP3Steganography(MP3Overlays.SEQUENCE_OVERLAY);
 // Verstecken der Nachricht
 byte[] carrierWithPayload = mp3Steg.encode(mp3Bytes, messageBytes);
 
+// Erstellung des gleichen Objekts
+mp3Steg = new MP3Steganography(MP3Overlays.SEQUENCE_OVERLAY);
+
 // Lesen der Nachricht
 byte[] messageFromCarrier = mp3Steg.decode(carrierWithPayload);
 
@@ -113,6 +116,9 @@ Steganography steg = new MP3Steganography();  // im weiteren Verlauf wird das Sh
 
 // Verstecken der Nachricht mit benutzerdefiniertem Seed
 byte[] carrierWithPayload = steg.encode(carrier, payload, seed);
+
+// Erstellung des gleichen Objekts
+steg = new MP3Steganography();
 
 // Lesen der Nachricht mit dem gleichen Seed
 byte[] messageFromCarrier = steg.decode(carrierWithPayload, seed);
@@ -152,6 +158,9 @@ Steganography mp3Steg = new MP3Steganography(MP3Overlays.SHUFFLE_OVERLAY);
 
 // Lesen der Nachricht, sofern in der Datei eine Nachricht enthalten ist
 if (mp3Steg.isSteganographicData(carrierWithPossibleMessage, seedFromSender)) {
+        // Erstellung des gleichen Objekts
+        Steganography mp3Steg = new MP3Steganography(MP3Overlays.SHUFFLE_OVERLAY);
+
 	byte[] messageFromCarrier = mp3Steg.decode(carrierWithPossibleMessage, seedFromSender);
 
 	// Umwandeln des byte[] in einen String
