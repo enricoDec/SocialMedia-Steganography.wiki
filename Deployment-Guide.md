@@ -14,7 +14,7 @@ Um diese steganographisch bearbeiteten Dateien zugänglich zu machen, bietet es 
 [FFmpeg](https://ffmpeg.org/) und FFprobe werden im Hintergrund benutzt um Videos zu dekodieren und enkodieren. Eine vor-kompiliere Version der zwei Programme ist im Release vorgegeben (für Windows und Linux). 
 Falls eine andere Distribution oder eine neue Version von FFmpeg oder FFprobe benutzt sein soll, kann dieses wie folgt gemacht werden:
 
-1. FFmpeg oder FFprobe (oder beide) unter "src/main/resources" speichern
+- FFmpeg oder FFprobe (oder beide) unter "src/main/resources" speichern
 
 Falls dieser Pfad nicht existiert oder woanders gespeichert sein soll, muss er manuell über [diese](https://enricodec.github.io/ProjektStudiumSteganography/steganography/video/VideoSteg.html#setFfmpegBin(java.io.File)) Methode gesetzt werden.
 
