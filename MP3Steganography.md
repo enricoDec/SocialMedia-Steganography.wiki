@@ -168,18 +168,18 @@ Die Hauptquelle als Basis für den Algorithmus ist http://mpgedit.org/mpgedit/mp
 
 Alle drei Formate haben den gleichen Grundaufbau, sie unterscheiden sich lediglich durch z.B. Bitraten, Samplingraten, Slotanzahl und Slotgröße:
 
-1. (Optional) Metadaten - MPEG Audio Tag ID3v1
+**1. (Optional) Metadaten - MPEG Audio Tag ID3v1**
 
 Zu Beginn gibt es einen optionalen Teil, der Metadaten (z.B. Titel, Interpret oder Genre) enthalten kann.
 
-2. Audiodaten - Frames
-    - Frame-Header (32 Bit)
-    - (Optional) Header-Prüfsumme (16 Bit)
-    - Frame-Daten
+**2. Audiodaten - Frames**
+- Frame-Header (32 Bit)
+- (Optional) Header-Prüfsumme (16 Bit)
+- Frame-Daten
 
 Danach folgt der für den Algorithmus interessante Teil, die eigentlichen Audiodaten. Diese sind in Frames aufgeteilt, wobei jeder Frame aus einem 32 Bit langen Header, einer optionalen 16 Bit langen Prüfsumme und den Nutzdaten besteht.
 
-3. (Optional) Metadaten - MPEG Audio Tag ID3v2
+**3. (Optional) Metadaten - MPEG Audio Tag ID3v2**
 
 Nach den Audiodaten gibt es einen weiteren Metadatenteil, der später in den Standard eingeflossen ist. Hier sind zusätzliche Metadaten, wie z.B. Titelbilder, erhalten.
 
