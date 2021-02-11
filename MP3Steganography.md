@@ -36,8 +36,8 @@ Steganography steg = new MP3Steganography(MP3Overlays.SHUFFLE_OVERLAY);
 
 ### 2.2. Methoden
 
-1. ***Pro Methodenaufruf ist ein neues Objekt der Klasse MP3Steganography zu erstellen!*** Ist dies nicht der Fall, kann es sein, dass die Randomisierung der Datenbytes nicht korrekt funktioniert und die Nachricht dementsprechend nicht mehr gelesen werden kann.
-2. Bei jeder Methode kann zusätzlich ein **Seed** (ein long) als zusätzlicher Parameter angegeben werden. Dieser beeinflusst, wie genau die Nachricht in die MP3-Datei geschrieben bzw. wie aus der Datei gelesen wird. Um eine Nachricht erfolgreich auszulesen muss also das gleiche Overlay und der gleiche Seed genutzt werden (siehe [Beispiele](#Beispielcode-zur-Verwendung-von-MP3Steganography)). Wird den Methoden kein Seed übergeben, nutzt die Klasse einen Standardseed.
+- ***Pro Methodenaufruf ist ein neues Objekt der Klasse MP3Steganography zu erstellen!*** Ist dies nicht der Fall, kann es sein, dass die Randomisierung der Datenbytes nicht korrekt funktioniert und die Nachricht dementsprechend nicht mehr gelesen werden kann.
+- Bei jeder Methode kann zusätzlich ein **Seed** (ein long) als zusätzlicher Parameter angegeben werden. Dieser beeinflusst, wie genau die Nachricht in die MP3-Datei geschrieben bzw. wie aus der Datei gelesen wird. Um eine Nachricht erfolgreich auszulesen muss also das gleiche Overlay und der gleiche Seed genutzt werden (siehe [Beispiele](#Beispielcode-zur-Verwendung-von-MP3Steganography)). Wird den Methoden kein Seed übergeben, nutzt die Klasse einen Standardseed.
 
 #### 2.2.1. Verstecken
 
