@@ -159,3 +159,13 @@ if (mp3Steg.isSteganographicData(carrierWithPossibleMessage, seedFromSender)) {
 ```
 
 ## 4. Limitierungen des Algorithmus'
+
+Der MPEG-Standards, auf denen MP1-, MP2- und MP3-Dateien basieren, sind nicht öffentlich zugänglich und müssen käuflich erwerbt werden. Im Rahmen dieses Projekts wurde sich daher nur auf öffentliche Quellen bezogen. Aus diesen lassen sich zwar der grobe Aufbau der Audiodateien ableiten, aber genauere Informationen fehlen.
+
+Die Hauptquelle als Basis für den Algorithmus ist http://mpgedit.org/mpgedit/mpeg_format/MP3Format.html
+
+### 4.1 Aufbau von MP1-, MP2- und MP3-Dateien
+
+### 4.2 Umsetzung im Bezug auf den Aufbau
+
+### 4.3 Folgende Limitierungen
