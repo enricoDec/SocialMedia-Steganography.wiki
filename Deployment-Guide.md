@@ -9,16 +9,17 @@ Steganographie beschreibt den Vorgang, Daten in einer Datei (Bild, Video, Text e
 ### Social Media Dienste
 Um diese steganographisch bearbeiteten Dateien zugänglich zu machen, bietet es sich an, diese über soziale Netzwerke zu teilen. Die Bibliothek integriert die Möglichkeit, die steganographisch bearbeiteten Bilder unter einem bestimmten Kennwort hochzuladen und über eben dieses Kennwort die Daten auch wieder herunterzuladen. 
 
+# ZIP-Ordner
+1. Herunterladen des Release-ZIP-Ordners
+2. ZIP-Ordner entpacken
+3. JAR-Datei in Projekt einbauen
 
-# Dependencies (Nur für Video Steganography notwendig
+
+
+# Dependencies (Nur für Video Steganography notwendig)
 [FFmpeg](https://ffmpeg.org/) und FFprobe werden im Hintergrund benutzt um Videos zu dekodieren und enkodieren. Eine vor-kompiliere Version der zwei Programme ist im Release vorgegeben (für Windows und Linux). 
 Falls eine andere Distribution oder eine neue Version von FFmpeg oder FFprobe benutzt sein soll, kann dieses wie folgt gemacht werden:
 
 - FFmpeg oder FFprobe (oder beide) unter "src/main/resources" speichern
 
 Falls dieser Pfad nicht existiert oder woanders gespeichert sein soll, muss er manuell über [diese](https://enricodec.github.io/ProjektStudiumSteganography/steganography/video/VideoSteg.html#setFfmpegBin(java.io.File)) Methode gesetzt werden.
-
-# ZIP-Ordner
-1. Herunterladen des Release-ZIP-Ordners
-2. ZIP-Ordner entpacken
-3. JAR-Datei in Projekt einbauen
