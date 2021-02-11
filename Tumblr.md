@@ -25,7 +25,7 @@ diese müssen vor Verwendung der Klasse folgendermaßen gesetzt werden und sind 
 
 #### Anmelden
 Tumblr verwendet zur Anmeldung den OAuth-1 Standard. Für die Umsetzung des OAuth1 Authorization Flow wird die 
-Bibliothek Scribejava(https://github.com/scribejava/scribejava) verwendet. 
+Bibliothek [Scribejava](https://github.com/scribejava/scribejava) verwendet. 
 
 Da zum login bei Tumblr über OAuth1 eine Interaktion durch den Nutzer nötig ist wurde hierfür eine Methode implementiert welche den Nutzer über Konsolen Ein- und Ausgabe durch den Login-Vorgang leitet.
 
