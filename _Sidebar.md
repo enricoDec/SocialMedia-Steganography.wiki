@@ -18,3 +18,4 @@
 - [AVI](https://github.com/enricoDec/ProjektStudiumSteganography/wiki/Erweiterung#avi-corepng)
 - [Twitter](https://github.com/enricoDec/ProjektStudiumSteganography/wiki/Erweiterung#twitter)
 - [Instagram](https://github.com/enricoDec/ProjektStudiumSteganography/wiki/Instagram)
+- [JPEG](https://github.com/enricoDec/ProjektStudiumSteganography/wiki/Erweiterung#jpeg)
