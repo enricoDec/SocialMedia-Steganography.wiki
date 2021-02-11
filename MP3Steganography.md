@@ -32,7 +32,7 @@ So kann die Klasse bespielsweise instanziiert werden:
 Steganography steg = new MP3Steganography(MP3Overlays.SHUFFLE_OVERLAY);
 ```
 
-Übergibt man kein Overlay, so wird der Standardwert *MP3Overlays.SEQUENCE_OVERLAY* genutzt.
+Übergibt man kein Overlay, so wird der Standardwert *MP3Overlays.SHUFFLE_OVERLAY* genutzt.
 
 ### 2.2. Methoden
 
