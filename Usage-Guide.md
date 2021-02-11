@@ -68,3 +68,6 @@ Für die unterstützte Implementation von Tumlr ist dies im Moment nicht möglic
         steganography.decodeCarrier(mediaType,steganographicCarrier);
 
 ```
+# Sequenzdiagramm
+Vereinfachtes Sequenzdiagramm eines Use Cases. Ein PNG wird steganographisch bearbeitet und auf Tumbler hochgeladen. Anschließend wird das PNG welches unter dem keyword "test" gepostet wurde wieder heruntergeladen. Mit Tumbler ist es momentan nicht möglich Dateien herunterzuladen. 
+<img src="https://user-images.githubusercontent.com/63050357/107694426-a8ae3d80-6caf-11eb-8290-215366841517.png" alt="drawing" width="800"/>
