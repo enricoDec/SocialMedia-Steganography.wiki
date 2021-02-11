@@ -1,5 +1,3 @@
-#Erweiterung
-
 ## AVI (CorePNG)
 Momentan wird für das dekodieren und enkodieren der Videos ffmpeg benutzt. 
 Ffmpeg ist eine Konsolenanwendung die intern benutzt wird, dieses wird durch ein [wrapper](https://github.com/kokorin/Jaffree) kontrolliert. Durch TCP Sockets wird die Ausgabe aus FFmpeg ausgelesen und von der JVM eingelesen. Dies ist keine optimale Lösung da ffmpeg nicht plattformunabhängig ist.
