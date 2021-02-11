@@ -1,6 +1,6 @@
 # Steganografie in MP3-Dateien
 
-> Die Bibliothek ist in der Lage `.mp1`-, `.mp2`- und `.mp3`-Dateien zu verarbeiten. Da heutzutage aber fast nur `.mp3`-Dateien genutzt werden, beschränkt sich die Bezeichnung auf MP3-Dateien.
+> Die Bibliothek ist in der Lage `.mp1`-, `.mp2`- und `.mp3`-Dateien zu verarbeiten. Da heutzutage aber fast nur `.mp3`-Dateien genutzt werden, werden alle Dateitypen unter MP3-Dateien zusammengefasst.
 
 ## 1. Grobe Beschreibung des Algorithmus'
 
