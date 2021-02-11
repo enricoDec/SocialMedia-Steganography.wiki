@@ -160,7 +160,7 @@ if (mp3Steg.isSteganographicData(carrierWithPossibleMessage, seedFromSender)) {
 
 ## 4. Limitierungen des Algorithmus'
 
-Der MPEG-Standards, auf denen MP1-, MP2- und MP3-Dateien basieren, sind nicht öffentlich zugänglich und müssen käuflich erwerbt werden. Im Rahmen dieses Projekts wurde sich daher nur auf öffentliche Quellen bezogen. Aus diesen lassen sich zwar der grobe Aufbau der Audiodateien ableiten, aber genauere Informationen fehlen.
+Der MPEG-Standards, auf denen MP1-, MP2- und MP3-Dateien basieren, sind nicht öffentlich zugänglich und müssen käuflich erworben werden. Im Rahmen dieses Projekts wurde sich daher nur auf öffentliche Quellen bezogen. Aus diesen lässt sich zwar der grobe Aufbau der Audiodateien ableiten, aber genauere Informationen fehlen.
 
 Die Hauptquelle als Basis für den Algorithmus ist http://mpgedit.org/mpgedit/mpeg_format/MP3Format.html
 
@@ -181,16 +181,16 @@ Danach folgt der für den Algorithmus interessante Teil, die eigentlichen Audiod
 
 **3. (Optional) Metadaten - MPEG Audio Tag ID3v2**
 
-Nach den Audiodaten gibt es einen weiteren Metadatenteil, der später in den Standard eingeflossen ist. Hier sind zusätzliche Metadaten, wie z.B. Titelbilder, erhalten.
+Nach den Audiodaten gibt es einen weiteren Metadatenteil, der später in den Standard eingeflossen ist. Hier sind zusätzliche Metadaten (z.B. Titelbilder) enthalten.
 
 ### 4.2 Umsetzung im Bezug auf den Aufbau
 
-Der Algorithmus durchsucht beim Erstellen des Overlays die übergebene Datei nach den Datenbytes. Dazu werden die Frame-Header gesucht und dekodiert. Durch die Dekodierung ist nun bekannt, welche der folgenden Bytes modifizierbar sind und diese werden dem Overlay gegeben. Das Overlay sortiert die Datenbytes nun entsprechend. Zum Beispiel wird die Reihenfolge beim Shuffle-Overlay anhand des übergebenen Seeds randomisiert.
+Der Algorithmus durchsucht beim Erstellen des Overlays die übergebene Datei nach den Datenbytes. Dazu werden die Frame-Header gesucht und dekodiert. Durch die Dekodierung ist nun bekannt, welche der Bytes modifizierbar sind und diese werden dem Overlay gegeben. Das Overlay sortiert die Datenbytes nun entsprechend. Zum Beispiel wird die Reihenfolge beim Shuffle-Overlay anhand des übergebenen Seeds randomisiert.
 
 Die `encode()`-Methode ruft nun wiederholt die `next()`-Methode des Overlays auf. Bei diesem Aufruf wird jeweils das nächste Datenbyte übergeben und davon das letzte Bit (das **L**east **S**ignificant **B**it) entsprechend der Nachricht verändert. Dies wird solange wiederholt, bis die Nachricht komplett verschlüsselt ist.
 
 ### 4.3 Limitierungen
 
-Da in den öffentlichen Quellen nur die Header erklärt sind, kann nur geraten werden, ob Datenbytes verändert werden können oder nicht. Das Resultat ist, dass die Veränderungen als "Knacken" hörbar werden. Wenn man die genau Nutzung der Datenbytes kennt, ist es vielleicht möglich, die Datenbytes so zu verändern, dass die Änderungen nicht mehr hörbar sind.
+Da in den öffentlichen Quellen nur die Header erklärt sind, kann nur geraten werden, ob Datenbytes verändert werden können oder nicht. Das Resultat ist, dass die Veränderungen als "Knacken" hörbar werden. Wenn man die genaue Nutzung der Datenbytes kennt, ist es vielleicht möglich, die Datenbytes so zu verändern, dass die Änderungen nicht mehr hörbar sind.
 
 **Damit das "Knacken" so leise wie möglich ist, wird die Nutzung des Shuffle-Overlays mit benutzerdefiniertem Seed und das Verschlüsseln von möglichst kleinen Nachrichten (wenige Bytes) empfohlen.**
