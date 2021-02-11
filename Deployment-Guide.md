@@ -1,8 +1,3 @@
-1. [Allgemein](#allgemein)
-2. [Dependencies](#dependencies)
-2. [Installation](#installation)
-
-
 # Allgemein
 
 ## Einleitung
