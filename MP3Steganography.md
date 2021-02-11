@@ -159,7 +159,7 @@ Steganography mp3Steg = new MP3Steganography(MP3Overlays.SHUFFLE_OVERLAY);
 // Lesen der Nachricht, sofern in der Datei eine Nachricht enthalten ist
 if (mp3Steg.isSteganographicData(carrierWithPossibleMessage, seedFromSender)) {
         // Erstellung des gleichen Objekts
-        Steganography mp3Steg = new MP3Steganography(MP3Overlays.SHUFFLE_OVERLAY);
+        mp3Steg = new MP3Steganography(MP3Overlays.SHUFFLE_OVERLAY);
 
 	byte[] messageFromCarrier = mp3Steg.decode(carrierWithPossibleMessage, seedFromSender);
 
