@@ -80,7 +80,7 @@ Wenn also nur wenige MP3-Dateien überprüft werden sollen, ist es performanter,
 
 ## 3. Beispielcode zur Verwendung von *MP3Steganography*
 
-### 3.1. Nutzung der Standardwerte
+### 3.1. Nutzung des Sequence-Overlays
 
 ```java
 // Variablen
@@ -99,7 +99,7 @@ byte[] messageFromCarrier = mp3Steg.decode(carrierWithPayload);
 String message = new String(messageFromCarrier, StandardCharsets.UTF_8);  // enthält die ursprüngliche Nachricht "SecretMessage"
 ```
 
-### 3.2. Beispiel mit benutzerdefiniertem Overlay und Seed
+### 3.2. Beispiel mit Standardoverlay benutzerdefiniertem Seed
 
 ```java
 // Variablen
@@ -113,7 +113,7 @@ Steganography steg = new MP3Steganography();  // im weiteren Verlauf wird das Sh
 // Verstecken der Nachricht mit benutzerdefiniertem Seed
 byte[] carrierWithPayload = steg.encode(carrier, payload, seed);
 
-// Lesen der Nachricht mit dem Seed
+// Lesen der Nachricht mit dem gleichen Seed
 byte[] messageFromCarrier = steg.decode(carrierWithPayload, seed);
 
 String message = new String(messageFromCarrier, StandardCharsets.UTF_8);  // enthält die ursprüngliche Nachricht "SecretMessage"
