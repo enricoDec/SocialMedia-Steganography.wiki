@@ -1,6 +1,5 @@
-(Alles was mit "//" steht sind Kommentare
 1. [Allgemein](#allgemein)
-2. [Depedencys](#dependencies)
+2. [Dependencies](#dependencies)
 2. [Installation](#installation)
 
 
