@@ -60,10 +60,10 @@ Ist der Login Vorgang abgeschlossen und der verifier aus der Callback URL bekann
 
 ### Unterstützte Datenformate
 
-- PNG (steganography möglich)
-- MP3 (steganography möglich)
-- GIF (steganography nicht möglich)
-- MP4 (steganography nicht möglich)
+- PNG (Steganographie möglich)
+- MP3 (Steganographie möglich)
+- GIF (Steganographie möglich)
+- MP4 (Steganographie nicht möglich)
 
 Zum Posten wird das von Tumblr zur Verfügung gestellte Jumblr SDK verwendet. Unter Verwendung von Jumblr können ganz
 einfach Posts erstellt und bei Tumblr geuploaded werden.
