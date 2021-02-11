@@ -13,6 +13,7 @@
 
 ### SocialMedia
 - [Tumblr](https://github.com/enricoDec/ProjektStudiumSteganography/wiki/Tumblr)
+- [Instagram](https://github.com/enricoDec/ProjektStudiumSteganography/wiki/Instagram)
 # Erweiterung
 - [AVI](https://github.com/enricoDec/ProjektStudiumSteganography/wiki/Erweiterung#avi-corepng)
 - [TikTok]()
