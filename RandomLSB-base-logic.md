@@ -1,4 +1,4 @@
-Every pixel in a (digital) picture can be defined by the values of its color channels. In this example, three color channels (RGB) are sufficient. With a color depth of 24 Bit, every color channel is represented by one byte. Neither of these boundaries are necessary for the base logic of RandomLSB, but they make it easier to explain it.
+Every pixel in a (digital) picture can be defined by the values of its color channels. In this example, three color channels (RGB) are sufficient. With a color depth of 24 Bit, every color channel is represented by one byte. Neither of these boundaries are necessary for the base logic of RandomLSB, but they make it easier to explain the algorithm.
 
 ## 1 Pixel == 1 Bit
 RandomLSB interprets every Pixel as 1 Bit of information. The bit-value of a pixel can be determined with the following formula:
