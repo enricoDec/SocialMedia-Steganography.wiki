@@ -166,6 +166,31 @@ Die Hauptquelle als Basis für den Algorithmus ist http://mpgedit.org/mpgedit/mp
 
 ### 4.1 Aufbau von MP1-, MP2- und MP3-Dateien
 
+Alle drei Formate haben den gleichen Grundaufbau, sie unterscheiden sich lediglich durch z.B. Bitraten, Samplingraten, Slotanzahl und Slotgröße:
+
+1. (Optional) Metadaten - MPEG Audio Tag ID3v1
+
+Zu Beginn gibt es einen optionalen Teil, der Metadaten (z.B. Titel, Interpret oder Genre) enthalten kann.
+
+2. Audiodaten - Frames
+    - Frame-Header (32 Bit)
+    - (Optional) Header-Prüfsumme (16 Bit)
+    - Frame-Daten
+
+Danach folgt der für den Algorithmus interessante Teil, die eigentlichen Audiodaten. Diese sind in Frames aufgeteilt, wobei jeder Frame aus einem 32 Bit langen Header, einer optionalen 16 Bit langen Prüfsumme und den Nutzdaten besteht.
+
+3. (Optional) Metadaten - MPEG Audio Tag ID3v2
+
+Nach den Audiodaten gibt es einen weiteren Metadatenteil, der später in den Standard eingeflossen ist. Hier sind zusätzliche Metadaten, wie z.B. Titelbilder, erhalten.
+
 ### 4.2 Umsetzung im Bezug auf den Aufbau
 
-### 4.3 Folgende Limitierungen
+Der Algorithmus durchsucht beim Erstellen des Overlays die übergebene Datei nach den Datenbytes. Dazu werden die Frame-Header gesucht und dekodiert. Durch die Dekodierung ist nun bekannt, welche der folgenden Bytes modifizierbar sind und diese werden dem Overlay gegeben. Das Overlay sortiert die Datenbytes nun entsprechend. Zum Beispiel wird die Reihenfolge beim Shuffle-Overlay anhand des übergebenen Seeds randomisiert.
+
+Die `encode()`-Methode ruft nun wiederholt die `next()`-Methode des Overlays auf. Bei diesem Aufruf wird jeweils das nächste Datenbyte übergeben und davon das letzte Bit (das **L**east **S**ignificant **B**it) entsprechend der Nachricht verändert. Dies wird solange wiederholt, bis die Nachricht komplett verschlüsselt ist.
+
+### 4.3 Limitierungen
+
+Da in den öffentlichen Quellen nur die Header erklärt sind, kann nur geraten werden, ob Datenbytes verändert werden können oder nicht. Das Resultat ist, dass die Veränderungen als "Knacken" hörbar werden. Wenn man die genau Nutzung der Datenbytes kennt, ist es vielleicht möglich, die Datenbytes so zu verändern, dass die Änderungen nicht mehr hörbar sind.
+
+**Damit das "Knacken" so leise wie möglich ist, wird die Nutzung des Shuffle-Overlays mit benutzerdefiniertem Seed und das Verschlüsseln von möglichst kleinen Nachrichten (wenige Bytes) empfohlen.**
