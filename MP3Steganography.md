@@ -1,5 +1,7 @@
 # Steganografie in MP3-Dateien
 
+> Die Bibliothek ist in der Lage `.mp1`-, `.mp2`- und `.mp3`-Dateien zu verarbeiten. Da heutzutage aber fast nur `.mp3`-Dateien genutzt werden, beschränkt sich die Bezeichnung auf MP3-Dateien.
+
 ## 1. Beschreibung des Algorithmus
 
 Um Nachrichten in MP3-Dateien zu verstecken steht die Klasse [MP3Steganography](https://enricodec.github.io/ProjektStudiumSteganography/steganography/audio/mp3/MP3Steganography.html) zur Verfügung.
