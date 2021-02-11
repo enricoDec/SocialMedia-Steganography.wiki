@@ -2,7 +2,7 @@
 
 > Die Bibliothek ist in der Lage `.mp1`-, `.mp2`- und `.mp3`-Dateien zu verarbeiten. Da heutzutage aber fast nur `.mp3`-Dateien genutzt werden, beschränkt sich die Bezeichnung auf MP3-Dateien.
 
-## 1. Beschreibung des Algorithmus
+## 1. Grobe Beschreibung des Algorithmus'
 
 Um Nachrichten in MP3-Dateien zu verstecken steht die Klasse [MP3Steganography](https://enricodec.github.io/ProjektStudiumSteganography/steganography/audio/mp3/MP3Steganography.html) zur Verfügung.
 
@@ -11,6 +11,8 @@ Nun kann eine Nachricht in der Datei versteckt werden. Dazu wird die Nachricht i
 
 Soll eine Nachricht aus einer MP3-Datei herausgelesen werden, so muss die [MP3Steganography](https://enricodec.github.io/ProjektStudiumSteganography/steganography/audio/mp3/MP3Steganography.html)-Klasse auf dem selben Weg (wie beim Verstecken) instanziiert werden. Das liegt daran, dass das gleiche [AudioOverlay](https://enricodec.github.io/ProjektStudiumSteganography/steganography/audio/overlays/AudioOverlay.html) verwendet werden muss. Verwendet man eine andere Art, werden die Datenbytes in einer anderen Reihenfolge zurückgegeben, weshalb die Nachricht dann nicht mehr auffindbar ist.
 Ist das Overlay erfolgreich erstellt, geht der Algorithmus beim Aufruf der Such-Methode die LSB's der MP3-Datei durch und speichert sich die Bits. Anschließend werden die gelesenen Bits in Bytes umgeformt und als Array zurückgegeben.
+
+> Genauere Informationen zum Algorithmus werden unter [4. Genauere Beschreibung des Algorithmus'](#4-genauere-beschreibung-des-algorithmus') erläutert.
 
 ## 2. Verwendung der Klasse *MP3Steganography*
 
@@ -155,3 +157,5 @@ if (mp3Steg.isSteganographicData(carrierWithPossibleMessage, seedFromSender)) {
 	String message = new String(messageFromCarrier, StandardCharsets.UTF_8);  // enthält die ursprüngliche Nachricht "SecretMessage"
 }
 ```
+
+## 4. Genauere Beschreibung des Algorithmus'
