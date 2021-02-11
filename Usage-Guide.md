@@ -56,12 +56,14 @@ Ein File kann direkt über das Interface enkodiert und auf einen Social Media ho
     byte[] steganographicCarrier = steganography.encodeCarrier(testBytes,payload,mediaType);
 ```
 ### Herunterladen und Abonnieren
-Für das Herunterladen von Bildern kann man einen SocialMedia service "abonnieren". Die Methode gibt die entsprechende Social Media Klasse zurück.
-Für die unterstützte Implementation von Tumlr ist dies im Moment nicht möglich. Alternativ kann auch direkt heruntergeladen werden. Anschließend wird das heruntergeladen Medium dekodiert. Für genauere Informationen siehe das [Javadoc]() oder die Ausführungen im Wiki.
+Für das Herunterladen von Bildern kann man einen SocialMedia-Service "abonnieren". Die Methode gibt die entsprechende Social Media Klasse zurück welchen der User weiterverwenden kann. Für genauere Informationen siehe das [Javadoc](https://enricodec.github.io/ProjektStudiumSteganography/apis/SocialMedia.html) oder die Ausführungen [im Wiki](https://github.com/enricoDec/ProjektStudiumSteganography/wiki/Tumblr). Er kann auch manuell über eine Methode alle Daten über ein keyword herunterladen.
+Für die unterstützte Implementation von Tumlr ist dies im Moment nicht möglich. Über das Interface kann ein steganographisches Bild dekodiert werden, dabei wird sie Payload zurückgegeben.
 ```java
         /* If you want to download Dtata from social Media you can subscribe to a
-           Social Media and get the respective Class */
+           Social Media and get the respective Class. */
         SocialMedia socialMedia = steganography.subscribeToSocialMedia(keyword,apiNames);
+        // Download data manually
+        List<byte[]> listWithPayloads = steganography.getMediaAndDecode(keyword, apiNames, mediaType)
         // For only decoding
         steganography.decodeCarrier(mediaType,steganographicCarrier);
 
