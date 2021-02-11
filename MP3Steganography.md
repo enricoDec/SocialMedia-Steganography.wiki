@@ -87,14 +87,14 @@ Wenn also nur wenige MP3-Dateien überprüft werden sollen, ist es performanter,
 byte[] mp3Bytes = Files.readAllBytes(new File("path/to/file.mp3").toPath());
 byte[] messageBytes = "SecretMessage".getBytes(StandardCharsets.UTF_8);
 
-// Erstellung des Objekts durch den Standardkonstruktor
-Steganography mp3Steg = new MP3Steganography();  // im weiteren Verlauf wird das SEQUENCE_OVERLAY genutzt
+// Erstellung des Objekts mit Sequence-Overlay
+Steganography mp3Steg = new MP3Steganography(MP3Overlays.SEQUENCE_OVERLAY);
 
 // Verstecken der Nachricht
-byte[] carrierWithPayload = mp3Steg.encode(mp3Bytes, messageBytes);  // es wird der Standardseed genutzt
+byte[] carrierWithPayload = mp3Steg.encode(mp3Bytes, messageBytes);
 
 // Lesen der Nachricht
-byte[] messageFromCarrier = mp3Steg.decode(carrierWithPayload);  // es wird der Standardseed genutzt
+byte[] messageFromCarrier = mp3Steg.decode(carrierWithPayload);
 
 String message = new String(messageFromCarrier, StandardCharsets.UTF_8);  // enthält die ursprüngliche Nachricht "SecretMessage"
 ```
@@ -107,8 +107,8 @@ byte[] carrier = Files.readAllBytes(new File("path/to/file.mp3").toPath());
 byte[] payload = "SecretMessage".getBytes(StandardCharsets.UTF_8);
 long seed = 1234L;
 
-// Erstellung des Objekts mit einem Shuffle-Overlay
-Steganography steg = new MP3Steganography(MP3Overlays.SHUFFLE_OVERLAY);
+// Erstellung des Objekts
+Steganography steg = new MP3Steganography();  // im weiteren Verlauf wird das Shuffle-Overlay genutzt
 
 // Verstecken der Nachricht mit benutzerdefiniertem Seed
 byte[] carrierWithPayload = steg.encode(carrier, payload, seed);
