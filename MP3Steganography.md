@@ -99,7 +99,7 @@ byte[] messageFromCarrier = mp3Steg.decode(carrierWithPayload);
 String message = new String(messageFromCarrier, StandardCharsets.UTF_8);  // enthält die ursprüngliche Nachricht "SecretMessage"
 ```
 
-### 3.2. Beispiel mit Standardoverlay benutzerdefiniertem Seed
+### 3.2. Beispiel mit Standardoverlay und benutzerdefiniertem Seed
 
 ```java
 // Variablen
