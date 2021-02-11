@@ -1,5 +1,5 @@
 # Home
-- [home](https://github.com/enricoDec/ProjektStudiumSteganography/wiki)
+- [Home](https://github.com/enricoDec/ProjektStudiumSteganography/wiki)
 # Docs
 - [Javadoc](https://enricodec.github.io/ProjektStudiumSteganography/)
 
