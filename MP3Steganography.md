@@ -12,7 +12,7 @@ Nun kann eine Nachricht in der Datei versteckt werden. Dazu wird die Nachricht i
 Soll eine Nachricht aus einer MP3-Datei herausgelesen werden, so muss die [MP3Steganography](https://enricodec.github.io/ProjektStudiumSteganography/steganography/audio/mp3/MP3Steganography.html)-Klasse auf dem selben Weg (wie beim Verstecken) instanziiert werden. Das liegt daran, dass das gleiche [AudioOverlay](https://enricodec.github.io/ProjektStudiumSteganography/steganography/audio/overlays/AudioOverlay.html) verwendet werden muss. Verwendet man eine andere Art, werden die Datenbytes in einer anderen Reihenfolge zurückgegeben, weshalb die Nachricht dann nicht mehr auffindbar ist.
 Ist das Overlay erfolgreich erstellt, geht der Algorithmus beim Aufruf der Such-Methode die LSB's der MP3-Datei durch und speichert sich die Bits. Anschließend werden die gelesenen Bits in Bytes umgeformt und als Array zurückgegeben.
 
-> Genauere Informationen zum Algorithmus werden unter [4. Limitierungen des Algorithmus'](#4-limitierungen-des-algorithmus) erläutert.
+> Genauere Informationen zu den unterstützten Dateien und zu dem Algorithmus werden unter [4. Limitierungen des Algorithmus'](#4-limitierungen-des-algorithmus) erläutert.
 
 ## 2. Verwendung der Klasse *MP3Steganography*
 
