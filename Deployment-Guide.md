@@ -16,7 +16,7 @@ Um diese steganographisch bearbeiteten Dateien zugänglich zu machen, bietet es 
 
 
 
-## Dependencies (Nur für Video Steganography notwendig)
+# Dependencies (Nur für Video Steganography notwendig)
 [FFmpeg](https://ffmpeg.org/) und FFprobe werden im Hintergrund benutzt um Videos zu dekodieren und enkodieren. Eine vor-kompiliere Version der zwei Programme ist im Release vorgegeben (für Windows und Linux). 
 Falls eine andere Distribution oder eine neue Version von FFmpeg oder FFprobe benutzt sein soll, kann dieses wie folgt gemacht werden:
 
