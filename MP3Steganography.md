@@ -36,7 +36,8 @@ Steganography steg = new MP3Steganography(MP3Overlays.SHUFFLE_OVERLAY);
 
 ### 2.2. Methoden
 
-Bei jeder Methode kann zusätzlich ein **Seed** (ein long) als zusätzlicher Parameter angegeben werden. Dieser beeinflusst, wie genau die Nachricht in die MP3-Datei geschrieben bzw. wie aus der Datei gelesen wird. Um eine Nachricht erfolgreich auszulesen muss also das gleiche Overlay und der gleiche Seed genutzt werden (siehe [Beispiele](#Beispielcode-zur-Verwendung-von-MP3Steganography)). Wird den Methoden kein Seed übergeben, nutzt die Klasse einen Standardseed.
+1. ***Pro Methodenaufruf ist ein neues Objekt der Klasse MP3Steganography zu erstellen.*** Ist dies nicht der Fall, kann es sein, dass die Randomisierung der Datenbytes nicht korrekt funktioniert und die Nachricht dementsprechend nicht mehr gelesen werden kann!
+2. Bei jeder Methode kann zusätzlich ein **Seed** (ein long) als zusätzlicher Parameter angegeben werden. Dieser beeinflusst, wie genau die Nachricht in die MP3-Datei geschrieben bzw. wie aus der Datei gelesen wird. Um eine Nachricht erfolgreich auszulesen muss also das gleiche Overlay und der gleiche Seed genutzt werden (siehe [Beispiele](#Beispielcode-zur-Verwendung-von-MP3Steganography)). Wird den Methoden kein Seed übergeben, nutzt die Klasse einen Standardseed.
 
 #### 2.2.1. Verstecken
 
@@ -193,4 +194,4 @@ Die `encode()`-Methode ruft nun wiederholt die `next()`-Methode des Overlays auf
 
 Da in den öffentlichen Quellen nur die Header erklärt sind, kann nur geraten werden, ob Datenbytes verändert werden können oder nicht. Das Resultat ist, dass die Veränderungen als "Knacken" hörbar werden. Wenn man die genaue Nutzung der Datenbytes kennt, ist es vielleicht möglich, die Datenbytes so zu verändern, dass die Änderungen nicht mehr hörbar sind.
 
-**Damit das "Knacken" so leise wie möglich ist, wird die Nutzung des Shuffle-Overlays mit benutzerdefiniertem Seed und das Verschlüsseln von möglichst kleinen Nachrichten (wenige Bytes) empfohlen.**
+***Damit das "Knacken" so leise wie möglich ist, wird die Nutzung des Shuffle-Overlays mit benutzerdefiniertem Seed und das Verschlüsseln von möglichst kleinen Nachrichten (wenige Bytes) empfohlen.***
