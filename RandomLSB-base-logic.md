@@ -37,7 +37,7 @@ bitValue = (458) mod 2 = 0
 
 And that's it. One Bit of information is manipulated to represent a different value than before.
 
-*The channel to change as well as subtraction or addition of 1 can be chosen at random, the "PixelBit" will still flip.*
+**The channel to change as well as subtraction or addition of 1 can be chosen at random, the "PixelBit" will still flip.**
 
 To prevent visible changes, the algorithm should consider overflow and only subtract from channels with maximum values (Green in this example) as well as only add to channels with a value of 0.
 
