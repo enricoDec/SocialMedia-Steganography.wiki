@@ -11,7 +11,7 @@ Für die Twitter API wurde die Bibliothek Twitter4J benutzt. Das Authentifiziere
 ## TikTok
 Eine der ersten Ideen war die Verwendung von TikTok. TikTok ist ein soziales Netzwerk mit welchem mam kurze Videoclips hochladen und somit veröffentlichen kann. Das Netzwerk wird hauptsächlich für Musikvideos verwendet. Bereits in einem führen Stadium wurde TikTok verworfen, da das Unternehmen keine aussreichende API anbietet mit der man die gewünschten Funktionen umsetzen kann.
 
-## YOUTUBE-API
+## YouTube
 Eine Verwendung von Youtube ist für dieses Projekt ist nicht möglich. Das liegt daran das es in Java nicht möglich ist Videos im .mp4 Container steganographisch zu kodieren. Youtube bietet zwar den Upload der Files in den unterschiedlichsten Formaten an, diese werden jedoch Intern wieder zu .mp4 konvertiert/rekodiert. Des weiteren ist es nur von Google geprüften APIs möglich die Upload Funktion zu verwenden.
 
 ## Dailymotion
