@@ -21,7 +21,7 @@ B = 153
 bitValue = (459) mod 2 = 1
 ```
 
-There are different ways to determine it, but the sum of the color channel is always a number that is either even or uneven.
+There are different ways to determine it, but the sum of the color channel is always a number that is either even or odd.
 
 ## Flipping pixels
 
