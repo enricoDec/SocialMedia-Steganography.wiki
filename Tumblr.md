@@ -96,7 +96,7 @@ Tumblr versucht, aus nachvollziehbaren Gründen, den Download von Dateien so sch
 Da Tumblr die Bilddateien erst dynamisch lädt wenn diese benötigt werden ist ein automatisiertes Herunterladen der Bilder aus den HTML Dokumenten nicht möglich und müssen somit per Hand runtergeladen werden.
 
 Gleiches gilt für Audiodateien wobei es hier sogar noch umständlicher ist diese auch nur manuell herunterzuladen. Dazu hier eine Anleitung wie es dennoch möglich ist https://www.wikihow.com/Download-Audio-from-Tumblr . 
-Die Anleitung ist jedoch mit Vorsicht zu genießen da Tumblr im Dateinamen teilweise darauf hinweist dass diese bitte nicht heruntergeladen werden soll da dies dazu führen könnte dass Tumblr seine Dienste garnicht mehr oder nur in begrenztem Umfang zur Verfügung stellen kann.
+Die Anleitung ist jedoch mit Vorsicht zu genießen da Tumblr im Dateinamen teilweise von ihren Anwälten darauf hinweisen lässt dass diese bitte nicht heruntergeladen werden soll da dies dazu führen könnte dass Tumblr seine Dienste garnicht mehr oder nur in begrenztem Umfang zur Verfügung stellen kann.
 Leider konnte ich einen solchen Fall zum anfertigen eines Beispiel Screenshots nicht mehr reproduzieren. 
 
 
