@@ -25,3 +25,6 @@
 - [Vimeo](https://github.com/enricoDec/ProjektStudiumSteganography/wiki/Erweiterung#Vimeo)
 - [Instagram](https://github.com/enricoDec/ProjektStudiumSteganography/wiki/Instagram)
 - [JPEG](https://github.com/enricoDec/ProjektStudiumSteganography/wiki/Erweiterung#jpeg)
+
+# Beispielanwendung
+- [Konsolenanwendung](https://github.com/marfen/SteganographyExampleApp)
