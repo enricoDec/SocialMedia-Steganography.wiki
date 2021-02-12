@@ -62,7 +62,7 @@ Ist der Login Vorgang abgeschlossen und der verifier aus der Callback URL bekann
 
 - PNG (Steganographie möglich)
 - MP3 (Steganographie möglich)
-- GIF (Steganographie möglich)
+- GIF (Steganographie nicht möglich)
 - MP4 (Steganographie nicht möglich)
 
 Zum Posten wird das von Tumblr zur Verfügung gestellte Jumblr SDK verwendet. Unter Verwendung von Jumblr können ganz
