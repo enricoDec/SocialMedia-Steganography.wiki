@@ -6,7 +6,7 @@ Tumblr ist eine Platform für Blogs mit der Möglichkeit verschiedene Dateiforma
 Um die API von Tumblr zu verwenden muss auf der Tumblr Homepage unter https://www.tumblr.com/oauth/apps eine 
 Anwendung registriert werden um den consumer_key und das consumer_secret zu erhalten welche für die Anmeldung und 
 Authorisierung benötigt werden. Zusätzlich muss eine Callback-Url angegeben werden zu der der User nach erfolgter Anmeldung
-umgeleitet wird. Um Anfragen an die API zu stellen bietet Tumblr verschiedene SDKs, unter anderem auch eine 
+umgeleitet wird, hierfür wurde https://example.com verwendet. Um Anfragen an die API zu stellen bietet Tumblr verschiedene SDKs, unter anderem auch eine 
 für Java namens "Jumblr" https://github.com/tumblr/jumblr.
 
 Um den Consumer Key und das Consumer Secret in der Bibliothek verfügbar machen zu können wurde dafür jeweils eine statische Variable eingeführt.
