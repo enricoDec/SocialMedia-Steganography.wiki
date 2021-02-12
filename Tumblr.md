@@ -62,8 +62,6 @@ Ist der Login Vorgang abgeschlossen und der verifier aus der Callback URL bekann
 
 - PNG (Steganographie möglich)
 - MP3 (Steganographie möglich)
-- GIF (Steganographie nicht möglich)
-- MP4 (Steganographie nicht möglich)
 
 Zum Posten wird das von Tumblr zur Verfügung gestellte Jumblr SDK verwendet. Unter Verwendung von Jumblr können ganz
 einfach Posts erstellt und bei Tumblr geuploaded werden.
@@ -84,8 +82,6 @@ Beim Aufruf dieser Methoden wird zunächst überprüft ob ein Token vorhanden is
     //Posten
     tumblr.postPhoto(mediaByte, "keyword"); //PNG
     tumblr.postAudio(mediaByte, "keyword"); //MP3
-    tumblr.postGIF(mediaByte, "keyword");   //GIF
-    tumblr.postVideo(mediaByte, "keyword"); //MP4
 ```
 
 #### Suchen
