@@ -1,7 +1,7 @@
 # Home
 - [Home](https://github.com/enricoDec/ProjektStudiumSteganography/wiki)
 # Docs
-- [Javadoc](https://enricodec.github.io/ProjektStudiumSteganography/)
+- [Javadoc](https://enricodec.github.io/SocialMedia-Steganography/)
 
 # Deployment
 - [Deployment Guide](https://github.com/enricoDec/ProjektStudiumSteganography/wiki/Deployment-Guide)
